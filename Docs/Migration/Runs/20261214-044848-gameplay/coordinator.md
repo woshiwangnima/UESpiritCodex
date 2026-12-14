@@ -1,0 +1,19 @@
+# Adventure coordination: partial delivery
+
+## Scope and evidence
+New files: `Source/UESpiritCodex/Private/Game/Adventure/SCAdventureMode.{h,cpp}`, this report and `Saved/Gameplay-20261214-044848/` logs. Shared changes only to `UESpiritCodex.uproject` (GameplayAbilities enabled) and `Source/UESpiritCodex/UESpiritCodex.Build.cs` (GameplayAbilities, GameplayTags, GameplayTasks). No default map change. No shared binaries written, editor attachment or process closure. No save imports or zodiac systems.
+
+Inputs: this run's battle, team, ui, world, content and econ reports; their new runtime headers and route table. Godot source root `Z:/WSW/spirit-codex`: `data/data_assets/exploration/rooms/quiet_lane.json` defines quiet_lookout, `data/data_assets/monsters/{monster_archetypes,monster_balance}.json` and `src/domain/combat/battle_reward_rules.gd` distinguish monster placement and settlement. Source mappings for wake, ordinary motion, compact duel, title and skills are detailed in the respective handoffs.
+
+## Runtime composition
+Opt-in local mode (URL below). Inherits the exploration character/PlayerState pair. Title New spawns the player at the route's prologue point. Nine Stand up intents unlock walk; this is a UI adaptation, not source hit testing. Route checkpoints drive GAS movement gates and pickups update route progress. Proximity to the translated quiet_lookout starts the battle adapter's fixed level-one duel; MVVM submits skill and target IDs, the enemy uses its sole command, victory clears the encounter in memory and defeat returns to title. Inventory projects credits only. No persistent clearance or reward settlement. No full profile, recruitment, warp, clock presentation, belt movement, room art, or save/load binding. Continue disabled. World presentation and actual input traversal unverified.
+
+## Reproduction and observed results
+UE 5.9 installed Windows build; Win64 SDK 10.0.26100.0, MSVC 14.52.37032. Fresh isolated directory `Z:/SCAdventure-yKC6ia` received Source, Content, Config and uproject only. Targets invoked serially. Log directory above contains initial failures and subsequent runs.
+
+- `Build.bat UESpiritCodex Win64 Development -Project=<copy>/UESpiritCodex.uproject -WaitMutex`: initial C2065 OutLifetimeProps and C4458 Mesh in world-owned SCExplorationPlayer.cpp. **Copy only:** rename GetLifetimeReplicatedProps argument and Super call from Out to OutLifetimeProps; rename local FObjectFinder Mesh and use to BodyAsset. No other world file edits. Rebuild including Adventure succeeded (`UESpiritCodex.log`). World owner must take these fixes before shared checkout can build.
+- `Build.bat UESpiritCodexEditor Win64 Development -Project=<copy>/UESpiritCodex.uproject -WaitMutex`: active Live Coding guard. Retried only in isolated copy with `-NoHotReloadFromIDE`, succeeded (`editor-isolated.log`). No live coding toggle or DLL replacement in user project.
+- `UnrealEditor-Cmd.exe <copy>/UESpiritCodex.uproject -NullRHI -unattended -nosound -nop4 "-ExecCmds=Automation RunTests SC.Domain" "-TestExit=Automation Test Queue Empty" -abslog=<log>`; separately same command with `SC.Integration`. Queue empty: respectively 43 and 16 tests performed. Logs named by filter. These suites do not prove a player playthrough.
+- `UnrealEditor-Cmd.exe <copy>/UESpiritCodex.uproject /Engine/Maps/Templates/Template_Default?game=/Script/UESpiritCodex.SCAdventureMode -game -NullRHI -unattended -nosound -benchmark -seconds=10 -abslog=<log>`: `launch.log` records `Game class is 'SCAdventureMode'`. For interactive inspection omit NullRHI, unattended and benchmark/time; use `-windowed`. No UI actions driven by this launch.
+
+Acceptance outstanding: durable new/load, real award and save transaction, proof of movement and player-commanded encounter through restart. Do not use these results as end-to-end acceptance or claim shared targets compiled unchanged.

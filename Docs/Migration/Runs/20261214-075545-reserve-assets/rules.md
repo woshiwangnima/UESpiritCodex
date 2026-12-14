@@ -1,0 +1,24 @@
+# Exploration reserve activation: rule handoff
+
+Baseline root: `Z:/WSW/spirit-codex`. Entry point: `src/views/game/game_root.gd::_use_reserve_skill`; lookup: `src/viewmodels/character_progression_vm.gd::reserve_skill_info`; definitions: `data/data_assets/progression/skill_defs.json`; scaling: `src/domain/combat/reserve_skill_rules.gd::world_effect`.
+
+| Template / reserve ID | World behavior |
+|---|---|
+| `CH_0003` / `SK_YL_RES` | `radial_attack`, binding `world.reserve.rock_guide`. Charge 0.45 s. Radius in source units = min(240, 150 + 15 * (max(1, settled level) - 1)). Charge follows player. Cost 1, global cooldown 0.6 s from start, not from impact. |
+| `CH_0004` / `SK_LCQ_RES` | `prepare_buff`. Set `reserve_b1` (sand) to active character instance, clear `reserve_b2` (gravel), arm the next switch. Cost 1 and cooldown 0.6 s only on grant. Next valid active-change event assigns B2 once. Fold holders into the next battle party before clearing both and disarming. |
+| `CH_0001` / `SK_CH_0001_RES`, `CH_0002` / `SK_CH_0002_RES` | No world effect; do not substitute another character's skill. |
+
+`src/views/world/exploration_world.gd::play_reserve_skill` rejects a missing player or overlapping telegraph; failure to play optional particles uses a fallback ring. `_resolve_reserve_skill` calls `src/viewmodels/monster_vm.gd::attack_area` only at full expansion. Use current player center (not the visual offset of `(0,24)`), hostile available instance centers, inclusive radius, nearest primary with first tie retained. Missing player/monster system or no eligible targets after launch: paid miss, no encounter. Cancelled telegraph: no later hit or refund. `src/domain/team/team_state.gd::set_reserve_b1/set_reserve_b2` and game root `_on_active_character_changed/_consume_reserve_buffs` govern preparation.
+
+## Files and typed integration
+
+- `Source/UESpiritCodex/Private/Domain/ExplorationPlayer/SCExplorationReserve.h` and `.cpp`: `SCExplorationReserve::FSession`, one transient instance per exploration session. No profile storage or widget dependency.
+- `Source/UESpiritCodex/Private/Tests/ExplorationPlayer/SCExplorationReserveTests.cpp`: `SpiritCodex.Exploration.Reserve.Activation`.
+- World ability owner calls `TryActivate(const FContext&, int32& Points)` on the game thread. Populate `bGameplayWorld` only for live router, live world and gameplay input focus; resolve owned active instance, template reserve slot and settled skill level from progression. Do not infer legality from HUD visibility. Missing info, blocked focus, cooldown, insufficient points and failed start change neither resource nor cooldown. `Charging` means a real pending telegraph, not a hit; `Prepared` means B1 already applied.
+- Use a single authoritative GAS resource transaction: stage session and points, install the radial action (including fallback if needed), commit session and changed spendable balance together only on success. Do not decrement a second time, store points in the VM, or spend collected `SpareCells` (pickup history). Discard staged changes on installation/authority failure.
+- Drive `AdvanceCooldown(double Seconds)` from root time and `AdvanceRadial(double Seconds, const TOptional<FVector2D>& PlayerPosition, const TArray<FTarget>& Targets, FHitSet& OutHits)` from advancing world time. Supply current positions in the same source-scale plane and source agent order. On `Encounter`, send result then route `reserve_attack` once via encounter owner using current facing; use primary's configured formation where present, else the returned ordered hit instances. Do not award damage or synthesize an encounter on `Miss`. Call `CancelRadial()` on charge teardown; invalidate callbacks from prior rooms.
+- Forward actual character changes to `OnActiveChanged(FName)`. Snapshot sand/gravel IDs and settled skill level for battle-party construction; use the battle owner's `FSCBattleSession::ApplyReservePair` as applicable and `ConsumePreparation()` once folded. Do not persist another profile. Play `character.skill_cast` on preparation grant.
+
+## Verification boundary
+
+Source definitions, gate ordering, charge resolution and holder transitions inspected. Automation assertions added; no compile, automation run, PIE, or save/load validation performed. Runtime GAS/resource, input, telegraph/fallback, formation/encounter, persistence-owner and battle handoff wiring are integration work, not established by the rule tests. Integration owner must verify pause/room teardown, exactly-once spending, fresh targets at impact, one-shot battle consumption and actual HUD input. Project-file refresh and `py -3 Tools/Engineering/check_projects.py`: not run in this scoped worker (neither has an exit code); serialize both at integration before building. No shared editor or player save operations.

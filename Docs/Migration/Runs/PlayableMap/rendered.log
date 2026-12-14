@@ -1,0 +1,6 @@
+[2026.12.13-22.24.54:858][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.12.13-22.25.02:823][  0]LogLoad: LoadMap: /Game/SpiritCodex/World/Maps/L_Prologue?Name=Player
+[2026.12.13-22.25.03:029][  0]LogLoad: Game class is 'SCAdventureMode'
+[2026.12.13-22.25.03:066][  0]LogWorld: Bringing World /Game/SpiritCodex/World/Maps/L_Prologue.L_Prologue up for play (max tick rate 0) at 2026.12.14-06.25.03
+[2026.12.13-22.25.15:801][294]LogCore: Display: Tracing Screenshot "ScreenShot00000" taken with size: 960 x 540
+[2026.12.13-22.25.18:607][ 85]LogCore: Display: Tracing Screenshot "ScreenShot00001" taken with size: 960 x 540

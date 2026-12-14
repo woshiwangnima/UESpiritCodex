@@ -1,0 +1,17 @@
+LogInit: Command Line: /Game/SpiritCodex/World/Maps/L_Prologue -game -windowed -ResX=960 -ResY=540 -UserDir=Z:/SCToggle-5vvX9p/Profile2 -SCLocaleBefore=en -ExecCmds=sc.VerifyTitleLocale -abslog=Z:/SCToggle-5vvX9p/en-2.log -NoLiveCoding -MessagingTransport=None
+[2026.12.13-23.02.26:557][358]LogTemp: Display: LocaleProbe stage=0 tree=000001FAC1E5E060 label=000001FACD574200 text='New game'
+[2026.12.13-23.02.27:092][359]LogCore: Display: Tracing Screenshot "en-before" taken with size: 960 x 540
+[2026.12.13-23.02.28:557][649]LogTemp: Display: LocaleProbe stage=1 tree=000001FAC1E5E060 label=000001FACD574200 text='New game'
+[2026.12.13-23.02.28:557][649]LogTemp: Display: LocaleProbe desktop=X=1280.000 Y=740.497 size=X=343.342 Y=45.038 path=STextBlock [TextBlock.cpp(363)] @ [Abs=X=1233.743 Y=730.997, Scale=0.50, Size=X=213.212 Y=38.038]
+SHorizontalBox [HorizontalBox.cpp(62)] @ [Abs=X=1219.757 Y=730.997, Scale=0.50, Size=X=241.212 Y=38.038]
+SButton [Button.cpp(68)] @ [Abs=X=1194.250 Y=729.248, Scale=0.50, Size=X=343.342 Y=45.038]
+SVerticalBox [VerticalBox.cpp(62)] @ [Abs=X=1194.250 Y=648.255, Scale=0.50, Size=X=343.342 Y=207.186]
+SOverlay [Overlay.cpp(74)] @ [Abs=X=800.000 Y=430.000, Scale=0.50, Size=X=1921.922 Y=1081.081]
+SOverlay [GameViewportClient.cpp(1309)] @ [Abs=X=800.000 Y=430.000, Scale=0.50, Size=X=1921.922 Y=1081.081]
+SOverlay [SGameLayerManager.cpp(132)] @ [Abs=X=800.000 Y=430.000, Scale=0.50, Size=X=1921.922 Y=1081.081]
+SVerticalBox [SGameLayerManager.cpp(119)] @ [Abs=X=800.000 Y=430.000, Scale=0.50, Size=X=1921.922 Y=1081.081]
+SDPIScaler [SGameLayerManager.cpp(115)] @ [Abs=X=800.000 Y=430.000, Scale=1.00, Size=X=960.000 Y=540.000]
+SVerticalBox [SWindow.cpp(545)] @ [Abs=X=800.000 Y=430.000, Scale=1.00, Size=X=960.000 Y=540.000]
+SOverlay [SWindow.cpp(661)] @ [Abs=X=800.000 Y=430.000, Scale=1.00, Size=X=960.000 Y=540.000]
+[2026.12.13-23.02.30:559][855]LogTemp: Display: LocaleProbe stage=2 tree=000001FAC1E5E060 label=000001FACD574200 text='新的旅程'
+[2026.12.13-23.02.30:584][855]LogCore: Display: Tracing Screenshot "en-after" taken with size: 960 x 540

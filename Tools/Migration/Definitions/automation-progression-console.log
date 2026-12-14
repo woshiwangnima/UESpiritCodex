@@ -1,0 +1,15 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="Z:/Unreal Projects/UESpiritCodex/UESpiritCodex.uproject" -log="Z:/Unreal Projects/UESpiritCodex/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: Z:\Unreal Projects\UESpiritCodex\Saved\Logs\AutoSDKInfo.txt
+##PlatformValidate: Win64 VALID 10.0.26100.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+##PlatformValidate: Wasm INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform Wasm. Check your SDK.json files
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 1.1kb

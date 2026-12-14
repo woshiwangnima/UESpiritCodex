@@ -1,0 +1,32 @@
+Log file: C:\Users\Administrator\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+Building UESpiritCodexEditor...
+===== Toolchain Information =====
+Using ISPC compiler (Z:\Epic Games\UE_5.9\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.52.37032 toolchain (Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+Warning: Visual Studio compiler 14.52.37032 is not a preferred version
+[Adaptive Build] Excluded from UESpiritCodex unity file: UESpiritCodex.cpp, SCProgressionDefinitions.cpp, SCProgressionDefinitions.generated.cpp, SCNativeAnchorRestSaveAdapter.cpp, SCPersistenceCodec.cpp, SCPersistenceFileBackend.cpp, SCPersistenceTypes.cpp, SCSaveSlotStore.cpp, SCWorldPersistence.cpp, SCBattleSession.cpp, SCPartyLoadout.cpp, SCExperienceCurve.cpp, SCProgressionAccount.cpp, SCProgressionSettlement.cpp, SCProgressionTypes.cpp, SCActionValueTimeline.cpp, SCBuffDefinition.cpp, SCBuffInstance.cpp, SCBuffRules.cpp, SCCombatUnit.cpp, SCDamageRules.cpp, SCShieldRules.cpp, SCWarp.cpp, SCWorldClock.cpp, SCAdventureCoordinator.cpp, SCAdventureMode.cpp, SCNetworkAdventure.cpp, SCAnchorRoomGameMode.cpp, SCCoopService.cpp, SCTitleLocaleProbe.cpp, SCBattleSessionTests.cpp, SCPrologueParityTests.cpp, SCCoopServiceTests.cpp, SCExplorationPlayerTests.cpp, SCGameplayViewTests.cpp, SCPartyLoadoutTests.cpp, SCAdventureJourney.cpp, SCPersistenceTests.cpp, SCExperienceCurveTests.cpp, SCProgressionAccountTests.cpp, SCProgressionSettlementTests.cpp, SCRouteSourceTest.cpp, SCAnchorRestServiceTests.cpp, SCMonsterCooldownSetTests.cpp, SCWorldRestSubsystemTests.cpp, SCActionValueTimelineTests.cpp, SCBuffRulesTests.cpp, SCDamageShieldTests.cpp, SCTurnCombatFixtures.cpp, SCWarpTests.cpp, SCWorldClockTests.cpp, SCGameplayView.cpp, SCGameplayViewModel.cpp, SCTitleScreen.cpp, SCWorldClockViewModel.cpp, SCWorldClockView.cpp, SCExplorationPlayer.cpp, SCPrologueRoute.cpp, SCAnchorRestService.cpp, SCMonsterCooldownSet.cpp, SCWorldRestSubsystem.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 4 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.17 GB physical, 40.76 GB/60.46 GB committed
+  UBA Storage capacity 40 GB
+[1/4] Compile [x64] SCGameplayView.cpp
+[2/4] Link [x64] UnrealEditor-UESpiritCodex.lib
+  ?????????©V Z:/SCFullShot-lmqVZr/Intermediate/Build/Win64/x64/UnrealEditor/Development/UESpiritCodex/UnrealEditor-UESpiritCodex.lib ?????? Z:/SCFullShot-lmqVZr/Intermediate/Build/Win64/x64/UnrealEditor/Development/UESpiritCodex/UnrealEditor-UESpiritCodex.exp
+[3/4] Link [x64] UnrealEditor-UESpiritCodex.dll
+[4/4] WriteMetadata UESpiritCodexEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 4.42 seconds
+Output binary: Z:\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 8.1kb

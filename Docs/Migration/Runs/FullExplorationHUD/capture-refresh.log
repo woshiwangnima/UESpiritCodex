@@ -1,0 +1,70 @@
+Log file: C:\Users\Administrator\AppData\Local\UnrealBuildTool\Log_GPF.txt
+Project file formats specified via the command line will be ignored when generating
+project files from the editor and other engine tools.
+
+Consider setting your desired IDE from the editor preferences window, or modify your
+BuildConfiguration.xml file with:
+
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration xmlns="https://www.unrealengine.com/BuildConfiguration">
+  <ProjectFileGenerator>
+    <Format>VisualStudio2026</Format>
+  </ProjectFileGenerator>
+</Configuration>
+
+
+Some Platforms were skipped due to invalid SDK setup: IOS, Android, Linux, LinuxArm64.
+See the log file for detailed information
+
+
+Generating VisualStudio2026 project files:
+Discovering modules, targets and source code for project...
+Writing 'Z:\Unreal Projects\UESpiritCodex\Automation_UESpiritCodex.sln'...
+Writing 'Z:\Unreal Projects\UESpiritCodex\Automation_UESpiritCodex.slnx'...
+Adding projects for all targets...
+Available x64 toolchains (1):
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Available x64 toolchains (1):
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Compiling Rules Assemblies 100%
+Creating Build Targets
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+Creating Build Targets 100%
+Binding IntelliSense data... 100%
+Writing project files...
+Writing 'Z:\Unreal Projects\UESpiritCodex\UESpiritCodex.sln'...
+Writing 'Z:\Unreal Projects\UESpiritCodex\UESpiritCodex.slnx'...
+Writing project files... 100%
+Compiling Rules Assemblies
+
+Generating QueryTargets data for editor...
+Compiling Rules Assemblies 100%
+Writing Query Target Info 100%
+
+Result: Succeeded
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 142.6kb

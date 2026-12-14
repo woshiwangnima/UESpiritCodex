@@ -1,0 +1,11 @@
+# Four-process NetworkAdventure acceptance
+
+UE 5.9 Win64 Development editor; isolated copy `Z:/SCNetwork-gEmG7A`. Full logs there: `four-build.log`, `final-four-A.log` through `final-four-D.log`. Only the four test processes were terminated. No shared build, editor session or standalone slot was used.
+
+A listened on `/Engine/Maps/Entry?listen?game=/Script/UESpiritCodex.SCNetworkAdventure` at port 29815. B, C and D connected to `127.0.0.1:29815`. Each process used `-game -NullRHI -Unattended -NoSound -NoLiveCoding -MULTIHOME=127.0.0.1 -nomcp -FORCELOGFLUSH -SCNetworkRole=<letter>` with its own absolute log. The role flag drives local test inputs, not server identity or permissions. Without it the controller accepts `CoopParty true` (create), `CoopParty false` (join), `CoopRequest`, `CoopConfirm`, `CoopControl <owned unit>`.
+
+All four admissions logged `party=0`. B created the party; A and C joined it. C (`41B72F33...`) requested the lookout; B (`D1C92D43...`) confirmed as leader. Three distinct allies used the existing level-one ally template, action-value timeline and physical damage rules against one slime. Seven accepted owned basic attacks reduced enemy HP from 40 to 0, interleaved with two server-directed enemy attacks. C's commands for A were rejected. D (`9722CBB9...`) saw roster metadata, but empty request, encounter and current actor throughout. Its guessed live encounter and host-unit commands returned error 26, sequence zero.
+
+Victory went through `FSCAdventureCoordinator::AwardLookout` before service settlement; `Continue` reread the committed disposable slot: `accepted=1 reloaded=1 receipts=1 gold=60 xp=120`. The fresh GUID directory under isolated `Saved/NetworkAdventureSandbox` is logged by A. This is readback in the same process, not a host restart.
+
+Supported subset: one fixed encounter, one server-assigned character per participant, basic attack against a fixed enemy, owner-only manual intent on the server's current turn. Observations are scripted console/RPC inputs, not human or rendered UI testing. Snapshots convey roster/request/turn, not a replicated HP display. No guest save writes, arbitrary loadouts, skills, seamless reconnect, disconnect recovery, packet-loss testing, settlement I/O failure recovery, packaging or device validation. No full regression suite run as part of this four-process acceptance.

@@ -1,0 +1,2122 @@
+[
+	{
+		"class": "Control",
+		"node": ".",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		],
+		"script": "res://src/views/world/exploration_hud_view.gd"
+	},
+	{
+		"class": "Control",
+		"node": "PickupToasts",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		],
+		"script": "res://src/views/ui/ui_toast_host.gd"
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "PickupToasts/@VBoxContainer@34",
+		"rect": [
+			0.0,
+			24.0,
+			1920.0,
+			1056.0
+		],
+		"rect_px": [
+			0.0,
+			16.0,
+			1280.0,
+			704.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "DamageOverlay",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		],
+		"script": "res://src/views/world/damage_overlay.gd"
+	},
+	{
+		"class": "ColorRect",
+		"node": "DamageOverlay/DamageVignette",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		]
+	},
+	{
+		"class": "MarginContainer",
+		"node": "@MarginContainer@36",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@36/HudMinimapRow",
+		"rect": [
+			16.0,
+			16.0,
+			1904.0,
+			128.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			10.6666666666667,
+			1269.33333333333,
+			85.3333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@36/HudMinimapRow/HudMinimap",
+		"rect": [
+			16.0,
+			16.0,
+			224.0,
+			128.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			10.6666666666667,
+			149.333333333333,
+			85.3333333333333
+		],
+		"script": "res://src/views/world/widgets/world_minimap_widget.gd"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@36/HudMinimapRow/HudWorldClock",
+		"rect": [
+			252.0,
+			16.0,
+			128.0,
+			128.0
+		],
+		"rect_px": [
+			168.0,
+			10.6666666666667,
+			85.3333333333333,
+			85.3333333333333
+		],
+		"script": "res://src/views/world/widgets/world_time_clock_widget.gd"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@36/HudMinimapRow/@Control@35",
+		"rect": [
+			392.0,
+			16.0,
+			1528.0,
+			128.0
+		],
+		"rect_px": [
+			261.333333333333,
+			10.6666666666667,
+			1018.66666666667,
+			85.3333333333333
+		]
+	},
+	{
+		"class": "MarginContainer",
+		"node": "@MarginContainer@38",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39",
+		"rect": [
+			0.0,
+			16.0,
+			1904.0,
+			1064.0
+		],
+		"rect_px": [
+			0.0,
+			10.6666666666667,
+			1269.33333333333,
+			709.333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/@Control@37",
+		"rect": [
+			0.0,
+			16.0,
+			1420.0,
+			1064.0
+		],
+		"rect_px": [
+			0.0,
+			10.6666666666667,
+			946.666666666667,
+			709.333333333333
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar",
+		"rect": [
+			1424.0,
+			16.0,
+			480.0,
+			84.0
+		],
+		"rect_px": [
+			949.333333333333,
+			10.6666666666667,
+			320.0,
+			56.0
+		]
+	},
+	{
+		"class": "Button",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha",
+		"rect": [
+			1424.0,
+			16.0,
+			88.0,
+			84.0
+		],
+		"rect_px": [
+			949.333333333333,
+			10.6666666666667,
+			58.6666666666667,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/hud_function_button.gd",
+		"text": ""
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha/@VBoxContainer@41",
+		"rect": [
+			1424.0,
+			16.0,
+			88.0,
+			94.0
+		],
+		"rect_px": [
+			949.333333333333,
+			10.6666666666667,
+			58.6666666666667,
+			62.6666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha/@VBoxContainer@41/@Control@42",
+		"rect": [
+			1424.0,
+			16.0,
+			88.0,
+			32.0
+		],
+		"rect_px": [
+			949.333333333333,
+			10.6666666666667,
+			58.6666666666667,
+			21.3333333333333
+		],
+		"script": "res://src/views/world/widgets/function_icon.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha/@VBoxContainer@41/@Label@43",
+		"rect": [
+			1424.0,
+			52.0,
+			88.0,
+			27.0
+		],
+		"rect_px": [
+			949.333333333333,
+			34.6666666666667,
+			58.6666666666667,
+			18.0
+		],
+		"text": "抽卡"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha/@VBoxContainer@41/@Control@46",
+		"rect": [
+			1454.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			969.333333333333,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha/@VBoxContainer@41/@Control@46/@TextureRect@44",
+		"rect": [
+			1454.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			969.333333333333,
+			55.3333333333333,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_gacha/@VBoxContainer@41/@Control@46/@Label@45",
+		"rect": [
+			1454.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			969.333333333333,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"text": "G"
+	},
+	{
+		"class": "Button",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory",
+		"rect": [
+			1522.0,
+			16.0,
+			88.0,
+			84.0
+		],
+		"rect_px": [
+			1014.66666666667,
+			10.6666666666667,
+			58.6666666666667,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/hud_function_button.gd",
+		"text": ""
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory/@VBoxContainer@48",
+		"rect": [
+			1522.0,
+			16.0,
+			88.0,
+			94.0
+		],
+		"rect_px": [
+			1014.66666666667,
+			10.6666666666667,
+			58.6666666666667,
+			62.6666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory/@VBoxContainer@48/@Control@49",
+		"rect": [
+			1522.0,
+			16.0,
+			88.0,
+			32.0
+		],
+		"rect_px": [
+			1014.66666666667,
+			10.6666666666667,
+			58.6666666666667,
+			21.3333333333333
+		],
+		"script": "res://src/views/world/widgets/function_icon.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory/@VBoxContainer@48/@Label@50",
+		"rect": [
+			1522.0,
+			52.0,
+			88.0,
+			27.0
+		],
+		"rect_px": [
+			1014.66666666667,
+			34.6666666666667,
+			58.6666666666667,
+			18.0
+		],
+		"text": "背包"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory/@VBoxContainer@48/@Control@53",
+		"rect": [
+			1552.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1034.66666666667,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory/@VBoxContainer@48/@Control@53/@TextureRect@51",
+		"rect": [
+			1552.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1034.66666666667,
+			55.3333333333333,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_inventory/@VBoxContainer@48/@Control@53/@Label@52",
+		"rect": [
+			1552.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1034.66666666667,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"text": "B"
+	},
+	{
+		"class": "Button",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team",
+		"rect": [
+			1620.0,
+			16.0,
+			88.0,
+			84.0
+		],
+		"rect_px": [
+			1080.0,
+			10.6666666666667,
+			58.6666666666667,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/hud_function_button.gd",
+		"text": ""
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team/@VBoxContainer@55",
+		"rect": [
+			1620.0,
+			16.0,
+			88.0,
+			94.0
+		],
+		"rect_px": [
+			1080.0,
+			10.6666666666667,
+			58.6666666666667,
+			62.6666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team/@VBoxContainer@55/@Control@56",
+		"rect": [
+			1620.0,
+			16.0,
+			88.0,
+			32.0
+		],
+		"rect_px": [
+			1080.0,
+			10.6666666666667,
+			58.6666666666667,
+			21.3333333333333
+		],
+		"script": "res://src/views/world/widgets/function_icon.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team/@VBoxContainer@55/@Label@57",
+		"rect": [
+			1620.0,
+			52.0,
+			88.0,
+			27.0
+		],
+		"rect_px": [
+			1080.0,
+			34.6666666666667,
+			58.6666666666667,
+			18.0
+		],
+		"text": "队伍"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team/@VBoxContainer@55/@Control@60",
+		"rect": [
+			1650.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1100.0,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team/@VBoxContainer@55/@Control@60/@TextureRect@58",
+		"rect": [
+			1650.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1100.0,
+			55.3333333333333,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_team/@VBoxContainer@55/@Control@60/@Label@59",
+		"rect": [
+			1650.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1100.0,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"text": "T"
+	},
+	{
+		"class": "Button",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character",
+		"rect": [
+			1718.0,
+			16.0,
+			88.0,
+			84.0
+		],
+		"rect_px": [
+			1145.33333333333,
+			10.6666666666667,
+			58.6666666666667,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/hud_function_button.gd",
+		"text": ""
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character/@VBoxContainer@62",
+		"rect": [
+			1718.0,
+			16.0,
+			88.0,
+			94.0
+		],
+		"rect_px": [
+			1145.33333333333,
+			10.6666666666667,
+			58.6666666666667,
+			62.6666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character/@VBoxContainer@62/@Control@63",
+		"rect": [
+			1718.0,
+			16.0,
+			88.0,
+			32.0
+		],
+		"rect_px": [
+			1145.33333333333,
+			10.6666666666667,
+			58.6666666666667,
+			21.3333333333333
+		],
+		"script": "res://src/views/world/widgets/function_icon.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character/@VBoxContainer@62/@Label@64",
+		"rect": [
+			1718.0,
+			52.0,
+			88.0,
+			27.0
+		],
+		"rect_px": [
+			1145.33333333333,
+			34.6666666666667,
+			58.6666666666667,
+			18.0
+		],
+		"text": "角色"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character/@VBoxContainer@62/@Control@67",
+		"rect": [
+			1748.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1165.33333333333,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character/@VBoxContainer@62/@Control@67/@TextureRect@65",
+		"rect": [
+			1748.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1165.33333333333,
+			55.3333333333333,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_character/@VBoxContainer@62/@Control@67/@Label@66",
+		"rect": [
+			1748.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1165.33333333333,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"text": "C"
+	},
+	{
+		"class": "Button",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac",
+		"rect": [
+			1816.0,
+			16.0,
+			88.0,
+			84.0
+		],
+		"rect_px": [
+			1210.66666666667,
+			10.6666666666667,
+			58.6666666666667,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/hud_function_button.gd",
+		"text": ""
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac/@VBoxContainer@69",
+		"rect": [
+			1816.0,
+			16.0,
+			88.0,
+			94.0
+		],
+		"rect_px": [
+			1210.66666666667,
+			10.6666666666667,
+			58.6666666666667,
+			62.6666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac/@VBoxContainer@69/@Control@70",
+		"rect": [
+			1816.0,
+			16.0,
+			88.0,
+			32.0
+		],
+		"rect_px": [
+			1210.66666666667,
+			10.6666666666667,
+			58.6666666666667,
+			21.3333333333333
+		],
+		"script": "res://src/views/world/widgets/function_icon.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac/@VBoxContainer@69/@Label@71",
+		"rect": [
+			1816.0,
+			52.0,
+			88.0,
+			27.0
+		],
+		"rect_px": [
+			1210.66666666667,
+			34.6666666666667,
+			58.6666666666667,
+			18.0
+		],
+		"text": "人物"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac/@VBoxContainer@69/@Control@74",
+		"rect": [
+			1846.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1230.66666666667,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac/@VBoxContainer@69/@Control@74/@TextureRect@72",
+		"rect": [
+			1846.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1230.66666666667,
+			55.3333333333333,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@38/@HBoxContainer@39/HudFunctionBar/Hud_zodiac/@VBoxContainer@69/@Control@74/@Label@73",
+		"rect": [
+			1846.0,
+			83.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1230.66666666667,
+			55.3333333333333,
+			18.0,
+			18.0
+		],
+		"text": "Z"
+	},
+	{
+		"class": "MarginContainer",
+		"node": "@MarginContainer@76",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77",
+		"rect": [
+			16.0,
+			16.0,
+			1888.0,
+			1048.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			10.6666666666667,
+			1258.66666666667,
+			698.666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/@Control@75",
+		"rect": [
+			16.0,
+			16.0,
+			1605.0,
+			1048.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			10.6666666666667,
+			1070.0,
+			698.666666666667
+		]
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel",
+		"rect": [
+			1625.0,
+			360.0,
+			279.0,
+			360.0
+		],
+		"rect_px": [
+			1083.33333333333,
+			240.0,
+			186.0,
+			240.0
+		],
+		"script": "res://src/views/world/widgets/team_side_panel.gd"
+	},
+	{
+		"class": "PanelContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103",
+		"rect": [
+			1625.0,
+			360.0,
+			279.0,
+			84.0
+		],
+		"rect_px": [
+			1083.33333333333,
+			240.0,
+			186.0,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/team_member_card.gd"
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107",
+		"rect": [
+			1635.0,
+			366.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			244.0,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@Control@108",
+		"rect": [
+			1635.0,
+			366.0,
+			60.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			244.0,
+			40.0,
+			48.0
+		],
+		"script": "res://src/views/world/widgets/ultimate_gauge.gd"
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109",
+		"rect": [
+			1705.0,
+			366.0,
+			152.0,
+			72.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			244.0,
+			101.333333333333,
+			48.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109/@HBoxContainer@110",
+		"rect": [
+			1705.0,
+			382.0,
+			152.0,
+			22.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			254.666666666667,
+			101.333333333333,
+			14.6666666666667
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109/@HBoxContainer@110/@Control@111",
+		"rect": [
+			1705.0,
+			382.0,
+			120.0,
+			22.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			254.666666666667,
+			80.0,
+			14.6666666666667
+		],
+		"script": "res://src/views/ui/ui_marquee_label.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109/@HBoxContainer@110/@Control@111/@Label@112",
+		"rect": [
+			1705.0,
+			378.5,
+			120.0,
+			29.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			252.333333333333,
+			80.0,
+			19.3333333333333
+		],
+		"text": "岩鳞  Lv.1"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109/@HBoxContainer@110/@Label@113",
+		"rect": [
+			1829.0,
+			382.0,
+			28.0,
+			22.0
+		],
+		"rect_px": [
+			1219.33333333333,
+			254.666666666667,
+			18.6666666666667,
+			14.6666666666667
+		],
+		"text": "出战"
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109/@ProgressBar@114",
+		"rect": [
+			1705.0,
+			407.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			271.333333333333,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@VBoxContainer@109/@ProgressBar@115",
+		"rect": [
+			1705.0,
+			416.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			277.333333333333,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@Control@119",
+		"rect": [
+			1867.0,
+			388.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			258.666666666667,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@Control@119/@TextureRect@117",
+		"rect": [
+			1867.0,
+			388.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			258.666666666667,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/@HBoxContainer@107/@Control@119/@Label@118",
+		"rect": [
+			1867.0,
+			388.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			258.666666666667,
+			18.0,
+			18.0
+		],
+		"text": "1"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@103/ReserveBuffOverlay",
+		"rect": [
+			1635.0,
+			366.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			244.0,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "PanelContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104",
+		"rect": [
+			1625.0,
+			452.0,
+			279.0,
+			84.0
+		],
+		"rect_px": [
+			1083.33333333333,
+			301.333333333333,
+			186.0,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/team_member_card.gd"
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565",
+		"rect": [
+			1635.0,
+			458.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			305.333333333333,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@Control@566",
+		"rect": [
+			1635.0,
+			458.0,
+			60.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			305.333333333333,
+			40.0,
+			48.0
+		],
+		"script": "res://src/views/world/widgets/ultimate_gauge.gd"
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@VBoxContainer@567",
+		"rect": [
+			1705.0,
+			458.0,
+			152.0,
+			72.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			305.333333333333,
+			101.333333333333,
+			48.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@VBoxContainer@567/@HBoxContainer@568",
+		"rect": [
+			1705.0,
+			475.0,
+			152.0,
+			20.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			316.666666666667,
+			101.333333333333,
+			13.3333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@VBoxContainer@567/@HBoxContainer@568/@Control@569",
+		"rect": [
+			1705.0,
+			475.0,
+			152.0,
+			20.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			316.666666666667,
+			101.333333333333,
+			13.3333333333333
+		],
+		"script": "res://src/views/ui/ui_marquee_label.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@VBoxContainer@567/@HBoxContainer@568/@Control@569/@Label@570",
+		"rect": [
+			1705.0,
+			470.5,
+			152.0,
+			29.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			313.666666666667,
+			101.333333333333,
+			19.3333333333333
+		],
+		"text": "砾砗磲  Lv.1"
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@VBoxContainer@567/@ProgressBar@572",
+		"rect": [
+			1705.0,
+			498.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			332.0,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@VBoxContainer@567/@ProgressBar@573",
+		"rect": [
+			1705.0,
+			507.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			338.0,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@Control@577",
+		"rect": [
+			1867.0,
+			480.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			320.0,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@Control@577/@TextureRect@575",
+		"rect": [
+			1867.0,
+			480.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			320.0,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/@HBoxContainer@565/@Control@577/@Label@576",
+		"rect": [
+			1867.0,
+			480.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			320.0,
+			18.0,
+			18.0
+		],
+		"text": "2"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@104/ReserveBuffOverlay",
+		"rect": [
+			1635.0,
+			458.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			305.333333333333,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "PanelContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105",
+		"rect": [
+			1625.0,
+			544.0,
+			279.0,
+			84.0
+		],
+		"rect_px": [
+			1083.33333333333,
+			362.666666666667,
+			186.0,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/team_member_card.gd"
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578",
+		"rect": [
+			1635.0,
+			550.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			366.666666666667,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@Control@579",
+		"rect": [
+			1635.0,
+			550.0,
+			60.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			366.666666666667,
+			40.0,
+			48.0
+		],
+		"script": "res://src/views/world/widgets/ultimate_gauge.gd"
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@VBoxContainer@580",
+		"rect": [
+			1705.0,
+			550.0,
+			152.0,
+			72.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			366.666666666667,
+			101.333333333333,
+			48.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@VBoxContainer@580/@HBoxContainer@581",
+		"rect": [
+			1705.0,
+			567.0,
+			152.0,
+			20.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			378.0,
+			101.333333333333,
+			13.3333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@VBoxContainer@580/@HBoxContainer@581/@Control@582",
+		"rect": [
+			1705.0,
+			567.0,
+			152.0,
+			20.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			378.0,
+			101.333333333333,
+			13.3333333333333
+		],
+		"script": "res://src/views/ui/ui_marquee_label.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@VBoxContainer@580/@HBoxContainer@581/@Control@582/@Label@583",
+		"rect": [
+			1801.24353027344,
+			562.5,
+			158.0,
+			29.0
+		],
+		"rect_px": [
+			1200.82902018229,
+			375.0,
+			105.333333333333,
+			19.3333333333333
+		],
+		"text": "熵痕（示例）  Lv.1"
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@VBoxContainer@580/@ProgressBar@585",
+		"rect": [
+			1705.0,
+			590.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			393.333333333333,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@VBoxContainer@580/@ProgressBar@586",
+		"rect": [
+			1705.0,
+			599.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			399.333333333333,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@Control@590",
+		"rect": [
+			1867.0,
+			572.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			381.333333333333,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@Control@590/@TextureRect@588",
+		"rect": [
+			1867.0,
+			572.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			381.333333333333,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/@HBoxContainer@578/@Control@590/@Label@589",
+		"rect": [
+			1867.0,
+			572.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			381.333333333333,
+			18.0,
+			18.0
+		],
+		"text": "3"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@105/ReserveBuffOverlay",
+		"rect": [
+			1635.0,
+			550.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			366.666666666667,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "PanelContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106",
+		"rect": [
+			1625.0,
+			636.0,
+			279.0,
+			84.0
+		],
+		"rect_px": [
+			1083.33333333333,
+			424.0,
+			186.0,
+			56.0
+		],
+		"script": "res://src/views/world/widgets/team_member_card.gd"
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591",
+		"rect": [
+			1635.0,
+			642.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			428.0,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@Control@592",
+		"rect": [
+			1635.0,
+			642.0,
+			60.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			428.0,
+			40.0,
+			48.0
+		],
+		"script": "res://src/views/world/widgets/ultimate_gauge.gd"
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@VBoxContainer@593",
+		"rect": [
+			1705.0,
+			642.0,
+			152.0,
+			72.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			428.0,
+			101.333333333333,
+			48.0
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@VBoxContainer@593/@HBoxContainer@594",
+		"rect": [
+			1705.0,
+			659.0,
+			152.0,
+			20.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			439.333333333333,
+			101.333333333333,
+			13.3333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@VBoxContainer@593/@HBoxContainer@594/@Control@595",
+		"rect": [
+			1705.0,
+			659.0,
+			152.0,
+			20.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			439.333333333333,
+			101.333333333333,
+			13.3333333333333
+		],
+		"script": "res://src/views/ui/ui_marquee_label.gd"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@VBoxContainer@593/@HBoxContainer@594/@Control@595/@Label@596",
+		"rect": [
+			1801.24353027344,
+			654.5,
+			158.0,
+			29.0
+		],
+		"rect_px": [
+			1200.82902018229,
+			436.333333333333,
+			105.333333333333,
+			19.3333333333333
+		],
+		"text": "磐守（示例）  Lv.1"
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@VBoxContainer@593/@ProgressBar@598",
+		"rect": [
+			1705.0,
+			682.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			454.666666666667,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "ProgressBar",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@VBoxContainer@593/@ProgressBar@599",
+		"rect": [
+			1705.0,
+			691.0,
+			152.0,
+			6.0
+		],
+		"rect_px": [
+			1136.66666666667,
+			460.666666666667,
+			101.333333333333,
+			4.0
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@Control@603",
+		"rect": [
+			1867.0,
+			664.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			442.666666666667,
+			18.0,
+			18.0
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@Control@603/@TextureRect@601",
+		"rect": [
+			1867.0,
+			664.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			442.666666666667,
+			18.0,
+			18.0
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/@HBoxContainer@591/@Control@603/@Label@602",
+		"rect": [
+			1867.0,
+			664.0,
+			27.0,
+			27.0
+		],
+		"rect_px": [
+			1244.66666666667,
+			442.666666666667,
+			18.0,
+			18.0
+		],
+		"text": "4"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@76/@HBoxContainer@77/HudTeamPanel/@PanelContainer@106/ReserveBuffOverlay",
+		"rect": [
+			1635.0,
+			642.0,
+			259.0,
+			72.0
+		],
+		"rect_px": [
+			1090.0,
+			428.0,
+			172.666666666667,
+			48.0
+		]
+	},
+	{
+		"class": "MarginContainer",
+		"node": "@MarginContainer@80",
+		"rect": [
+			0.0,
+			0.0,
+			1920.0,
+			1080.0
+		],
+		"rect_px": [
+			0.0,
+			0.0,
+			1280.0,
+			720.0
+		]
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@80/@VBoxContainer@81",
+		"rect": [
+			16.0,
+			0.0,
+			1888.0,
+			1064.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			0.0,
+			1258.66666666667,
+			709.333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@Control@78",
+		"rect": [
+			16.0,
+			0.0,
+			1888.0,
+			944.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			0.0,
+			1258.66666666667,
+			629.333333333333
+		]
+	},
+	{
+		"class": "CenterContainer",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79",
+		"rect": [
+			16.0,
+			948.0,
+			1888.0,
+			116.0
+		],
+		"rect_px": [
+			10.6666666666667,
+			632.0,
+			1258.66666666667,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar",
+		"rect": [
+			752.0,
+			948.0,
+			416.0,
+			116.0
+		],
+		"rect_px": [
+			501.333333333333,
+			632.0,
+			277.333333333333,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@82",
+		"rect": [
+			752.0,
+			948.0,
+			123.0,
+			116.0
+		],
+		"rect_px": [
+			501.333333333333,
+			632.0,
+			82.0,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@82/@Control@85",
+		"rect": [
+			752.0,
+			948.0,
+			19.0,
+			116.0
+		],
+		"rect_px": [
+			501.333333333333,
+			632.0,
+			12.6666666666667,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@82/@Control@85/@Label@83",
+		"rect": [
+			752.0,
+			948.0,
+			19.0,
+			116.0
+		],
+		"rect_px": [
+			501.333333333333,
+			632.0,
+			12.6666666666667,
+			77.3333333333333
+		],
+		"text": "3"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@82/@Control@85/@Label@84",
+		"rect": [
+			752.0,
+			1022.84997558594,
+			19.0,
+			24.0
+		],
+		"rect_px": [
+			501.333333333333,
+			681.899983723958,
+			12.6666666666667,
+			16.0
+		],
+		"text": "/ 5"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@82/@Control@86",
+		"rect": [
+			781.0,
+			948.0,
+			94.0,
+			116.0
+		],
+		"rect_px": [
+			520.666666666667,
+			632.0,
+			62.6666666666667,
+			77.3333333333333
+		],
+		"script": "res://src/views/world/widgets/resource_pips_widget.gd"
+	},
+	{
+		"class": "VBoxContainer",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87",
+		"rect": [
+			891.0,
+			948.0,
+			88.0,
+			116.0
+		],
+		"rect_px": [
+			594.0,
+			632.0,
+			58.6666666666667,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "Button",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87/HudReserveSkillButton",
+		"rect": [
+			891.0,
+			948.0,
+			88.0,
+			88.0
+		],
+		"rect_px": [
+			594.0,
+			632.0,
+			58.6666666666667,
+			58.6666666666667
+		],
+		"text": ""
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87/HudReserveSkillButton/@Control@89",
+		"rect": [
+			891.0,
+			948.0,
+			88.0,
+			88.0
+		],
+		"rect_px": [
+			594.0,
+			632.0,
+			58.6666666666667,
+			58.6666666666667
+		],
+		"script": "res://src/views/ui/character_avatar.gd"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87/HudReserveSkillButton/@Control@92",
+		"rect": [
+			945.0,
+			1006.0,
+			28.0,
+			26.0
+		],
+		"rect_px": [
+			630.0,
+			670.666666666667,
+			18.6666666666667,
+			17.3333333333333
+		],
+		"script": "res://src/views/ui/ui_key_badge.gd"
+	},
+	{
+		"class": "TextureRect",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87/HudReserveSkillButton/@Control@92/@TextureRect@90",
+		"rect": [
+			945.0,
+			1006.0,
+			28.0,
+			26.0
+		],
+		"rect_px": [
+			630.0,
+			670.666666666667,
+			18.6666666666667,
+			17.3333333333333
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87/HudReserveSkillButton/@Control@92/@Label@91",
+		"rect": [
+			945.0,
+			1006.0,
+			28.0,
+			26.0
+		],
+		"rect_px": [
+			630.0,
+			670.666666666667,
+			18.6666666666667,
+			17.3333333333333
+		],
+		"text": "E"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@VBoxContainer@87/@Label@93",
+		"rect": [
+			891.0,
+			1040.0,
+			88.0,
+			24.0
+		],
+		"rect_px": [
+			594.0,
+			693.333333333333,
+			58.6666666666667,
+			16.0
+		],
+		"text": "岩鳞  Lv.1"
+	},
+	{
+		"class": "HBoxContainer",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@94",
+		"rect": [
+			995.0,
+			948.0,
+			173.0,
+			116.0
+		],
+		"rect_px": [
+			663.333333333333,
+			632.0,
+			115.333333333333,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@94/@Control@95",
+		"rect": [
+			995.0,
+			948.0,
+			114.0,
+			116.0
+		],
+		"rect_px": [
+			663.333333333333,
+			632.0,
+			76.0,
+			77.3333333333333
+		],
+		"script": "res://src/views/world/widgets/resource_pips_widget.gd"
+	},
+	{
+		"class": "Control",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@94/@Control@98",
+		"rect": [
+			1119.0,
+			948.0,
+			49.0,
+			116.0
+		],
+		"rect_px": [
+			746.0,
+			632.0,
+			32.6666666666667,
+			77.3333333333333
+		]
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@94/@Control@98/@Label@96",
+		"rect": [
+			1119.0,
+			948.0,
+			49.0,
+			116.0
+		],
+		"rect_px": [
+			746.0,
+			632.0,
+			32.6666666666667,
+			77.3333333333333
+		],
+		"text": "3.5"
+	},
+	{
+		"class": "Label",
+		"node": "@MarginContainer@80/@VBoxContainer@81/@CenterContainer@79/HudBottomBar/@HBoxContainer@94/@Control@98/@Label@97",
+		"rect": [
+			1119.0,
+			1022.84997558594,
+			49.0,
+			24.0
+		],
+		"rect_px": [
+			746.0,
+			681.899983723958,
+			32.6666666666667,
+			16.0
+		],
+		"text": "/ 6"
+	}
+]

@@ -1,0 +1,29 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+        {"Name":"SCTitleEditor","Type":"Editor","LoadingPhase":"Default"},
+		{
+			"Name": "UESpiritCodex",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+        {"Name":"CommonUI","Enabled":true},
+		{"Name": "GameplayAbilities", "Enabled": true},
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "ModelViewViewModel",
+			"Enabled": true
+		}
+	]
+}

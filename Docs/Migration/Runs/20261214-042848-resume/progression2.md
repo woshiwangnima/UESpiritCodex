@@ -1,0 +1,5 @@
+# Progression: cumulative XP rejection fixture
+
+Changed `Source/UESpiritCodex/Private/Tests/Progression/SCExperienceCurveTests.cpp`, in `SC.Domain.Experience.NegativeLevelsAndCumulativeCurves`. The old `Add(6, 200.0)` replaced the existing level-6 point; the resulting anchors (0, 200, 900 XP) still increased, so the expected compile failure was wrong. Kept the positive interpolation checks and the rejection assertion. Replaced only the rejection fixture with levels 1 through 3, points `{1: 100, 2: 50}`, matching curve G in Godot `tests/exp_system_smoke.gd:74`.
+
+Verification: compared Godot `src/domain/exp_system/exp_curve_table.gd:130` with UE `FSCExperienceCurve::Compile` in `Private/Domain/Progression/SCExperienceCurve.cpp:69`. Both reject a cumulative value strictly below the preceding level; the new fixture reaches that condition at level 2 (50 < 100). No runtime code changed. Source comparison only: neither UE automation nor the Godot smoke suite was run. No shared build or recursive agent was started.

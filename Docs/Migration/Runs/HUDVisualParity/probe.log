@@ -1,0 +1,134 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070
+
+== 序章流程冒烟 ==
+-- 序章配置与房间位置
+  [PASS] prologue.json 校验通过：[]
+  [PASS] 新游戏入口房间为 prologue_walk
+  [PASS] 点击次数当前为 9
+  [PASS] 摇杆 0 次时保持低透明度
+  [PASS] 引言两行包含正文与出处
+  [PASS] 全部房间数据校验通过
+  [PASS] 四间教学房位于择烟巷左侧
+  [PASS] 五个房间左右无缝相连
+  [PASS] 教学地点只维护一份碰撞区域
+  [PASS] 桌面操作提示使用 A / D 按键 token
+  [PASS] 移动端操作提示使用摇杆说明
+  [PASS] 出生点在房间水平中央
+  [PASS] 空行巷有两岸、坑底、两级上层平台与两岸记录点
+-- 存档兼容
+  [PASS] 普通 reset 默认已解锁（旧流程 / 测试不受影响）
+  [PASS] 序章进度存档可回放
+  [PASS] 未完成时保留点击进度和独立跳、蹲锁
+  [PASS] 普通跳解锁幂等，读档保留跳跃且不附赠下蹲
+  [PASS] 旧档缺字段按行走、跳跃、下蹲、跑步已解锁兼容
+  [PASS] 旧档缺 HUD 字段时保持功能全开
+  [PASS] 普通 reset 默认 HUD 全开
+  [PASS] HUD 解锁项可随探索存档往返
+  [PASS] 非法 HUD 功能 id 被拒绝
+-- 新游戏流程
+2026-12-13T23:12:51.578Z [DEBUG] [PixelFxLayer] [warm] 预热创建 | created=2 requested=2 usec=106055 pools=2
+2026-12-13T23:12:52.436Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=title first=true usec=26832 nodes=40 instances=1
+2026-12-13T23:12:52.437Z [INFO] [AudioService] [play_sound] 首次播放 resource=panel_open.wav event=ui.panel_open bus=SFX path=res://assets/audio/ui/panel_open.wav
+2026-12-13T23:12:52.458Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=explore first=true usec=8451 nodes=97 instances=1
+2026-12-13T23:12:52.458Z [INFO] [AudioService] [play_sound] 首次播放 resource=light_breeze.wav event=ambience.world_air bus=Ambience path=res://assets/audio/ambience/light_breeze.wav
+2026-12-13T23:12:52.470Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(-4, 0) added=["prologue_walk", "quiet_lane"] removed=[] actors=1 rooms=2 usec=1081
+2026-12-13T23:12:52.473Z [DEBUG] [ExplorationWorld] [build] 构建完成 | room=prologue_walk rooms=13 monsters=1 usec=13955 nodes=685 objects=3694
+2026-12-13T23:12:52.479Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=text_reveal first=true usec=5150 nodes=44 instances=2
+  [PASS] 新游戏进入序章先播全屏文字（text_reveal）
+  [PASS] 全屏文字复用 text_reveal 界面
+  [PASS] 界面拿到序章引言
+  [PASS] 引言已按字符排版
+  [PASS] 关闭引言后进入探索
+  [PASS] 新游戏落在序章房间
+  [PASS] 序章初始未解锁行走
+2026-12-13T23:12:59.544Z [DEBUG] [DebugToolbar] [_process] 慢帧 | fps=1 hz=300.0 target=60.0 peak_ms=7046.6 process_ms=7090.19 physics_ms=6.17 phys2d_objects=3 phys2d_pairs=3 draw_calls=390 primitives=5003 nodes=688 orphans=15 objects=3652 resources=438 vmem=22653235 tmem=15250851 static_mem=139725095 | top=explore room=prologue_walk pos=(-8400,656) monsters=1/1 rooms=2 links=0 vfx=1 pooled=1 children=2 loops=1 lights=6 terrain=22 traps={ "thorns": 3, "collapse": 13, "belt": 2 } world_nodes=460 hud_nodes=97 ui_nodes=104 vfx_nodes=108 screens=1 hud_visible=true
+  [PASS] 玩家出生时显示行走教学
+  [PASS] 初始是点击教学
+  [PASS] 序章角色初始为趴姿
+  [PASS] 地图隐藏时跳过显示快照
+0
+  [PASS] 小地图 / 时间 / 队伍栏默认隐藏
+  [PASS] 右上角功能按钮默认全部隐藏
+  [PASS] 预备点初始 0/1
+  [PASS] 空编成不显示幽灵出战者且禁用预备技
+  [PASS] 血量点初始 0.5/1
+  [PASS] 底部资源文本为 0/1 与 0.5/1
+  [PASS] 未解锁时快捷键 / 旧入口不能绕过功能门禁
+  [PASS] 解锁前左右移动被门控
+  [PASS] 解锁前角色停在出生点
+  [PASS] 移动端摇杆 0 次时为最低透明度
+  [PASS] 未解锁时摇杆不接收拖动
+  [PASS] 点空白处不计入进度
+2026-12-13T23:13:00.171Z [INFO] [AudioService] [play_sound] 首次播放 resource=button_click.wav event=ui.button_click bus=SFX path=res://assets/audio/ui/button_click.wav
+0
+  [PASS] 真实鼠标事件点在角色身上计入一次
+  [PASS] 真实触摸事件计入一次
+  [PASS] 触摸后系统补发的鼠标事件不重复计数
+  [PASS] 去重窗口后再点恢复计数
+  [PASS] 第 4 次点击
+  [PASS] 已记录 4 次点击
+  [PASS] 未到 9 次仍不能移动
+  [PASS] 摇杆透明度随点击次数上升（0.54）
+  [PASS] 4 次点击后角色起身到约一半（0.44）
+2026-12-13T23:13:01.184Z [DEBUG] [SaveSystemVM] [_finish_save] 槽位=auto 快照=228us 编码=146us 写入=3363us 总提交=3865us 模块=["team", "exploration", "player", "world_time", "monsters", "progression.characters", "progression.weapons", "progression.equipment", "progression.gacha", "progression.account_resources"]
+  [PASS] 第九次触摸解锁行走
+  [PASS] 第九次触摸后补发模拟鼠标，仍在原位显示移动端原文
+  [PASS] 真实鼠标切回桌面键帽
+  [PASS] 解锁后角色完全站直
+  [PASS] 解锁后摇杆全亮
+  [PASS] 解锁后摇杆恢复拖动
+  [PASS] 行走能力写入探索存档字段
+  [PASS] 解锁时自动存档已落盘
+  [PASS] 第九击自动档只解锁行走
+  [PASS] 触屏 HUD 不显示未解锁的跳跃键或蹲下提示
+  [PASS] 学走后键盘空格和 S 都不能跳、蹲
+  [PASS] 触屏跳跃边沿已消费，下拉仍不下蹲
+2026-12-13T23:13:01.637Z [INFO] [AudioService] [play_sound] 首次播放 resource=step_ground.ogg event=character.step_ground bus=SFX path=res://assets/audio/character/step_ground.ogg
+  [PASS] 解锁后可以正常向右行走
+2026-12-13T23:13:02.862Z [DEBUG] [ExplorationWorld] [_focus_room] 切换 | room=quiet_lane local=(11,656) monsters=1 usec=517
+  [PASS] 向右走进空行巷
+2026-12-13T23:13:03.059Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(-3, 0) added=["run_lane"] removed=[] actors=1 rooms=3 usec=626
+2026-12-13T23:13:03.506Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=49232 active=2 pools=2
+2026-12-13T23:13:03.506Z [DEBUG] [ExplorationWorld] [_focus_room] 切换 | room=run_lane local=(2,656) monsters=1 usec=50162
+  [PASS] 向右走进疾风巷
+2026-12-13T23:13:03.731Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(-2, 0) added=["crouch_lane"] removed=["prologue_walk"] actors=1 rooms=3 usec=415
+2026-12-13T23:13:04.131Z [DEBUG] [ExplorationWorld] [_focus_room] 切换 | room=crouch_lane local=(2,656) monsters=1 usec=922
+  [PASS] 向右走进蛰身巷
+2026-12-13T23:13:04.385Z [DEBUG] [SaveSystemVM] [_finish_save] 槽位=auto 快照=127us 编码=172us 写入=1132us 总提交=1703us 模块=["exploration", "world_time", "monsters"]
+2026-12-13T23:13:04.544Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(-1, 0) added=["training_ground", "start_room", "slime_trial"] removed=["quiet_lane"] actors=11 rooms=5 usec=2776
+2026-12-13T23:13:04.720Z [DEBUG] [DebugToolbar] [_process] 慢帧 | fps=372 hz=300.0 target=60.0 peak_ms=34.9 process_ms=84.76 physics_ms=1.40 phys2d_objects=9 phys2d_pairs=13 draw_calls=469 primitives=7397 nodes=813 orphans=15 objects=4125 resources=455 vmem=33245143 tmem=22967619 static_mem=143451519 | top=explore room=crouch_lane pos=(-11,656) monsters=11/11 rooms=5 links=2 vfx=2 pooled=1 children=3 loops=2 lights=6 terrain=22 traps={ "thorns": 3, "collapse": 13, "belt": 2 } world_nodes=498 hud_nodes=97 ui_nodes=104 vfx_nodes=194 screens=1 hud_visible=true
+2026-12-13T23:13:04.880Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=49778 active=3 pools=2
+2026-12-13T23:13:04.928Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=48158 active=4 pools=2
+2026-12-13T23:13:04.971Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.breakable_idle pixelfx=ice/ice-crystal key=world.interact.breakable_idle|1.000|0|back usec=41968 active=5 pools=2
+2026-12-13T23:13:04.985Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.pickup.health_idle pixelfx=pickups/heart-pickup key=world.pickup.health_idle|1.000|0|front usec=13300 active=6 pools=2
+2026-12-13T23:13:04.995Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.pickup.spare_idle pixelfx=pickups/gem-spin key=world.pickup.spare_idle|1.000|0|front usec=10444 active=7 pools=2
+2026-12-13T23:13:04.995Z [DEBUG] [ExplorationWorld] [_focus_room] 切换 | room=start_room local=(2,656) monsters=11 usec=166072
+2026-12-13T23:13:06.085Z [INFO] [AudioService] [play_sound] 首次播放 resource=embers.wav event=ambience.fire bus=Ambience path=res://assets/audio/ambience/embers.wav
+  [PASS] 继续向右走进择烟巷
+  [PASS] 跨四个接缝仍是同一个玩家节点
+2026-12-13T23:13:06.126Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(-3, 0) added=["prologue_walk", "quiet_lane", "run_lane"] removed=[] actors=1 rooms=3 usec=893
+2026-12-13T23:13:06.127Z [DEBUG] [ExplorationWorld] [warp_to_state] 完成 | room=quiet_lane monsters=1 usec=2728 nodes=1048 objects=5001
+2026-12-13T23:13:06.132Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(-4, 0) added=["prologue_walk", "quiet_lane"] removed=[] actors=1 rooms=2 usec=502
+2026-12-13T23:13:06.133Z [DEBUG] [ExplorationWorld] [warp_to_state] 完成 | room=prologue_walk monsters=1 usec=1154 nodes=1048 objects=5001
+  [PASS] 解锁后重进序章不重播引言
+  [PASS] 重进序章保持操作说明
+  [PASS] 重进序章操作提示仍会显示
+  [PASS] 离开提示区域后操作提示收起
+  [PASS] 再次回到该地点操作提示重新显示
+  [PASS] GM 一键解锁全部界面
+  [PASS] 首次解锁立即取得地图快照
+  [PASS] GM 解锁后小地图 / 时间 / 队伍栏显示
+  [PASS] GM 解锁后右上角功能按钮全部显示
+2026-12-13T23:13:06.308Z [DEBUG] [SaveSystemVM] [_finish_save] 槽位=auto 快照=130us 编码=228us 写入=1524us 总提交=2369us 模块=["exploration", "world_time", "monsters"]
+  [PASS] HUD 解锁写入探索存档
+  [PASS] 跳跃授权后显示触屏按钮，下蹲仍锁住
+  [PASS] 普通跳授权不解锁 S 下蹲
+2026-12-13T23:13:06.372Z [INFO] [AudioService] [play_sound] 首次播放 resource=jump_tick.wav event=character.jump bus=SFX path=res://assets/audio/character/jump_tick.wav
+  [PASS] 键盘空格触发普通跳
+  [PASS] 空中再次按跳不会变成二段跳
+  [PASS] 跳跃授权后下拉摇杆仍不下蹲
+  [PASS] 落地后触屏按钮触发普通跳
+== 完成：失败 0 ==
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

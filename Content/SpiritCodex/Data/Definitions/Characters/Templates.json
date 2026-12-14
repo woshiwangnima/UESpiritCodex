@@ -1,0 +1,368 @@
+{
+  "characters": [
+    {
+      "advanced_stats": {
+        "AbnormalHit": 0,
+        "AbnormalResist": 0,
+        "BreakPower": 0,
+        "CritDamage": 50,
+        "CritRate": 5,
+        "DefPen": 0,
+        "ElementalMastery": 0,
+        "ElementalResistance": 0,
+        "EnergyRegen": 0,
+        "HealPower": 0,
+        "MrPen": 0,
+        "ReceivedHealPower": 0,
+        "ReceivedShieldPower": 0,
+        "ShieldPower": 0
+      },
+      "awakening_id": "AW_CH_0001",
+      "base_stats": {
+        "HP": 100,
+        "MATK": 40,
+        "MDEF": 25,
+        "PATK": 50,
+        "PDEF": 30,
+        "SPD": 100
+      },
+      "character_id": "CH_0001",
+      "description": "（示例档案）游走于熵增边缘的观测者，习惯在秩序崩塌之前先行一步。",
+      "display_name": "熵痕（示例）",
+      "element": "Fire",
+      "exp_curve_key": "Exp.Output",
+      "main_role": "ENTROPY",
+      "max_level": 100,
+      "rarity": "SSR",
+      "skills": [
+        {
+          "skill_id": "SK_CH_0001_BA",
+          "skill_type": "basic_attack"
+        },
+        {
+          "skill_id": "SK_CH_0001_AS",
+          "skill_type": "active"
+        },
+        {
+          "skill_id": "SK_CH_0001_ULT",
+          "skill_type": "ultimate"
+        },
+        {
+          "skill_id": "SK_CH_0001_PSV",
+          "skill_type": "passive"
+        },
+        {
+          "skill_id": "SK_CH_0001_RES",
+          "skill_type": "reserve"
+        }
+      ],
+      "stat_growth_per_level": {
+        "HP": 9.0909,
+        "MATK": 3.6364,
+        "MDEF": 2.5253,
+        "PATK": 4.5455,
+        "PDEF": 3.0303,
+        "SPD": 0.5051
+      },
+      "sub_role": "SINGULARITY",
+      "talent_tree_id": "TT_CH_0001",
+      "title": "熵火行者",
+      "youwang": "YOUWANG_01"
+    },
+    {
+      "advanced_stats": {
+        "AbnormalHit": 0,
+        "AbnormalResist": 10,
+        "BreakPower": 0,
+        "CritDamage": 50,
+        "CritRate": 3,
+        "DefPen": 0,
+        "ElementalMastery": 0,
+        "ElementalResistance": 0,
+        "EnergyRegen": 0,
+        "HealPower": 0,
+        "MrPen": 0,
+        "ReceivedHealPower": 0,
+        "ReceivedShieldPower": 0,
+        "ShieldPower": 10
+      },
+      "awakening_id": "AW_CH_0002",
+      "base_stats": {
+        "HP": 150,
+        "MATK": 20,
+        "MDEF": 45,
+        "PATK": 30,
+        "PDEF": 50,
+        "SPD": 90
+      },
+      "character_id": "CH_0002",
+      "description": "（示例档案）磐石般的守护者，以静制动的中坚力量。",
+      "display_name": "磐守（示例）",
+      "element": "Metal",
+      "exp_curve_key": "Exp.Tank",
+      "main_role": "GUARD",
+      "max_level": 120,
+      "rarity": "SR",
+      "skills": [
+        {
+          "skill_id": "SK_CH_0002_BA",
+          "skill_type": "basic_attack"
+        },
+        {
+          "skill_id": "SK_CH_0002_AS",
+          "skill_type": "active"
+        },
+        {
+          "skill_id": "SK_CH_0002_ULT",
+          "skill_type": "ultimate"
+        },
+        {
+          "skill_id": "SK_CH_0002_PSV",
+          "skill_type": "passive"
+        },
+        {
+          "skill_id": "SK_CH_0002_RES",
+          "skill_type": "reserve"
+        }
+      ],
+      "stat_growth_per_level": {
+        "HP": 12.0,
+        "MATK": 1.5,
+        "MDEF": 4.5,
+        "PATK": 2.5,
+        "PDEF": 5.0,
+        "SPD": 0.4
+      },
+      "sub_role": "FOUNDATION",
+      "talent_tree_id": "TT_CH_0002",
+      "title": "守阵者",
+      "youwang": "YOUWANG_02"
+    },
+    {
+      "advanced_stats": {
+        "AbnormalHit": 0,
+        "AbnormalResist": 15,
+        "BreakPower": 0,
+        "CritDamage": 50,
+        "CritRate": 5,
+        "DefPen": 0,
+        "ElementalMastery": 0,
+        "ElementalResistance": 0,
+        "EnergyRegen": 0,
+        "HealPower": 0,
+        "MrPen": 0,
+        "ReceivedHealPower": 0,
+        "ReceivedShieldPower": 0,
+        "ShieldPower": 20
+      },
+      "awakening_id": "AW_CH_0003",
+      "base_stats": {
+        "HP": 160,
+        "MATK": 20,
+        "MDEF": 58,
+        "PATK": 34,
+        "PDEF": 58,
+        "SPD": 96
+      },
+      "character_id": "CH_0003",
+      "description": "背负岩甲而行的守土者。以土为骨，以鳞为盾——他不擅奔袭，也从不后退；凡他站定的地方，便是一条谁也越不过的界线。传说他与一头古老的岩龟立下鳞契，龟甲化为他周身的岩鳞，龟息化作他沉稳的呼吸。同袍常笑他沉默寡言，却也都承认：把后背交给他，比交给任何一堵城墙都可靠。",
+      "display_name": "岩鳞",
+      "element": "Earth",
+      "exp_curve_key": "Exp.Tank",
+      "main_role": "GUARD",
+      "max_level": 100,
+      "rarity": "UR",
+      "recommended_build": {
+        "effort": {
+          "HP": 100,
+          "MDEF": 200,
+          "PDEF": 200
+        },
+        "nature_up": [
+          "PDEF",
+          "MDEF",
+          "PATK",
+          "HP"
+        ],
+        "primary_priority": [
+          "ShieldPower",
+          "EnergyRegen",
+          "DefPercent",
+          "MrPercent",
+          "HpPercent",
+          "AtkPercent"
+        ],
+        "signature_weapon": "WP_0004",
+        "sub_priority": [
+          "EnergyRegen",
+          "DefPercent",
+          "MrPercent",
+          "HpPercent",
+          "AtkPercent",
+          "DefFlat",
+          "MrFlat",
+          "HpFlat",
+          "AtkFlat"
+        ],
+        "suits": {
+          "Inner": "SUIT_INNER_01",
+          "Outer": "SUIT_CRIT_01"
+        },
+        "summary": "满级、天资全满、满觉醒、满天赋。双防、物攻和生命加强，其他平调。双防各200努力，生命100。镇岳·负甲满精炼。",
+        "weapon": "WP_0004"
+      },
+      "skills": [
+        {
+          "skill_id": "SK_YL_BA",
+          "skill_type": "basic_attack"
+        },
+        {
+          "skill_id": "SK_YL_AS",
+          "skill_type": "active"
+        },
+        {
+          "skill_id": "SK_YL_ULT",
+          "skill_type": "ultimate"
+        },
+        {
+          "skill_id": "SK_YL_PSV",
+          "skill_type": "passive"
+        },
+        {
+          "skill_id": "SK_YL_RES",
+          "skill_type": "reserve"
+        }
+      ],
+      "stat_growth_per_level": {
+        "HP": 16.0,
+        "MATK": 2.0,
+        "MDEF": 5.8,
+        "PATK": 3.4,
+        "PDEF": 5.8,
+        "SPD": 0.34
+      },
+      "sub_role": "FOUNDATION",
+      "talent_tree_id": "TT_CH_0003",
+      "title": "负甲而行的守土者",
+      "youwang": "YOUWANG_03"
+    },
+    {
+      "advanced_stats": {
+        "AbnormalHit": 12,
+        "AbnormalResist": 0,
+        "BreakPower": 0,
+        "CritDamage": 60,
+        "CritRate": 8,
+        "DefPen": 0,
+        "ElementalMastery": 0,
+        "ElementalResistance": 0,
+        "EnergyRegen": 0,
+        "HealPower": 0,
+        "MrPen": 8,
+        "ReceivedHealPower": 0,
+        "ReceivedShieldPower": 0,
+        "ShieldPower": 0
+      },
+      "awakening_id": "AW_CH_0004",
+      "base_stats": {
+        "HP": 110,
+        "MATK": 58,
+        "MDEF": 34,
+        "PATK": 24,
+        "PDEF": 28,
+        "SPD": 102
+      },
+      "character_id": "CH_0004",
+      "description": "砗磲族生活在幻想生态的地下盐湖与土脉浅海，以足丝锚定地脉，壳表常年覆土，像一块会呼吸的界碑。它们不主动争斗，只记录战斗中的「地脉震证」：每当队友发起反击，震动沿地脉传入壳内，它便分泌土珍珠质，把这次反击包裹成一颗「结核珠」。壳内珠层越多，说明团队承受并回击的敌意越多。达到十二层后，它开壳宣判，珠链入地，引地脉镇压敌方。",
+      "display_name": "砾砗磲",
+      "element": "Earth",
+      "exp_curve_key": "Exp.Output",
+      "main_role": "ENTROPY",
+      "max_level": 100,
+      "rarity": "UR",
+      "recommended_build": {
+        "effort": {
+          "HP": 100,
+          "MATK": 200,
+          "SPD": 200
+        },
+        "nature_up": [
+          "MATK",
+          "SPD"
+        ],
+        "primary_priority": [
+          "MrPen",
+          "CritRate",
+          "ApPercent",
+          "SpeedPercent"
+        ],
+        "signature_weapon": "",
+        "sub_priority": [
+          "ApPercent",
+          "SpeedPercent",
+          "ApFlat",
+          "SpeedFlat",
+          "MrPen",
+          "CritRate",
+          "CritDamage"
+        ],
+        "suits": {
+          "Inner": "SUIT_INNER_01",
+          "Outer": "SUIT_CRIT_01"
+        },
+        "summary": "满级、天资全满、满觉醒、满天赋。主堆法强与速度。暂用通用武器调和·量衡。",
+        "weapon": "WP_0002"
+      },
+      "skills": [
+        {
+          "skill_id": "SK_LCQ_BA",
+          "skill_type": "basic_attack"
+        },
+        {
+          "skill_id": "SK_LCQ_AS",
+          "skill_type": "active"
+        },
+        {
+          "skill_id": "SK_LCQ_ULT",
+          "skill_type": "ultimate"
+        },
+        {
+          "skill_id": "SK_LCQ_PSV",
+          "skill_type": "passive"
+        },
+        {
+          "skill_id": "SK_LCQ_RES",
+          "skill_type": "reserve"
+        }
+      ],
+      "stat_growth_per_level": {
+        "HP": 9.5,
+        "MATK": 5.5,
+        "MDEF": 3.2,
+        "PATK": 2.0,
+        "PDEF": 2.6,
+        "SPD": 0.5
+      },
+      "sub_role": "COLLAPSE",
+      "talent_tree_id": "TT_CH_0004",
+      "title": "载珠的界碑",
+      "ultimate_resource_id": "tectonic_pearl",
+      "ultimate_resource_max": 18,
+      "youwang": "YOUWANG_04"
+    }
+  ],
+  "description": "养成仿实现角色模板。CH_0003 岩鳞、CH_0004 砾砗磲为正式角色数据；CH_0001 / CH_0002 为对照用示例模板。",
+  "id": "character_templates",
+  "name": "角色模板（养成仿实现样例）",
+  "source_sha256": {
+    "data/data_assets/progression/awakening_defs.json": "5f827fe9ffec0a4a79460c694fe92b9fb09ce3b31829dceabc365bafec09310b",
+    "data/data_assets/progression/character_templates.json": "ced5a45e7662e040a48f676f7c5b152062d1a0ef60e886a8804f7cc85a20e2db",
+    "data/data_assets/progression/exp_curves.json": "d108ee9ff65726ce1c6976b8e61abf0c43f28fac9555fd08e6efb76e5bb805e7",
+    "data/data_assets/progression/skill_defs.json": "5cf9cfb699ea8fb3a5f7cc55790ee17f9a2d577e1660fabb96af814f33b357ab",
+    "data/data_assets/progression/suit_defs.json": "7e95e4bc73f52c65ca05d325ddf80ec85c05d37a5480f99d48cfbe73edb55a49",
+    "data/data_assets/progression/talent_trees.json": "5cd3cb55635c2435456eb035211be26e4a167b5c6c674f00d589f96a553f6e0b",
+    "data/data_assets/progression/weapon_defs.json": "1123c676f0946364774260c3fa67b4d81efd9de545abf1fb98fcbda797a3519a",
+    "data/data_tables/equipment_table.json": "31f6e88c2ee6bcd7b70038d9c387208f3d3036b6842f4aec3eb740788d8103f4"
+  },
+  "version": 1
+}

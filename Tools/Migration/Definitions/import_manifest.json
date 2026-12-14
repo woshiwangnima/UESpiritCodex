@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source_commit": "987c87d5a0298ba64bef40f56f95c486b1f2f1ea",
+  "content_digest": "9f5e8c61c39965fa8489495d228820c1f9b1b470a2f0545d1887360e9d651128",
+  "source_files": {
+    "data/data_assets/progression/exp_curves.json": {
+      "sha256": "d108ee9ff65726ce1c6976b8e61abf0c43f28fac9555fd08e6efb76e5bb805e7"
+    },
+    "data/data_assets/progression/equip_curves.json": {
+      "sha256": "df91c9b40a441d5b4ad04980834b60d57a7117bd81acf879af137cd16d76a1b5"
+    },
+    "data/data_assets/progression/character_templates.json": {
+      "sha256": "ced5a45e7662e040a48f676f7c5b152062d1a0ef60e886a8804f7cc85a20e2db"
+    },
+    "data/data_assets/progression/equipment_instances.json": {
+      "sha256": "b0cd565fb4aca7b5f4e372eba462b2eaa878cd3847b2176e48c0a29634199cb5"
+    },
+    "data/data_assets/progression/suit_defs.json": {
+      "sha256": "7e95e4bc73f52c65ca05d325ddf80ec85c05d37a5480f99d48cfbe73edb55a49"
+    },
+    "data/data_assets/progression/ascension_phases.json": {
+      "sha256": "94928d15b88f9aaeb46697383766eb060d2b4362ca9a156707e8ef9364440d18"
+    },
+    "data/data_assets/progression/aptitude_roll.json": {
+      "sha256": "023de167201634f46b2a83b4dda99f29f7291aa6358e3581520a8d81bc8e6151"
+    },
+    "data/data_assets/progression/effort_config.json": {
+      "sha256": "affbd2758e25f2f557bb5bbb1ecaa4eabc863fe9999db59e5ee28bff7de5bd06"
+    },
+    "data/data_assets/progression/progression_config.json": {
+      "sha256": "6b0dce2714e4472abefa97762da0ae1ad96da0ad6653ce39dc414c4de9cc3ffd"
+    },
+    "data/data_tables/equipment_table.json": {
+      "sha256": "31f6e88c2ee6bcd7b70038d9c387208f3d3036b6842f4aec3eb740788d8103f4"
+    },
+    "data/data_tables/nature_table.json": {
+      "sha256": "89b7000f7d246ae7e481759d5cdec181a1ff2683e0e694b4e76dbfcf2d4569f1"
+    }
+  },
+  "counts": {
+    "curves": 8,
+    "characters": 4,
+    "equipment_fixtures": 11,
+    "suits": 2,
+    "ascension_phases": 7
+  }
+}

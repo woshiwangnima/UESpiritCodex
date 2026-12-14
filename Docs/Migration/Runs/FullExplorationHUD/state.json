@@ -1,0 +1,620 @@
+{
+	"bottom": {
+		"health": {
+			"animating": false,
+			"current": 3.5,
+			"flash_count": 0,
+			"lit": [
+				1.0,
+				1.0,
+				1.0,
+				0.5,
+				0.0,
+				0.0
+			],
+			"lit_count": 3,
+			"maximum": 6,
+			"pip_gap": 6.0,
+			"pip_size": 14.0,
+			"pop_pending": 0
+		},
+		"health_layout": {
+			"alignment": 0,
+			"center_delta": 0.0,
+			"current_center_y": 1006.0,
+			"current_font": 35,
+			"max_center_y": 1034.84997558594,
+			"max_font": 16,
+			"max_top_y": 1022.84997558594,
+			"pip_center_y": 1006.0
+		},
+		"spare": {
+			"animating": false,
+			"current": 3.0,
+			"flash_count": 0,
+			"lit": [
+				1.0,
+				1.0,
+				1.0,
+				0.0,
+				0.0
+			],
+			"lit_count": 3,
+			"maximum": 5,
+			"pip_gap": 6.0,
+			"pip_size": 14.0,
+			"pop_pending": 0
+		},
+		"spare_layout": {
+			"alignment": 2,
+			"center_delta": 0.0,
+			"current_center_y": 1006.0,
+			"current_font": 35,
+			"max_center_y": 1034.84997558594,
+			"max_font": 16,
+			"max_top_y": 1022.84997558594,
+			"pip_center_y": 1006.0
+		}
+	},
+	"exploration": {
+		"activated_anchors": [],
+		"broken_passages": [],
+		"campfire_cooldowns": {},
+		"checkpoint_id": "",
+		"checkpoint_room_id": "",
+		"checkpoint_x": 0.0,
+		"checkpoint_y": 0.0,
+		"circle_return_x": 0.0,
+		"circle_return_y": 0.0,
+		"collected_pickups": [],
+		"completed_dialogues": [],
+		"crouch_unlocked": true,
+		"destroyed_breakables": [],
+		"explored_areas": [
+			[
+				-360.0,
+				386.0,
+				960.0,
+				110.0
+			],
+			[
+				-336.0,
+				496.0,
+				936.0,
+				16.0
+			],
+			[
+				-288.0,
+				512.0,
+				888.0,
+				16.0
+			],
+			[
+				-240.0,
+				528.0,
+				840.0,
+				16.0
+			],
+			[
+				-192.0,
+				544.0,
+				792.0,
+				16.0
+			],
+			[
+				-160.0,
+				560.0,
+				704.0,
+				16.0
+			],
+			[
+				-360.0,
+				576.0,
+				840.0,
+				32.0
+			],
+			[
+				-360.0,
+				608.0,
+				960.0,
+				64.0
+			]
+		],
+		"grass_regrowth": {},
+		"gravity_x": 0.0,
+		"gravity_y": 1.0,
+		"has_position": true,
+		"hud_unlocked": [
+			"minimap",
+			"world_clock",
+			"team_panel",
+			"function_gacha",
+			"function_inventory",
+			"function_team",
+			"function_character",
+			"function_zodiac"
+		],
+		"jump_unlocked": true,
+		"opened_chests": [],
+		"pickup_respawn_deadlines": {},
+		"room_id": "start_room",
+		"run_unlocked": true,
+		"solved_pillars": [],
+		"swim_unlocked": false,
+		"walk_taps": 0,
+		"walk_unlocked": true,
+		"x": 120.0,
+		"y": 656.0
+	},
+	"features": {
+		"functions": {
+			"character": true,
+			"gacha": true,
+			"inventory": true,
+			"team": true,
+			"zodiac": true
+		},
+		"minimap": true,
+		"team": true,
+		"world_clock": true
+	},
+	"locale": "zh_CN",
+	"player": {
+		"abilities": [
+			{
+				"cooldown": 0.0,
+				"display_name": "马·疾驰",
+				"id": "horse_gallop",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "兔·连跳",
+				"id": "rabbit_double_jump",
+				"max_rank": 3,
+				"passive": true,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "鼠·夜视与隐身",
+				"id": "rat_stealth",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "羊·攀壁与食草",
+				"id": "goat_climb",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "虎·冲刺",
+				"id": "tiger_dash",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "鸡·显形",
+				"id": "rooster_glide",
+				"max_rank": 3,
+				"passive": true,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "犬·寻宝",
+				"id": "dog_treasure",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "蛇·游沙",
+				"id": "snake_dive",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "猴·钩索",
+				"id": "monkey_grapple",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "龙·驭风",
+				"id": "dragon_wind",
+				"max_rank": 2,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "猪·变形",
+				"id": "pig_resize",
+				"max_rank": 2,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			},
+			{
+				"cooldown": 0.0,
+				"display_name": "牛·冲撞",
+				"id": "ox_charge",
+				"max_rank": 3,
+				"passive": false,
+				"rank": 0,
+				"selected": false,
+				"unlocked": false
+			}
+		],
+		"appearance_color": "(0.4784, 0.8431, 0.9412, 1.0)",
+		"display_name": "旅者",
+		"effects": [],
+		"exp": 0,
+		"exp_ratio": 0.0,
+		"exp_to_next": 0,
+		"health": 3.5,
+		"health_points": 3.5,
+		"level": 30,
+		"max_health": 6.0,
+		"max_health_points": 6.0,
+		"max_level": 30,
+		"maxed": true,
+		"movement_overrides": {},
+		"ok": true,
+		"player_id": "PLAYER_TRAVELER",
+		"stage": 4,
+		"stage_name": "行界",
+		"stamina": {
+			"activity": "idle",
+			"blocked": false,
+			"changed": false,
+			"current": 158.0796,
+			"max": 160.0,
+			"ratio": 0.987997499999997,
+			"regen": 25.0
+		},
+		"team_slots": 4
+	},
+	"skill": {
+		"disabled": false,
+		"key": "E",
+		"key_visible": true,
+		"tooltip": "预备技（E）",
+		"visible": true
+	},
+	"team": {
+		"active": {
+			"active": true,
+			"avatar_initial": "岩",
+			"character_id": "CH_0003",
+			"element": "Earth",
+			"element_color": "(0.851, 0.4667, 0.0235, 1.0)",
+			"element_name": "土",
+			"element_set": [
+				"Earth"
+			],
+			"empty": false,
+			"gauge": 0.0,
+			"gauge_kind": "energy",
+			"gauge_max": 120.0,
+			"hp": 162,
+			"index": 0,
+			"level": 1,
+			"max_hp": 162,
+			"name": "岩鳞",
+			"rarity": "UR",
+			"rarity_rank": 5,
+			"reserve_buffs": [],
+			"selected": true,
+			"ultimate_resource_id": "energy",
+			"ultimate_resource_max": 0.0,
+			"unlocked": true
+		},
+		"active_index": 0,
+		"deployed": 0,
+		"max_members": 4,
+		"max_teams": 8,
+		"member_count": 4,
+		"name_limit": 16,
+		"ok": true,
+		"reserve_buffs": {
+			"b1": "",
+			"b2": ""
+		},
+		"roster": [
+			{
+				"ascension": 0,
+				"ascension_max": 5,
+				"avatar_initial": "岩",
+				"awakening": 0,
+				"character_id": "CH_0003",
+				"element": "Earth",
+				"element_color": "(0.851, 0.4667, 0.0235, 1.0)",
+				"element_name": "土",
+				"exp_progress": 0.0,
+				"in_team": true,
+				"level": 1,
+				"main_role": "GUARD",
+				"main_role_description": "以坚守、恢复与根基强化维持战线，承担生存与抗伤职责。",
+				"main_role_duties": [
+					"治疗",
+					"护盾",
+					"减伤",
+					"嘲讽",
+					"复活"
+				],
+				"main_role_icon": "res://assets/art/progression/role_icons/guard.svg",
+				"main_role_name": "守正",
+				"max_level": 100,
+				"name": "岩鳞",
+				"rarity": "UR",
+				"rarity_name": "传说",
+				"rarity_rank": 5,
+				"role": "守正 · 固本",
+				"selected": true,
+				"sub_role": "FOUNDATION",
+				"team_index": 0,
+				"title": "负甲而行的守土者"
+			},
+			{
+				"ascension": 0,
+				"ascension_max": 5,
+				"avatar_initial": "砾",
+				"awakening": 0,
+				"character_id": "CH_0004",
+				"element": "Earth",
+				"element_color": "(0.851, 0.4667, 0.0235, 1.0)",
+				"element_name": "土",
+				"exp_progress": 0.0,
+				"in_team": true,
+				"level": 1,
+				"main_role": "ENTROPY",
+				"main_role_description": "以不可逆的消耗与扩散压垮敌人，承担队伍的主要输出职责。",
+				"main_role_duties": [
+					"主要输出",
+					"单点",
+					"对双",
+					"对三",
+					"对群"
+				],
+				"main_role_icon": "res://assets/art/progression/role_icons/entropy.svg",
+				"main_role_name": "熵增",
+				"max_level": 100,
+				"name": "砾砗磲",
+				"rarity": "UR",
+				"rarity_name": "传说",
+				"rarity_rank": 5,
+				"role": "熵增 · 坍缩",
+				"selected": false,
+				"sub_role": "COLLAPSE",
+				"team_index": 1,
+				"title": "载珠的界碑"
+			},
+			{
+				"ascension": 0,
+				"ascension_max": 5,
+				"avatar_initial": "熵",
+				"awakening": 0,
+				"character_id": "CH_0001",
+				"element": "Fire",
+				"element_color": "(0.9725, 0.4431, 0.4431, 1.0)",
+				"element_name": "火",
+				"exp_progress": 0.0,
+				"in_team": true,
+				"level": 1,
+				"main_role": "ENTROPY",
+				"main_role_description": "以不可逆的消耗与扩散压垮敌人，承担队伍的主要输出职责。",
+				"main_role_duties": [
+					"主要输出",
+					"单点",
+					"对双",
+					"对三",
+					"对群"
+				],
+				"main_role_icon": "res://assets/art/progression/role_icons/entropy.svg",
+				"main_role_name": "熵增",
+				"max_level": 100,
+				"name": "熵痕（示例）",
+				"rarity": "SSR",
+				"rarity_name": "史诗",
+				"rarity_rank": 4,
+				"role": "熵增 · 奇点",
+				"selected": false,
+				"sub_role": "SINGULARITY",
+				"team_index": 2,
+				"title": "熵火行者"
+			},
+			{
+				"ascension": 0,
+				"ascension_max": 6,
+				"avatar_initial": "磐",
+				"awakening": 0,
+				"character_id": "CH_0002",
+				"element": "Metal",
+				"element_color": "(0.9843, 0.749, 0.1412, 1.0)",
+				"element_name": "金",
+				"exp_progress": 0.0,
+				"in_team": true,
+				"level": 1,
+				"main_role": "GUARD",
+				"main_role_description": "以坚守、恢复与根基强化维持战线，承担生存与抗伤职责。",
+				"main_role_duties": [
+					"治疗",
+					"护盾",
+					"减伤",
+					"嘲讽",
+					"复活"
+				],
+				"main_role_icon": "res://assets/art/progression/role_icons/guard.svg",
+				"main_role_name": "守正",
+				"max_level": 120,
+				"name": "磐守（示例）",
+				"rarity": "SR",
+				"rarity_name": "精英",
+				"rarity_rank": 3,
+				"role": "守正 · 固本",
+				"selected": false,
+				"sub_role": "FOUNDATION",
+				"team_index": 3,
+				"title": "守阵者"
+			}
+		],
+		"selected_slot": 0,
+		"slots": [
+			{
+				"active": true,
+				"avatar_initial": "岩",
+				"character_id": "CH_0003",
+				"element": "Earth",
+				"element_color": "(0.851, 0.4667, 0.0235, 1.0)",
+				"element_name": "土",
+				"element_set": [
+					"Earth"
+				],
+				"empty": false,
+				"gauge": 0.0,
+				"gauge_kind": "energy",
+				"gauge_max": 120.0,
+				"hp": 162,
+				"index": 0,
+				"level": 1,
+				"max_hp": 162,
+				"name": "岩鳞",
+				"rarity": "UR",
+				"rarity_rank": 5,
+				"reserve_buffs": [],
+				"selected": true,
+				"ultimate_resource_id": "energy",
+				"ultimate_resource_max": 0.0,
+				"unlocked": true
+			},
+			{
+				"active": false,
+				"avatar_initial": "砾",
+				"character_id": "CH_0004",
+				"element": "Earth",
+				"element_color": "(0.851, 0.4667, 0.0235, 1.0)",
+				"element_name": "土",
+				"element_set": [
+					"Earth"
+				],
+				"empty": false,
+				"gauge": 0.0,
+				"gauge_kind": "special",
+				"gauge_max": 18.0,
+				"hp": 106,
+				"index": 1,
+				"level": 1,
+				"max_hp": 106,
+				"name": "砾砗磲",
+				"rarity": "UR",
+				"rarity_rank": 5,
+				"reserve_buffs": [],
+				"selected": false,
+				"ultimate_resource_id": "tectonic_pearl",
+				"ultimate_resource_max": 18.0,
+				"unlocked": true
+			},
+			{
+				"active": false,
+				"avatar_initial": "熵",
+				"character_id": "CH_0001",
+				"element": "Fire",
+				"element_color": "(0.9725, 0.4431, 0.4431, 1.0)",
+				"element_name": "火",
+				"element_set": [
+					"Fire"
+				],
+				"empty": false,
+				"gauge": 0.0,
+				"gauge_kind": "energy",
+				"gauge_max": 120.0,
+				"hp": 99,
+				"index": 2,
+				"level": 1,
+				"max_hp": 99,
+				"name": "熵痕（示例）",
+				"rarity": "SSR",
+				"rarity_rank": 4,
+				"reserve_buffs": [],
+				"selected": false,
+				"ultimate_resource_id": "energy",
+				"ultimate_resource_max": 0.0,
+				"unlocked": true
+			},
+			{
+				"active": false,
+				"avatar_initial": "磐",
+				"character_id": "CH_0002",
+				"element": "Metal",
+				"element_color": "(0.9843, 0.749, 0.1412, 1.0)",
+				"element_name": "金",
+				"element_set": [
+					"Metal"
+				],
+				"empty": false,
+				"gauge": 0.0,
+				"gauge_kind": "energy",
+				"gauge_max": 120.0,
+				"hp": 440,
+				"index": 3,
+				"level": 1,
+				"max_hp": 440,
+				"name": "磐守（示例）",
+				"rarity": "SR",
+				"rarity_rank": 3,
+				"reserve_buffs": [],
+				"selected": false,
+				"ultimate_resource_id": "energy",
+				"ultimate_resource_max": 0.0,
+				"unlocked": true
+			}
+		],
+		"spare": {
+			"max": 5,
+			"points": 3.0
+		},
+		"team": 0,
+		"titles": [
+			"队伍 1"
+		],
+		"unlocked_count": 4
+	},
+	"top": "explore"
+}

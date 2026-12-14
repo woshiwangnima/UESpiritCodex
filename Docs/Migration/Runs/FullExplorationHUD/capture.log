@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+isolated user path: Z:/FullHUD-aiquej/profile/Godot/app_userdata/SpiritCodex
+2026-12-13T23:34:42.740Z [DEBUG] [PixelFxLayer] [warm] 预热创建 | created=2 requested=2 usec=123470 pools=2
+2026-12-13T23:34:43.608Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=title first=true usec=29560 nodes=40 instances=1
+2026-12-13T23:34:43.610Z [INFO] [AudioService] [play_sound] 首次播放 resource=panel_open.wav event=ui.panel_open bus=SFX path=res://assets/audio/ui/panel_open.wav
+2026-12-13T23:34:43.629Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=explore first=true usec=9584 nodes=111 instances=1
+2026-12-13T23:34:43.630Z [INFO] [AudioService] [play_sound] 首次播放 resource=light_breeze.wav event=ambience.world_air bus=Ambience path=res://assets/audio/ambience/light_breeze.wav
+2026-12-13T23:34:43.645Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(0, 0) added=["training_ground", "crouch_lane", "start_room", "anchor_grove", "slime_trial", "grove_hollow"] removed=[] actors=17 rooms=6 usec=5046
+2026-12-13T23:34:43.695Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=49720 active=2 pools=2
+2026-12-13T23:34:43.745Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=49713 active=3 pools=2
+2026-12-13T23:34:43.796Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=50890 active=4 pools=2
+2026-12-13T23:34:43.841Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.breakable_idle pixelfx=ice/ice-crystal key=world.interact.breakable_idle|1.000|0|back usec=43569 active=5 pools=2
+2026-12-13T23:34:43.857Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.pickup.health_idle pixelfx=pickups/heart-pickup key=world.pickup.health_idle|1.000|0|front usec=15379 active=6 pools=2
+2026-12-13T23:34:43.869Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.pickup.spare_idle pixelfx=pickups/gem-spin key=world.pickup.spare_idle|1.000|0|front usec=12067 active=7 pools=2
+2026-12-13T23:34:43.871Z [DEBUG] [ExplorationWorld] [build] 构建完成 | room=start_room rooms=13 monsters=17 usec=240203 nodes=1097 objects=5095
+2026-12-13T23:34:43.912Z [INFO] [AudioService] [play_sound] 首次播放 resource=embers.wav event=ambience.fire bus=Ambience path=res://assets/audio/ambience/embers.wav
+2026-12-13T23:34:44.323Z [INFO] [AudioService] [play_sound] 首次播放 resource=soft_step.wav event=monster.footstep bus=SFX path=res://assets/audio/monster/soft_step.wav
+2026-12-13T23:34:44.925Z [DEBUG] [DebugToolbar] [_process] 慢帧 | fps=27 hz=300.0 target=60.0 peak_ms=124.2 process_ms=17.11 physics_ms=4.11 phys2d_objects=15 phys2d_pairs=18 draw_calls=676 primitives=17452 nodes=1142 orphans=15 objects=5187 resources=481 vmem=430333952 tmem=37511168 static_mem=200903182 | top=explore room=start_room pos=(120,656) monsters=17/17 rooms=6 links=4 vfx=7 pooled=1 children=8 loops=7 lights=6 terrain=22 traps={ "thorns": 3, "collapse": 13, "belt": 2 } world_nodes=507 hud_nodes=153 ui_nodes=160 vfx_nodes=458 screens=1 hud_visible=true
+image: (1280, 720) result 0 features { "minimap": true, "world_clock": true, "team": true, "functions": { "gacha": true, "inventory": true, "team": true, "character": true, "zodiac": true } }
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

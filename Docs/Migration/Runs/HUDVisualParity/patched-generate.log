@@ -1,0 +1,6 @@
+Unhandled exception. System.IO.FileNotFoundException: Could not find file 'C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba'.
+File name: 'C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba'
+   at System.IO.File.Move(String sourceFileName, String destFileName, Boolean overwrite)
+   at EpicGames.Core.FileReference.Move(FileReference sourceLocation, FileReference targetLocation) in D:\build\++UE5\Sync\Engine\Source\Programs\Shared\EpicGames.Core\FileReference.cs:line 367
+   at EpicGames.Core.Log.BackupLogFile(FileReference outputFile) in D:\build\++UE5\Sync\Engine\Source\Programs\Shared\EpicGames.Core\Logging\Log.cs:line 276
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray) in D:\build\++UE5\Sync\Engine\Source\Programs\UnrealBuildTool\UnrealBuildTool.cs:line 223
