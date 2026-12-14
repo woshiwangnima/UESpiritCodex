@@ -1,0 +1,15 @@
+# Explicit binary rules: never transform line endings or merge UE packages as text.
+*.uasset binary
+*.umap binary
+*.ubulk binary
+*.uexp binary
+*.uptnl binary
+*.png binary
+*.jpg binary
+*.wav binary
+
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
