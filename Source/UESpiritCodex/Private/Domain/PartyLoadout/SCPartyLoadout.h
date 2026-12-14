@@ -36,7 +36,8 @@ struct FSCBindingPreview
 	FSCProgressionResult Result;
 	FString PreviousOwner;
 	FString PreviousItem;
-private:
+
+  private:
 	friend class FSCPartyLoadout;
 	FGuid Revision;
 	FString Character, Slot, Item;
@@ -44,17 +45,23 @@ private:
 
 class FSCPartyLoadout
 {
-public:
+  public:
 	bool NewProfile(const FSCProgressionDefinitionCatalog& Definitions, FString& Error);
 	FSCProgressionResult Recruit(const FString& Template, const FString& Instance, FRandomStream& Random);
 	FSCProgressionResult Store(const FSCEquipmentProgressionState& Item);
 	FSCProgressionResult GrantMaterial(const FString& Id, int32 Count);
 	FSCBindingPreview PreviewBinding(const FString& Character, const FString& Slot, const FString& Item) const;
 	FSCProgressionResult CommitBinding(const FSCBindingPreview& Preview);
-	FSCPartySnapshot ReadParty() const { return Party; }
+	FSCPartySnapshot ReadParty() const
+	{
+		return Party;
+	}
 	TArray<FSCRecruitSnapshot> ReadRoster() const;
 	FSCPartyInventorySnapshot ReadInventory() const;
-	const FSCProgressionAccount& ReadProgression() const { return Account; }
+	const FSCProgressionAccount& ReadProgression() const
+	{
+		return Account;
+	}
 	bool CreateTeam();
 	bool RenameTeam(int32 Team, FString Name);
 	bool RemoveTeam(int32 Team);
@@ -64,7 +71,8 @@ public:
 	bool Clear(int32 Team, int32 Slot);
 	bool SwapSlots(int32 Team, int32 A, int32 B);
 	bool SelectActive(int32 Team, int32 Slot);
-private:
+
+  private:
 	bool ValidSlot(int32 Team, int32 Slot) const;
 	FSCProgressionAccount Account;
 	FSCPartySnapshot Party;

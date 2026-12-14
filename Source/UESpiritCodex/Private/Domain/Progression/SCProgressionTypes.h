@@ -12,4 +12,4 @@ namespace SCProgression
 
 	/** Equipment key to target stat and "flat"/"pct" bucket. */
 	void StatKeyToTarget(const FString& Key, FString& OutStat, FString& OutAction);
-}
+} // namespace SCProgression

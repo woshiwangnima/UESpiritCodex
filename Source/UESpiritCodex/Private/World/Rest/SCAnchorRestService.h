@@ -7,7 +7,7 @@
 // Plain-C++ use case. Domain state is supplied by the session host and changes only after a successful save commit.
 class FSCAnchorRestService
 {
-public:
+  public:
 	bool Configure(TSharedRef<ISCAnchorRestSaveAdapter> InSaveAdapter, double InRealSecondsPerGameMinute = 1.0);
 	void ClearSaveAdapter();
 
@@ -17,10 +17,16 @@ public:
 		const FSCAnchorRestRequest& Request,
 		const FSCAnchorRestInteractionContext& Context);
 
-	bool IsRestInProgress() const { return bCommitInProgress; }
-	FSCAnchorRestCommitted& OnCommitted() { return CommittedDelegate; }
+	bool IsRestInProgress() const
+	{
+		return bCommitInProgress;
+	}
+	FSCAnchorRestCommitted& OnCommitted()
+	{
+		return CommittedDelegate;
+	}
 
-private:
+  private:
 	TSharedPtr<ISCAnchorRestSaveAdapter> SaveAdapter;
 	FSCAnchorRestCommitted CommittedDelegate;
 	double RealSecondsPerGameMinute = 1.0;

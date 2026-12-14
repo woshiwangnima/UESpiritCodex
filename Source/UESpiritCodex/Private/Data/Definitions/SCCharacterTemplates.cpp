@@ -27,7 +27,7 @@ const TMap<FString, FSCCharacterDefinition>& GetImportedCharacterTemplates()
 			{
 				for (const auto& Pair : Object->GetObjectField(Field)->Values)
 				{
-					Stats.Add(Pair.Key, Pair.Value->AsNumber());
+					Stats.Add(FString(*Pair.Key), Pair.Value->AsNumber());
 				}
 			};
 			ReadStats(TEXT("base_stats"), Row.BaseStats);

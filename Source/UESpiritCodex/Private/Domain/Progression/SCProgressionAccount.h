@@ -11,7 +11,10 @@ struct FSCProgressionResult
 	ESCProgressionError Error = ESCProgressionError::None;
 	FString Message;
 
-	bool IsSuccess() const { return Error == ESCProgressionError::None; }
+	bool IsSuccess() const
+	{
+		return Error == ESCProgressionError::None;
+	}
 	static FSCProgressionResult Success();
 	static FSCProgressionResult Failure(ESCProgressionError InError, FString InMessage);
 };
@@ -90,7 +93,7 @@ struct FSCEquipmentEnhancementResult
 /** Domain RNG port. Implementations must return [0,1) and [0,ExclusiveMax). */
 class ISCProgressionRandomSource
 {
-public:
+  public:
 	virtual ~ISCProgressionRandomSource() = default;
 	virtual double NextUnit() = 0;
 	virtual int32 NextIndex(int32 ExclusiveMax) = 0;
@@ -99,7 +102,7 @@ public:
 /** Owns mutable character/equipment instances and is their sole settlement writer. */
 class FSCProgressionAccount
 {
-public:
+  public:
 	bool Initialize(const FSCProgressionDefinitionCatalog& InDefinitions, FString& OutError);
 
 	FSCProgressionResult AddCharacter(const FString& TemplateId, const FString& CharacterId = FString());
@@ -114,8 +117,14 @@ public:
 	FSCProgressionResult GrantCredits(int64 Amount);
 	FSCProgressionResult GrantStoredExperience(int64 Amount);
 	FSCProgressionResult GrantMaterial(const FString& MaterialId, int32 Amount);
-	int64 GetCredits() const { return Credits; }
-	int64 GetStoredExperience() const { return StoredExperience; }
+	int64 GetCredits() const
+	{
+		return Credits;
+	}
+	int64 GetStoredExperience() const
+	{
+		return StoredExperience;
+	}
 	int32 GetMaterialCount(const FString& MaterialId) const;
 
 	int32 LevelCap(const FString& CharacterId) const;
@@ -130,17 +139,26 @@ public:
 	FSCProgressionResult Equip(const FString& CharacterId, const FString& UniqueId, const FString& Slot = FString());
 	FSCProgressionResult Unequip(const FString& CharacterId, const FString& Slot);
 	FSCEquipmentEnhancementResult PreviewEnhancement(const FString& UniqueId, int64 RequestedExperience) const;
-	FSCEquipmentEnhancementResult EnhanceEquipment(const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource);
+	FSCEquipmentEnhancementResult EnhanceEquipment(
+		const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource);
 	int32 EquipmentLevel(const FSCEquipmentProgressionState& Equipment) const;
 
-	const FSCProgressionDefinitionCatalog& GetDefinitions() const { return Definitions; }
-	const FSCExperienceCurveLibrary& GetCurves() const { return Curves; }
+	const FSCProgressionDefinitionCatalog& GetDefinitions() const
+	{
+		return Definitions;
+	}
+	const FSCExperienceCurveLibrary& GetCurves() const
+	{
+		return Curves;
+	}
 
-private:
+  private:
 	FSCExperienceApplyResult ApplyExperienceInPlace(const FString& CharacterId, int64 Amount);
 	FSCBattleExperienceResult SettleBattleExperienceInPlace(const TArray<FString>& Party, int64 Amount);
-	FSCEquipmentEnhancementResult EnhanceEquipmentInPlace(const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource);
-	FSCProgressionResult ValidateLoadout(const FSCCharacterProgressionState& Character, const TMap<FString, FString>& Loadout) const;
+	FSCEquipmentEnhancementResult EnhanceEquipmentInPlace(
+		const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource);
+	FSCProgressionResult ValidateLoadout(
+		const FSCCharacterProgressionState& Character, const TMap<FString, FString>& Loadout) const;
 	FSCProgressionResult ValidateCharacterForExperience(const FSCCharacterProgressionState& Character) const;
 	void AssignEquipment(const FString& UniqueId, const FString& CharacterId);
 	int64 MaximumEquipmentExperience(int32 Quality) const;

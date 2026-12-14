@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+2026-12-14T01:33:05.832Z [DEBUG] [PixelFxLayer] [warm] 预热创建 | created=2 requested=2 usec=794202 pools=2
+2026-12-14T01:33:06.919Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=title first=true usec=41685 nodes=40 instances=1
+2026-12-14T01:33:06.923Z [INFO] [AudioService] [play_sound] 首次播放 resource=panel_open.wav event=ui.panel_open bus=SFX path=res://assets/audio/ui/panel_open.wav
+2026-12-14T01:33:06.947Z [DEBUG] [UIRoot] [_add_instance] 挂载界面 | id=explore first=true usec=11722 nodes=111 instances=1
+2026-12-14T01:33:06.971Z [INFO] [AudioService] [play_sound] 首次播放 resource=light_breeze.wav event=ambience.world_air bus=Ambience path=res://assets/audio/ambience/light_breeze.wav
+2026-12-14T01:33:06.997Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(0, 0) added=["training_ground", "crouch_lane", "start_room", "anchor_grove", "slime_trial", "grove_hollow"] removed=[] actors=17 rooms=6 usec=7727
+2026-12-14T01:33:07.052Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=53637 active=2 pools=2
+2026-12-14T01:33:07.101Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=48358 active=3 pools=2
+2026-12-14T01:33:07.154Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.campfire pixelfx=fire/campfire key=world.interact.campfire|2.000|0|back usec=53668 active=4 pools=2
+2026-12-14T01:33:07.260Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.interact.breakable_idle pixelfx=ice/ice-crystal key=world.interact.breakable_idle|1.000|0|back usec=104410 active=5 pools=2
+2026-12-14T01:33:07.320Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.pickup.health_idle pixelfx=pickups/heart-pickup key=world.pickup.health_idle|1.000|0|front usec=58864 active=6 pools=2
+2026-12-14T01:33:07.446Z [DEBUG] [PixelFxLayer] [play] 首次实例化 | binding=world.pickup.spare_idle pixelfx=pickups/gem-spin key=world.pickup.spare_idle|1.000|0|front usec=126218 active=7 pools=2
+2026-12-14T01:33:07.449Z [DEBUG] [ExplorationWorld] [build] 构建完成 | room=start_room rooms=13 monsters=17 usec=476157 nodes=1097 objects=5097
+2026-12-14T01:33:07.491Z [INFO] [AudioService] [play_sound] 首次播放 resource=embers.wav event=ambience.fire bus=Ambience path=res://assets/audio/ambience/embers.wav
+2026-12-14T01:33:07.989Z [INFO] [AudioService] [play_sound] 首次播放 resource=soft_step.wav event=monster.footstep bus=SFX path=res://assets/audio/monster/soft_step.wav
+2026-12-14T01:33:08.498Z [DEBUG] [DebugToolbar] [_process] 慢帧 | fps=24 hz=300.0 target=60.0 peak_ms=158.9 process_ms=38.79 physics_ms=116.45 phys2d_objects=15 phys2d_pairs=18 draw_calls=636 primitives=15406 nodes=1100 orphans=15 objects=5324 resources=718 vmem=404262912 tmem=38703104 static_mem=194631336 | top=explore room=start_room pos=(120,656) monsters=17/17 rooms=6 links=4 vfx=7 pooled=1 children=8 loops=7 lights=6 terrain=22 traps={ "thorns": 3, "collapse": 13, "belt": 2 } world_nodes=507 hud_nodes=111 ui_nodes=118 vfx_nodes=458 screens=1 hud_visible=true
+2026-12-14T01:33:10.567Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(1, 0) added=["tide_quay"] removed=["crouch_lane"] actors=17 rooms=6 usec=1077
+2026-12-14T01:33:10.967Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(0, 0) added=["crouch_lane"] removed=["tide_quay"] actors=17 rooms=6 usec=1088
+2026-12-14T01:33:11.163Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(1, 0) added=["tide_quay"] removed=["crouch_lane"] actors=17 rooms=6 usec=996
+2026-12-14T01:33:11.573Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(0, 0) added=["crouch_lane"] removed=["tide_quay"] actors=17 rooms=6 usec=1168
+2026-12-14T01:33:11.972Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(1, 0) added=["tide_quay"] removed=["crouch_lane"] actors=17 rooms=6 usec=973
+2026-12-14T01:33:12.185Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(0, 0) added=["crouch_lane"] removed=["tide_quay"] actors=17 rooms=6 usec=1013
+2026-12-14T01:33:12.582Z [DEBUG] [ExplorationWorld] [_sync_monster_window] 窗口切换 | cell=(1, 0) added=["tide_quay"] removed=["crouch_lane"] actors=17 rooms=6 usec=977
+mode=sway backend=mobile gpu=NVIDIA GeForce RTX 5070 n=540 p95=8.85 p99=22.83 max=308.63 over_16.67=11 over_33.33=4 entry_max=187.52 first_cross_cycle_max=308.63 load_poll_max_ms=510.55 present_frame_max=5.18 peak_draws=718 peak_texture_mib=39.25 peak_engine_mib=189.61 swaps=1
+repeat n=390 p95=7.82 p99=10.37 max=14.32 over_16.67=0 over_33.33=0
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

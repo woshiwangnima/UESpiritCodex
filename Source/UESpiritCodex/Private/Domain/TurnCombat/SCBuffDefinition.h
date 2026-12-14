@@ -45,7 +45,7 @@ struct FSCBuffDefinition
 /** Ordered, read-only-after-validation definitions; no file or UObject dependency. */
 class FSCBuffDefinitionCatalog
 {
-public:
+  public:
 	void SetDefinitions(TArray<FSCBuffDefinition> InDefinitions);
 	TArray<FString> Validate() const;
 	bool Has(const FString& BuffId) const;
@@ -55,6 +55,6 @@ public:
 	int32 GetDuration(const FString& BuffId) const;
 	double GetApplyChance(const FString& BuffId, double Fallback) const;
 
-private:
+  private:
 	TArray<FSCBuffDefinition> Definitions;
 };

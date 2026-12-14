@@ -5,7 +5,7 @@ namespace
 	constexpr int64 MinutesPerDay = 24 * 60;
 	constexpr int32 DawnMinute = 5 * 60;
 	constexpr int32 DuskMinute = 17 * 60;
-}
+} // namespace
 
 int64 FSCWorldClock::GetTotalMinutes() const
 {

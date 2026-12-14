@@ -4,8 +4,23 @@
 
 namespace SCExplorationReserve
 {
-	enum class EActivation : uint8 { Blocked, CoolingDown, Unsupported, InsufficientPoints, CannotStart, Charging, Prepared };
-	enum class ERadial : uint8 { Idle, Charging, Miss, Encounter };
+	enum class EActivation : uint8
+	{
+		Blocked,
+		CoolingDown,
+		Unsupported,
+		InsufficientPoints,
+		CannotStart,
+		Charging,
+		Prepared
+	};
+	enum class ERadial : uint8
+	{
+		Idle,
+		Charging,
+		Miss,
+		Encounter
+	};
 
 	struct FContext
 	{
@@ -39,10 +54,13 @@ namespace SCExplorationReserve
 
 		EActivation TryActivate(const FContext& Context, int32& Points);
 		void AdvanceCooldown(double Seconds);
-		ERadial AdvanceRadial(double Seconds, const TOptional<FVector2D>& PlayerPosition,
-			const TArray<FTarget>& Targets, FHitSet& OutHits);
+		ERadial AdvanceRadial(
+			double Seconds,
+			const TOptional<FVector2D>& PlayerPosition,
+			const TArray<FTarget>& Targets,
+			FHitSet& OutHits);
 		void CancelRadial();
 		void OnActiveChanged(FName NewActive);
 		void ConsumePreparation();
 	};
-}
+} // namespace SCExplorationReserve

@@ -1,0 +1,141 @@
+Log file: C:\Users\Administrator\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Creating makefile for UESpiritCodexEditor (no existing makefile)
+UbaServer - Listening on 0.0.0.0:1345
+Available x64 toolchains (1):
+ * Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+UHT compiled-in object format Default
+Building UESpiritCodexEditor...
+===== Toolchain Information =====
+Using ISPC compiler (Z:\Epic Games\UE_5.9\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.52.37032 toolchain (Z:\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+Warning: Visual Studio compiler 14.52.37032 is not a preferred version
+[Adaptive Build] Excluded from UESpiritCodex unity file: UESpiritCodex.cpp, LogCategoryDefine.cpp, SCCharacterTemplates.cpp, SCProgressionDefinitions.cpp, SCProgressionDefinitions.generated.cpp, SCNativeAnchorRestSaveAdapter.cpp, SCPersistenceCodec.cpp, SCPersistenceFileBackend.cpp, SCPersistenceTypes.cpp, SCSaveSlotStore.cpp, SCWorldPersistence.cpp, SCBattleSession.cpp, SCExplorationReserve.cpp, SCPartyLoadout.cpp, SCExperienceCurve.cpp, SCProgressionAccount.cpp, SCProgressionSettlement.cpp, SCProgressionTypes.cpp, SCActionValueTimeline.cpp, SCBuffDefinition.cpp, SCBuffInstance.cpp, SCBuffRules.cpp, SCCombatUnit.cpp, SCDamageRules.cpp, SCShieldRules.cpp, SCWarp.cpp, SCWorldClock.cpp, SCAdventureCoordinator.cpp, SCAdventureGm.cpp, SCAdventureMode.cpp, SCNetworkAdventure.cpp, SCAnchorRoomGameMode.cpp, SCCoopService.cpp, SCTitleLocaleProbe.cpp, SCBattleDisplayOrderTests.cpp, SCBattleRetreatTests.cpp, SCBattleSessionTests.cpp, SCPrologueParityTests.cpp, SCCoopServiceTests.cpp, SCExplorationPlayerTests.cpp, SCExplorationReserveTests.cpp, SCGameplayViewTests.cpp, SCPartyLoadoutTests.cpp, SCAdventureJourney.cpp, SCPersistenceTests.cpp, SCPlatformRoomTest.cpp, SCExperienceCurveTests.cpp, SCProgressionAccountTests.cpp, SCProgressionSettlementTests.cpp, SCRouteSourceTest.cpp, SCAnchorRestServiceTests.cpp, SCMonsterCooldownSetTests.cpp, SCWorldRestSubsystemTests.cpp, SCActionValueTimelineTests.cpp, SCBuffRulesTests.cpp, SCDamageShieldTests.cpp, SCTurnCombatFixtures.cpp, SCWarpTests.cpp, SCWorldClockTests.cpp, SCGameplayView.cpp, SCGameplayViewModel.cpp, SCTitleScreen.cpp, SCWorldClockViewModel.cpp, SCBattleVitals.cpp, SCCrystalBadge.cpp, SCRadarChart.cpp, SCUltimateGauge.cpp, SCWorldClockView.cpp, SCBackdropCamera.cpp, SCExplorationPlayer.cpp, SCGroveBridge.cpp, SCPlatform.cpp, SCPlatformMovement.cpp, SCPrologueRoute.cpp, SCAnchorRestService.cpp, SCMonsterCooldownSet.cpp, SCWorldRestSubsystem.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 89 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.17 GB physical, 41.88 GB/60.46 GB committed
+  UBA Storage capacity 40 GB
+[1/89] Compile Resource [x64] Default.rc2
+[2/89] Compile Resource [x64] Default.rc2
+[3/89] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp
+[4/89] Compile [x64] PerModuleInline.gen.cpp
+[5/89] Compile [x64] Module.SCTitleEditor.gen.cpp
+[6/89] Compile [x64] SCTitleAuthorCommandlet.cpp
+[7/89] Link [x64] UnrealEditor-SCTitleEditor.lib
+  ?????????©V Z:/SCCoinsTrial/Intermediate/Build/Win64/x64/UnrealEditor/Development/SCTitleEditor/UnrealEditor-SCTitleEditor.lib ?????? Z:/SCCoinsTrial/Intermediate/Build/Win64/x64/UnrealEditor/Development/SCTitleEditor/UnrealEditor-SCTitleEditor.exp
+[8/89] Link [x64] UnrealEditor-SCTitleEditor.dll
+[9/89] Compile [x64] LogCategoryDefine.cpp
+[10/89] Compile [x64] SCActionValueTimeline.cpp
+[11/89] Compile [x64] SCActionValueTimelineTests.cpp
+[12/89] Compile [x64] Module.UESpiritCodex.cpp
+[13/89] Compile [x64] SCAdventureCoordinator.cpp
+[14/89] Compile [x64] SCAdventureGm.cpp
+[15/89] Compile [x64] SCAdventureJourney.cpp
+[16/89] Compile [x64] SCAnchorRestService.cpp
+[17/89] Compile [x64] SCAnchorRestServiceTests.cpp
+[18/89] Compile [x64] SCAdventureMode.cpp
+[19/89] Compile [x64] SCBackdropCamera.cpp
+[20/89] Compile [x64] SCAnchorRoomGameMode.cpp
+[21/89] Compile [x64] SCBattleDisplayOrderTests.cpp
+[22/89] Compile [x64] SCBattleRetreatTests.cpp
+[23/89] Compile [x64] SCBattleSession.cpp
+[24/89] Compile [x64] SCBattleSessionTests.cpp
+[25/89] Compile [x64] SCBattleVitals.cpp
+[26/89] Compile [x64] SCBuffDefinition.cpp
+[27/89] Compile [x64] SCBuffInstance.cpp
+[28/89] Compile [x64] SCBuffRules.cpp
+[29/89] Compile [x64] SCBuffRulesTests.cpp
+[30/89] Compile [x64] SCCharacterTemplates.cpp
+[31/89] Compile [x64] SCCombatUnit.cpp
+[32/89] Compile [x64] SCCoopService.cpp
+[33/89] Compile [x64] SCCoopServiceTests.cpp
+[34/89] Compile [x64] SCCrystalBadge.cpp
+[35/89] Compile [x64] SCDamageRules.cpp
+[36/89] Compile [x64] SCDamageShieldTests.cpp
+[37/89] Compile [x64] SCExperienceCurve.cpp
+[38/89] Compile [x64] SCExperienceCurveTests.cpp
+[39/89] Compile [x64] SCExplorationPlayer.cpp
+[40/89] Compile [x64] SCExplorationReserve.cpp
+[41/89] Compile [x64] SCExplorationPlayerTests.cpp
+[42/89] Compile [x64] SCExplorationReserveTests.cpp
+[43/89] Compile [x64] SCGameplayView.cpp
+[44/89] Compile [x64] SCGameplayViewModel.cpp
+[45/89] Compile [x64] SCGroveBridge.cpp
+[46/89] Compile [x64] SCGameplayViewTests.cpp
+[47/89] Compile [x64] SCMonsterCooldownSet.cpp
+[48/89] Compile [x64] SCMonsterCooldownSetTests.cpp
+[49/89] Compile [x64] SCNativeAnchorRestSaveAdapter.cpp
+[50/89] Compile [x64] SCNetworkAdventure.cpp
+[51/89] Compile [x64] SCPartyLoadout.cpp
+[52/89] Compile [x64] SCPartyLoadoutTests.cpp
+[53/89] Compile [x64] SCPersistenceCodec.cpp
+[54/89] Compile [x64] SCPersistenceFileBackend.cpp
+[55/89] Compile [x64] SCPersistenceTests.cpp
+[56/89] Compile [x64] SCPersistenceTypes.cpp
+[57/89] Compile [x64] SCPlatform.cpp
+[58/89] Compile [x64] SCPlatformMovement.cpp
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\World\Platforms\SCPlatformMovement.cpp(65,35): warning C4996: 'ACharacter::GetMovementBase': GetMovementBase is deprecated. Use GetMovementBaseObject or GetMovementBaseInterfaceData instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+		if (Platform && CharacterOwner->GetMovementBase() == Platform->Geometry &&
+		                                ^
+[59/89] Compile [x64] SCPlatformRoomTest.cpp
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\Tests\Platforms\SCPlatformRoomTest.cpp(68,62): warning C4996: 'ACharacter::GetMovementBase': GetMovementBase is deprecated. Use GetMovementBaseObject or GetMovementBaseInterfaceData instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+					TestTrue(TEXT("Actual modifier supports rider"), Rider->GetMovementBase() == Box);
+					                                                        ^
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\Tests\Platforms\SCPlatformRoomTest.cpp(210,65): warning C4996: 'ACharacter::GetMovementBase': GetMovementBase is deprecated. Use GetMovementBaseObject or GetMovementBaseInterfaceData instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+			TestTrue(TEXT("Passenger follows movement base"), Passenger->GetMovementBase() == Bridge->Geometry && FMath::IsNearlyEqual(RiderX, Expected, .1));
+			                                                             ^
+[60/89] Compile [x64] SCProgressionAccount.cpp
+[61/89] Compile [x64] SCProgressionAccountTests.cpp
+[62/89] Compile [x64] SCProgressionDefinitions.cpp
+[63/89] Compile [x64] SCProgressionSettlement.cpp
+[64/89] Compile [x64] SCProgressionSettlementTests.cpp
+[65/89] Compile [x64] SCProgressionDefinitions.generated.cpp
+[66/89] Compile [x64] SCProgressionTypes.cpp
+[67/89] Compile [x64] SCPrologueParityTests.cpp
+[68/89] Compile [x64] SCPrologueRoute.cpp
+[69/89] Compile [x64] SCRadarChart.cpp
+[70/89] Compile [x64] SCRouteSourceTest.cpp
+[71/89] Compile [x64] SCSaveSlotStore.cpp
+[72/89] Compile [x64] SCShieldRules.cpp
+[73/89] Compile [x64] SCTitleLocaleProbe.cpp
+[74/89] Compile [x64] SCTitleScreen.cpp
+[75/89] Compile [x64] SCTurnCombatFixtures.cpp
+[76/89] Compile [x64] SCUltimateGauge.cpp
+[77/89] Compile [x64] SCWarp.cpp
+[78/89] Compile [x64] SCWarpTests.cpp
+[79/89] Compile [x64] SCWorldClock.cpp
+[80/89] Compile [x64] SCWorldClockTests.cpp
+[81/89] Compile [x64] SCWorldClockView.cpp
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\UI\Widgets\SCWorldClockView.cpp(89,27): warning C4305: ????????: ????double??????float??????
+				P.Arc(54, 0, 1, Edge, 5.6, 72);
+				                      ^
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\UI\Widgets\SCWorldClockView.cpp(100,23): warning C4305: ????????: ????double??????float??????
+				P.Disc(D * 35.67, 2.2, Phases[Phase], 12);
+				                  ^
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\UI\Widgets\SCWorldClockView.cpp(101,16): warning C4305: ????????: ????double??????float??????
+				P.Disc({}, 2.6, FLinearColor::White, 16);
+				           ^
+Z:\SCCoinsTrial\Source\UESpiritCodex\Private\UI\Widgets\SCWorldClockView.cpp(102,16): warning C4305: ????????: ????double??????float??????
+				P.Disc({}, 1.2, Back, 12);
+				           ^
+[82/89] Compile [x64] SCWorldClockViewModel.cpp
+[83/89] Compile [x64] SCWorldRestSubsystem.cpp
+[84/89] Compile [x64] SCWorldPersistence.cpp
+[85/89] Compile [x64] UESpiritCodex.cpp
+[86/89] Compile [x64] SCWorldRestSubsystemTests.cpp
+[87/89] Link [x64] UnrealEditor-UESpiritCodex.lib
+  ?????????©V Z:/SCCoinsTrial/Intermediate/Build/Win64/x64/UnrealEditor/Development/UESpiritCodex/UnrealEditor-UESpiritCodex.lib ?????? Z:/SCCoinsTrial/Intermediate/Build/Win64/x64/UnrealEditor/Development/UESpiritCodex/UnrealEditor-UESpiritCodex.exp
+[88/89] Link [x64] UnrealEditor-UESpiritCodex.dll
+[89/89] WriteMetadata UESpiritCodexEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 139.54 seconds
+Output binary: Z:\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 45.2kb

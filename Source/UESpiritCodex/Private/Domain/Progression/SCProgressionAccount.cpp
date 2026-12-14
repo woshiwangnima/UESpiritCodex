@@ -14,7 +14,8 @@ namespace
 		return true;
 	}
 
-	FSCExperienceApplyResult ExperienceFailure(const FString& CharacterId, ESCProgressionError Error, const FString& Message)
+	FSCExperienceApplyResult ExperienceFailure(
+		const FString& CharacterId, ESCProgressionError Error, const FString& Message)
 	{
 		FSCExperienceApplyResult Result;
 		Result.CharacterId = CharacterId;
@@ -35,7 +36,7 @@ namespace
 		Result.Result = FSCProgressionResult::Failure(Error, Message);
 		return Result;
 	}
-}
+} // namespace
 
 FSCProgressionResult FSCProgressionResult::Success()
 {
@@ -80,12 +81,16 @@ FSCProgressionResult FSCProgressionAccount::AddCharacter(const FString& Template
 	const FSCCharacterDefinition* Template = Definitions.FindCharacter(TemplateId);
 	if (Template == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::InvalidDefinitions, FString::Printf(TEXT("Unknown character template: %s"), *TemplateId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidDefinitions,
+			FString::Printf(TEXT("Unknown character template: %s"), *TemplateId));
 	}
 	const FString NewId = CharacterId.IsEmpty() ? TemplateId : CharacterId;
 	if (NewId.IsEmpty() || Characters.Contains(NewId))
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::DuplicateCharacter, FString::Printf(TEXT("Duplicate or empty character ID: %s"), *NewId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::DuplicateCharacter,
+			FString::Printf(TEXT("Duplicate or empty character ID: %s"), *NewId));
 	}
 	FSCCharacterProgressionState Character;
 	Character.CharacterId = NewId;
@@ -104,24 +109,32 @@ FSCProgressionResult FSCProgressionAccount::StoreEquipment(const FSCEquipmentPro
 {
 	if (InEquipment.UniqueId.IsEmpty() || Equipment.Contains(InEquipment.UniqueId))
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::DuplicateEquipment, FString::Printf(TEXT("Duplicate or empty equipment ID: %s"), *InEquipment.UniqueId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::DuplicateEquipment,
+			FString::Printf(TEXT("Duplicate or empty equipment ID: %s"), *InEquipment.UniqueId));
 	}
 	const FSCEquipmentQualityDefinition* Quality = Definitions.FindEquipmentQuality(InEquipment.Quality);
 	const FSCEquipmentSlotDefinition* Slot = Definitions.FindEquipmentSlot(InEquipment.Slot);
 	if (Quality == nullptr || Slot == nullptr || InEquipment.TotalExperience < 0)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::InvalidState, FString::Printf(TEXT("Invalid quality, slot, or experience: %s"), *InEquipment.UniqueId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidState,
+			FString::Printf(TEXT("Invalid quality, slot, or experience: %s"), *InEquipment.UniqueId));
 	}
 	if (InEquipment.PrimaryStats.Num() != Slot->PrimaryCount || InEquipment.SubStats.Num() != Quality->SubStatCount)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::InvalidState, FString::Printf(TEXT("Wrong primary/sub-stat count: %s"), *InEquipment.UniqueId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidState,
+			FString::Printf(TEXT("Wrong primary/sub-stat count: %s"), *InEquipment.UniqueId));
 	}
 	TSet<FString> Seen;
 	for (const FString& Stat : InEquipment.PrimaryStats)
 	{
 		if (Seen.Contains(Stat) || !Slot->PrimaryPool.Contains(Stat))
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::InvalidState, FString::Printf(TEXT("Invalid primary stat %s: %s"), *Stat, *InEquipment.UniqueId));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidState,
+				FString::Printf(TEXT("Invalid primary stat %s: %s"), *Stat, *InEquipment.UniqueId));
 		}
 		Seen.Add(Stat);
 	}
@@ -129,7 +142,9 @@ FSCProgressionResult FSCProgressionAccount::StoreEquipment(const FSCEquipmentPro
 	{
 		if (Seen.Contains(Pair.Key) || !Definitions.EquipmentSubStatPool.Contains(Pair.Key))
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::InvalidState, FString::Printf(TEXT("Invalid sub-stat %s: %s"), *Pair.Key, *InEquipment.UniqueId));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidState,
+				FString::Printf(TEXT("Invalid sub-stat %s: %s"), *Pair.Key, *InEquipment.UniqueId));
 		}
 		Seen.Add(Pair.Key);
 	}
@@ -138,7 +153,9 @@ FSCProgressionResult FSCProgressionAccount::StoreEquipment(const FSCEquipmentPro
 		const FSCSuitDefinition* Suit = Definitions.FindSuit(InEquipment.SuitId);
 		if (Suit == nullptr || Suit->Circle != Slot->Circle)
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::InvalidState, FString::Printf(TEXT("Invalid suit or circle: %s"), *InEquipment.UniqueId));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidState,
+				FString::Printf(TEXT("Invalid suit or circle: %s"), *InEquipment.UniqueId));
 		}
 	}
 	Equipment.Add(InEquipment.UniqueId, InEquipment);
@@ -150,7 +167,9 @@ FSCProgressionResult FSCProgressionAccount::StoreEquipmentFixture(const FString&
 	const FSCEquipmentDefinition* Fixture = Definitions.FindEquipmentFixture(UniqueId);
 	if (Fixture == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::UnknownEquipment, FString::Printf(TEXT("Unknown source equipment fixture: %s"), *UniqueId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::UnknownEquipment,
+			FString::Printf(TEXT("Unknown source equipment fixture: %s"), *UniqueId));
 	}
 	FSCEquipmentProgressionState State;
 	State.UniqueId = Fixture->UniqueId;
@@ -189,7 +208,8 @@ FSCProgressionResult FSCProgressionAccount::GrantCredits(int64 Amount)
 	int64 NewValue = 0;
 	if (Amount <= 0 || !CheckedAdd(Credits, Amount, NewValue))
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::InvalidAmount, TEXT("Credit grant must be positive and representable"));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidAmount, TEXT("Credit grant must be positive and representable"));
 	}
 	Credits = NewValue;
 	return FSCProgressionResult::Success();
@@ -200,7 +220,8 @@ FSCProgressionResult FSCProgressionAccount::GrantStoredExperience(int64 Amount)
 	int64 NewValue = 0;
 	if (Amount <= 0 || !CheckedAdd(StoredExperience, Amount, NewValue))
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::InvalidAmount, TEXT("Stored experience grant must be positive and representable"));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidAmount, TEXT("Stored experience grant must be positive and representable"));
 	}
 	StoredExperience = NewValue;
 	return FSCProgressionResult::Success();
@@ -210,7 +231,8 @@ FSCProgressionResult FSCProgressionAccount::GrantMaterial(const FString& Materia
 {
 	if (MaterialId.IsEmpty() || Amount <= 0)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::InvalidAmount, TEXT("Material grant requires an ID and positive amount"));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidAmount, TEXT("Material grant requires an ID and positive amount"));
 	}
 	const int32 Current = Materials.FindRef(MaterialId);
 	if (Current > MAX_int32 - Amount)
@@ -264,14 +286,16 @@ FSCExperienceCurveQuery FSCProgressionAccount::CharacterExperienceRequired(const
 		return Query;
 	}
 	const int32 Stage = (Character->Level + 1) / Definitions.AscensionInterval;
-	Query.Value = SCProgression::RoundHalfAwayFromZero(static_cast<double>(Query.Value) * (1.0 + Definitions.AscensionExperienceMultiplierStep * Stage));
+	Query.Value = SCProgression::RoundHalfAwayFromZero(
+		static_cast<double>(Query.Value) * (1.0 + Definitions.AscensionExperienceMultiplierStep * Stage));
 	return Query;
 }
 
 bool FSCProgressionAccount::IsAtMaxLevel(const FString& CharacterId) const
 {
 	const FSCCharacterProgressionState* Character = FindCharacter(CharacterId);
-	const FSCCharacterDefinition* Template = Character != nullptr ? Definitions.FindCharacter(Character->TemplateId) : nullptr;
+	const FSCCharacterDefinition* Template =
+		Character != nullptr ? Definitions.FindCharacter(Character->TemplateId) : nullptr;
 	return Character != nullptr && Template != nullptr && Character->Level >= Template->MaxLevel;
 }
 
@@ -290,17 +314,22 @@ bool FSCProgressionAccount::IsAtCap(const FString& CharacterId) const
 	return Required.IsOk() && Character->Experience >= Required.Value;
 }
 
-FSCProgressionResult FSCProgressionAccount::ValidateCharacterForExperience(const FSCCharacterProgressionState& Character) const
+FSCProgressionResult FSCProgressionAccount::ValidateCharacterForExperience(
+	const FSCCharacterProgressionState& Character) const
 {
 	const FSCCharacterDefinition* Template = Definitions.FindCharacter(Character.TemplateId);
 	if (Template == nullptr || Curves.Find(Template->ExperienceCurveKey) == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::CurveUnavailable, FString::Printf(TEXT("Missing template or curve: %s"), *Character.CharacterId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::CurveUnavailable,
+			FString::Printf(TEXT("Missing template or curve: %s"), *Character.CharacterId));
 	}
-	if (Character.Level < 1 || Character.Level > Template->MaxLevel || Character.Experience < 0 || Character.Ascension < 0
-		|| Character.Level > LevelCap(Character.CharacterId))
+	if (Character.Level < 1 || Character.Level > Template->MaxLevel || Character.Experience < 0 ||
+		Character.Ascension < 0 || Character.Level > LevelCap(Character.CharacterId))
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::LevelOutOfRange, FString::Printf(TEXT("Invalid level/experience/ascension state: %s"), *Character.CharacterId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::LevelOutOfRange,
+			FString::Printf(TEXT("Invalid level/experience/ascension state: %s"), *Character.CharacterId));
 	}
 	return FSCProgressionResult::Success();
 }
@@ -310,11 +339,15 @@ FSCExperienceApplyResult FSCProgressionAccount::ApplyExperience(const FString& C
 	const FSCCharacterProgressionState* Character = FindCharacter(CharacterId);
 	if (Character == nullptr)
 	{
-		return ExperienceFailure(CharacterId, ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
+		return ExperienceFailure(
+			CharacterId,
+			ESCProgressionError::UnknownCharacter,
+			FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
 	}
 	if (Amount < 0)
 	{
-		return ExperienceFailure(CharacterId, ESCProgressionError::InvalidAmount, TEXT("Experience must be non-negative"));
+		return ExperienceFailure(
+			CharacterId, ESCProgressionError::InvalidAmount, TEXT("Experience must be non-negative"));
 	}
 	const FSCProgressionResult Validation = ValidateCharacterForExperience(*Character);
 	if (!Validation.IsSuccess())
@@ -392,7 +425,8 @@ FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperience(const TA
 	if (Amount < 0)
 	{
 		FSCBattleExperienceResult Failure;
-		Failure.Result = FSCProgressionResult::Failure(ESCProgressionError::InvalidAmount, TEXT("Battle experience must be non-negative"));
+		Failure.Result = FSCProgressionResult::Failure(
+			ESCProgressionError::InvalidAmount, TEXT("Battle experience must be non-negative"));
 		return Failure;
 	}
 	FSCProgressionAccount Candidate = *this;
@@ -404,7 +438,8 @@ FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperience(const TA
 	return Result;
 }
 
-FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperienceInPlace(const TArray<FString>& Party, int64 Amount)
+FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperienceInPlace(
+	const TArray<FString>& Party, int64 Amount)
 {
 	FSCBattleExperienceResult Report;
 	Report.Result = FSCProgressionResult::Success();
@@ -423,11 +458,13 @@ FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperienceInPlace(c
 			Report.Result = Applied.Result;
 			return Report;
 		}
-		Applied.Overflow = SCProgression::RoundHalfAwayFromZero(static_cast<double>(Applied.Leftover) * Definitions.StoreRatio);
+		Applied.Overflow =
+			SCProgression::RoundHalfAwayFromZero(static_cast<double>(Applied.Leftover) * Definitions.StoreRatio);
 		Applied.Leftover = 0;
 		if (!CheckedAdd(Pool, Applied.Overflow, Pool))
 		{
-			Report.Result = FSCProgressionResult::Failure(ESCProgressionError::NumericOverflow, TEXT("Battle overflow pool overflow"));
+			Report.Result = FSCProgressionResult::Failure(
+				ESCProgressionError::NumericOverflow, TEXT("Battle overflow pool overflow"));
 			return Report;
 		}
 		Report.OverflowTotal = Pool;
@@ -460,10 +497,11 @@ FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperienceInPlace(c
 				Report.Result = Applied.Result;
 				return Report;
 			}
-			if (!CheckedAdd(Report.ProxyDistributed, Applied.ExperienceGained, Report.ProxyDistributed)
-				|| !CheckedAdd(Unused, Applied.Leftover, Unused))
+			if (!CheckedAdd(Report.ProxyDistributed, Applied.ExperienceGained, Report.ProxyDistributed) ||
+				!CheckedAdd(Unused, Applied.Leftover, Unused))
 			{
-				Report.Result = FSCProgressionResult::Failure(ESCProgressionError::NumericOverflow, TEXT("Proxy experience overflow"));
+				Report.Result = FSCProgressionResult::Failure(
+					ESCProgressionError::NumericOverflow, TEXT("Proxy experience overflow"));
 				return Report;
 			}
 			if (!IsAtMaxLevel(CharacterId) && !IsAtCap(CharacterId))
@@ -473,7 +511,8 @@ FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperienceInPlace(c
 		}
 		if (!CheckedAdd(Remainder, Unused, Pool))
 		{
-			Report.Result = FSCProgressionResult::Failure(ESCProgressionError::NumericOverflow, TEXT("Remaining experience overflow"));
+			Report.Result = FSCProgressionResult::Failure(
+				ESCProgressionError::NumericOverflow, TEXT("Remaining experience overflow"));
 			return Report;
 		}
 		Eligible = MoveTemp(NextEligible);
@@ -481,7 +520,8 @@ FSCBattleExperienceResult FSCProgressionAccount::SettleBattleExperienceInPlace(c
 	Report.Stored = Pool;
 	if (!CheckedAdd(StoredExperience, Pool, StoredExperience))
 	{
-		Report.Result = FSCProgressionResult::Failure(ESCProgressionError::NumericOverflow, TEXT("Stored experience balance overflow"));
+		Report.Result = FSCProgressionResult::Failure(
+			ESCProgressionError::NumericOverflow, TEXT("Stored experience balance overflow"));
 		return Report;
 	}
 	return Report;
@@ -492,15 +532,22 @@ FSCExperienceApplyResult FSCProgressionAccount::InjectStoredExperience(const FSt
 	const int64 Requested = Amount == -1 ? StoredExperience : Amount;
 	if (Requested <= 0 || Requested > StoredExperience)
 	{
-		return ExperienceFailure(CharacterId, ESCProgressionError::InsufficientStoredExperience, TEXT("Requested stored experience is outside the available balance"));
+		return ExperienceFailure(
+			CharacterId,
+			ESCProgressionError::InsufficientStoredExperience,
+			TEXT("Requested stored experience is outside the available balance"));
 	}
 	if (FindCharacter(CharacterId) == nullptr)
 	{
-		return ExperienceFailure(CharacterId, ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
+		return ExperienceFailure(
+			CharacterId,
+			ESCProgressionError::UnknownCharacter,
+			FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
 	}
 	if (IsAtCap(CharacterId))
 	{
-		return ExperienceFailure(CharacterId, ESCProgressionError::AscensionCapNotReady, TEXT("Character is already at the current cap"));
+		return ExperienceFailure(
+			CharacterId, ESCProgressionError::AscensionCapNotReady, TEXT("Character is already at the current cap"));
 	}
 	FSCExperienceApplyResult Applied = ApplyExperience(CharacterId, Requested);
 	if (Applied.Result.IsSuccess())
@@ -515,7 +562,8 @@ FSCAscensionResult FSCProgressionAccount::Ascend(const FString& CharacterId)
 	FSCCharacterProgressionState* Character = FindCharacter(CharacterId);
 	if (Character == nullptr)
 	{
-		return AscensionFailure(ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
+		return AscensionFailure(
+			ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
 	}
 	const FSCCharacterDefinition* Template = Definitions.FindCharacter(Character->TemplateId);
 	const FSCAscensionPhaseDefinition* Phase = Definitions.FindAscensionPhase(Character->Ascension + 1);
@@ -526,17 +574,23 @@ FSCAscensionResult FSCProgressionAccount::Ascend(const FString& CharacterId)
 	}
 	if (Character->Level != RequiredLevel || !IsAtCap(CharacterId))
 	{
-		return AscensionFailure(ESCProgressionError::AscensionCapNotReady, FString::Printf(TEXT("Level %d with a full experience bar is required"), RequiredLevel));
+		return AscensionFailure(
+			ESCProgressionError::AscensionCapNotReady,
+			FString::Printf(TEXT("Level %d with a full experience bar is required"), RequiredLevel));
 	}
 	if (Credits < Phase->CreditCost)
 	{
-		return AscensionFailure(ESCProgressionError::InsufficientCredits, FString::Printf(TEXT("Requires %lld credits"), Phase->CreditCost));
+		return AscensionFailure(
+			ESCProgressionError::InsufficientCredits,
+			FString::Printf(TEXT("Requires %lld credits"), Phase->CreditCost));
 	}
 	for (const TPair<FString, int32>& Material : Phase->Materials)
 	{
 		if (GetMaterialCount(Material.Key) < Material.Value)
 		{
-			return AscensionFailure(ESCProgressionError::InsufficientMaterial, FString::Printf(TEXT("Requires %d x %s"), Material.Value, *Material.Key));
+			return AscensionFailure(
+				ESCProgressionError::InsufficientMaterial,
+				FString::Printf(TEXT("Requires %d x %s"), Material.Value, *Material.Key));
 		}
 	}
 	for (const TPair<FString, int32>& Material : Phase->Materials)
@@ -556,7 +610,8 @@ FSCAscensionResult FSCProgressionAccount::Ascend(const FString& CharacterId)
 	return Result;
 }
 
-FSCProgressionResult FSCProgressionAccount::ValidateLoadout(const FSCCharacterProgressionState& Character, const TMap<FString, FString>& Loadout) const
+FSCProgressionResult FSCProgressionAccount::ValidateLoadout(
+	const FSCCharacterProgressionState& Character, const TMap<FString, FString>& Loadout) const
 {
 	TArray<FString> Slots;
 	Loadout.GetKeys(Slots);
@@ -569,28 +624,40 @@ FSCProgressionResult FSCProgressionAccount::ValidateLoadout(const FSCCharacterPr
 		const FSCEquipmentProgressionState* Item = FindEquipment(UniqueId);
 		if (Slot == nullptr || Item == nullptr)
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::InvalidSlot, FString::Printf(TEXT("Unknown slot or equipment: %s/%s"), *SlotName, *UniqueId));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidSlot,
+				FString::Printf(TEXT("Unknown slot or equipment: %s/%s"), *SlotName, *UniqueId));
 		}
 		if (Seen.Contains(UniqueId))
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::DuplicateEquippedInstance, FString::Printf(TEXT("Duplicate equipped instance: %s"), *UniqueId));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::DuplicateEquippedInstance,
+				FString::Printf(TEXT("Duplicate equipped instance: %s"), *UniqueId));
 		}
 		Seen.Add(UniqueId);
 		if (Item->Slot != SlotName)
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::InvalidSlot, FString::Printf(TEXT("%s belongs to %s, not %s"), *UniqueId, *Item->Slot, *SlotName));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidSlot,
+				FString::Printf(TEXT("%s belongs to %s, not %s"), *UniqueId, *Item->Slot, *SlotName));
 		}
 		const FSCEquipmentQualityDefinition* Quality = Definitions.FindEquipmentQuality(Item->Quality);
 		if (Quality == nullptr || Character.Level < Quality->MinimumWearLevel)
 		{
-			return FSCProgressionResult::Failure(ESCProgressionError::WearLevelTooLow, FString::Printf(TEXT("%s requires character level %d"), *UniqueId, Quality != nullptr ? Quality->MinimumWearLevel : 0));
+			return FSCProgressionResult::Failure(
+				ESCProgressionError::WearLevelTooLow,
+				FString::Printf(
+					TEXT("%s requires character level %d"),
+						*UniqueId,
+						Quality != nullptr ? Quality->MinimumWearLevel : 0));
 		}
 		if (!Item->SuitId.IsEmpty())
 		{
 			const FSCSuitDefinition* Suit = Definitions.FindSuit(Item->SuitId);
 			if (Suit == nullptr || Suit->Circle != Slot->Circle)
 			{
-				return FSCProgressionResult::Failure(ESCProgressionError::InvalidState, FString::Printf(TEXT("Suit circle mismatch: %s"), *UniqueId));
+				return FSCProgressionResult::Failure(
+					ESCProgressionError::InvalidState, FString::Printf(TEXT("Suit circle mismatch: %s"), *UniqueId));
 			}
 		}
 	}
@@ -616,17 +683,20 @@ void FSCProgressionAccount::AssignEquipment(const FString& UniqueId, const FStri
 	}
 }
 
-FSCProgressionResult FSCProgressionAccount::Equip(const FString& CharacterId, const FString& UniqueId, const FString& Slot)
+FSCProgressionResult FSCProgressionAccount::Equip(
+	const FString& CharacterId, const FString& UniqueId, const FString& Slot)
 {
 	FSCCharacterProgressionState* Character = FindCharacter(CharacterId);
 	const FSCEquipmentProgressionState* Item = FindEquipment(UniqueId);
 	if (Character == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
 	}
 	if (Item == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::UnknownEquipment, FString::Printf(TEXT("Unknown equipment: %s"), *UniqueId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::UnknownEquipment, FString::Printf(TEXT("Unknown equipment: %s"), *UniqueId));
 	}
 	const FString TargetSlot = Slot.IsEmpty() ? Item->Slot : Slot;
 	TMap<FString, FString> Candidate = Character->ActiveLoadout;
@@ -645,12 +715,14 @@ FSCProgressionResult FSCProgressionAccount::Unequip(const FString& CharacterId, 
 	FSCCharacterProgressionState* Character = FindCharacter(CharacterId);
 	if (Character == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::UnknownCharacter, FString::Printf(TEXT("Unknown character: %s"), *CharacterId));
 	}
 	const FString UniqueId = Character->ActiveLoadout.FindRef(Slot);
 	if (UniqueId.IsEmpty() || FindEquipment(UniqueId) == nullptr)
 	{
-		return FSCProgressionResult::Failure(ESCProgressionError::EmptySlot, FString::Printf(TEXT("Slot is empty or dangling: %s"), *Slot));
+		return FSCProgressionResult::Failure(
+			ESCProgressionError::EmptySlot, FString::Printf(TEXT("Slot is empty or dangling: %s"), *Slot));
 	}
 	AssignEquipment(UniqueId, FString());
 	return FSCProgressionResult::Success();
@@ -674,23 +746,27 @@ int64 FSCProgressionAccount::MaximumEquipmentExperience(int32 QualityValue) cons
 	return Quality != nullptr && Curve != nullptr ? Curve->TotalExperienceToLevel(Quality->LevelCap).Value : 0;
 }
 
-FSCEquipmentEnhancementResult FSCProgressionAccount::PreviewEnhancement(const FString& UniqueId, int64 RequestedExperience) const
+FSCEquipmentEnhancementResult FSCProgressionAccount::PreviewEnhancement(
+	const FString& UniqueId, int64 RequestedExperience) const
 {
 	const FSCEquipmentProgressionState* Item = FindEquipment(UniqueId);
 	if (Item == nullptr)
 	{
-		return EnhancementFailure(ESCProgressionError::UnknownEquipment, FString::Printf(TEXT("Unknown equipment: %s"), *UniqueId));
+		return EnhancementFailure(
+			ESCProgressionError::UnknownEquipment, FString::Printf(TEXT("Unknown equipment: %s"), *UniqueId));
 	}
 	if (RequestedExperience < 0 || Item->TotalExperience < 0)
 	{
-		return EnhancementFailure(ESCProgressionError::InvalidAmount, TEXT("Enhancement experience and current total must be non-negative"));
+		return EnhancementFailure(
+			ESCProgressionError::InvalidAmount, TEXT("Enhancement experience and current total must be non-negative"));
 	}
 	const FSCEquipmentQualityDefinition* Quality = Definitions.FindEquipmentQuality(Item->Quality);
 	if (Quality == nullptr)
 	{
 		return EnhancementFailure(ESCProgressionError::InvalidDefinitions, TEXT("Unknown equipment quality"));
 	}
-	const int64 Actual = FMath::Min(RequestedExperience, FMath::Max<int64>(0, MaximumEquipmentExperience(Item->Quality) - Item->TotalExperience));
+	const int64 Actual = FMath::Min(
+		RequestedExperience, FMath::Max<int64>(0, MaximumEquipmentExperience(Item->Quality) - Item->TotalExperience));
 	if (Actual > MAX_int64 / Item->Quality)
 	{
 		return EnhancementFailure(ESCProgressionError::NumericOverflow, TEXT("Enhancement gold cost overflow"));
@@ -712,10 +788,12 @@ FSCEquipmentEnhancementResult FSCProgressionAccount::PreviewEnhancement(const FS
 	return Result;
 }
 
-FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipment(const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource)
+FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipment(
+	const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource)
 {
 	FSCProgressionAccount Candidate = *this;
-	FSCEquipmentEnhancementResult Result = Candidate.EnhanceEquipmentInPlace(UniqueId, RequestedExperience, RandomSource);
+	FSCEquipmentEnhancementResult Result =
+		Candidate.EnhanceEquipmentInPlace(UniqueId, RequestedExperience, RandomSource);
 	if (Result.Result.IsSuccess())
 	{
 		*this = MoveTemp(Candidate);
@@ -723,7 +801,8 @@ FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipment(const FStr
 	return Result;
 }
 
-FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipmentInPlace(const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource)
+FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipmentInPlace(
+	const FString& UniqueId, int64 RequestedExperience, ISCProgressionRandomSource& RandomSource)
 {
 	FSCEquipmentEnhancementResult Result = PreviewEnhancement(UniqueId, RequestedExperience);
 	if (!Result.Result.IsSuccess())
@@ -732,7 +811,8 @@ FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipmentInPlace(con
 	}
 	if (Credits < Result.GoldCost)
 	{
-		Result.Result = FSCProgressionResult::Failure(ESCProgressionError::InsufficientCredits, FString::Printf(TEXT("Requires %lld credits"), Result.GoldCost));
+		Result.Result = FSCProgressionResult::Failure(
+			ESCProgressionError::InsufficientCredits, FString::Printf(TEXT("Requires %lld credits"), Result.GoldCost));
 		return Result;
 	}
 	Credits -= Result.GoldCost;
@@ -758,11 +838,12 @@ FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipmentInPlace(con
 			const int32 Selected = RandomSource.NextIndex(Hidden.Num());
 			if (Selected < 0 || Selected >= Hidden.Num())
 			{
-				Result.Result = FSCProgressionResult::Failure(ESCProgressionError::InvalidState, TEXT("Random source returned an out-of-range hidden index"));
+				Result.Result = FSCProgressionResult::Failure(
+					ESCProgressionError::InvalidState, TEXT("Random source returned an out-of-range hidden index"));
 				return Result;
 			}
 			FSCSubStatDefinition& Detail = Item.SubStats.FindChecked(Hidden[Selected]);
-			Detail.Tiers = { TEXT("High") };
+			Detail.Tiers = {TEXT("High") };
 			Detail.bInitiallyHidden = false;
 			continue;
 		}
@@ -773,10 +854,12 @@ FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipmentInPlace(con
 		const int32 Selected = RandomSource.NextIndex(Visible.Num());
 		if (Selected < 0 || Selected >= Visible.Num())
 		{
-			Result.Result = FSCProgressionResult::Failure(ESCProgressionError::InvalidState, TEXT("Random source returned an out-of-range visible index"));
+			Result.Result = FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidState, TEXT("Random source returned an out-of-range visible index"));
 			return Result;
 		}
-		const TMap<FString, double>& Weights = Item.EnhanceTable == TEXT("B") ? Definitions.EquipmentTierTableB : Definitions.EquipmentTierTableA;
+		const TMap<FString, double>& Weights =
+			Item.EnhanceTable == TEXT("B") ? Definitions.EquipmentTierTableB : Definitions.EquipmentTierTableA;
 		double TotalWeight = 0.0;
 		for (const TPair<FString, double>& Pair : Weights)
 		{
@@ -785,11 +868,12 @@ FSCEquipmentEnhancementResult FSCProgressionAccount::EnhanceEquipmentInPlace(con
 		double Roll = RandomSource.NextUnit() * TotalWeight;
 		if (!FMath::IsFinite(Roll) || Roll < 0.0 || Roll >= TotalWeight)
 		{
-			Result.Result = FSCProgressionResult::Failure(ESCProgressionError::InvalidState, TEXT("Random source returned a value outside [0,1)"));
+			Result.Result = FSCProgressionResult::Failure(
+				ESCProgressionError::InvalidState, TEXT("Random source returned a value outside [0,1)"));
 			return Result;
 		}
 		FString Picked = TEXT("High");
-		for (const FString& Tier : { FString(TEXT("Low")), FString(TEXT("Medium")), FString(TEXT("High")) })
+		for (const FString& Tier : {FString(TEXT("Low")), FString(TEXT("Medium")), FString(TEXT("High"))})
 		{
 			Roll -= Weights.FindChecked(Tier);
 			if (Roll <= 0.0)

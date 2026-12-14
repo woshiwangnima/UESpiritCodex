@@ -5,10 +5,11 @@
 
 namespace
 {
-	constexpr double SimulationDeltaSeconds = 1.0 / static_cast<double>(FSCMonsterCooldownSet::SimulationTicksPerSecond);
+	constexpr double SimulationDeltaSeconds =
+		1.0 / static_cast<double>(FSCMonsterCooldownSet::SimulationTicksPerSecond);
 	// 2^63, used instead of casting MAX_int64 to double (which rounds up to this same boundary).
 	constexpr double Int64ExclusiveUpperBound = 9223372036854775808.0;
-}
+} // namespace
 
 FString FSCAnchorRestMonsterCooldown::GetKey() const
 {
@@ -44,10 +45,7 @@ bool FSCMonsterCooldownSet::TrySecondsToTicks(double Seconds, int64& OutTicks)
 	return true;
 }
 
-bool FSCMonsterCooldownSet::SetCooldownSeconds(
-	const FString& RoomId,
-	const FString& MonsterId,
-	double RemainingSeconds)
+bool FSCMonsterCooldownSet::SetCooldownSeconds(const FString& RoomId, const FString& MonsterId, double RemainingSeconds)
 {
 	if (RemainingSeconds < 0.0)
 	{
@@ -58,10 +56,7 @@ bool FSCMonsterCooldownSet::SetCooldownSeconds(
 	return TrySecondsToTicks(RemainingSeconds, Ticks) && SetCooldownTicks(RoomId, MonsterId, Ticks);
 }
 
-bool FSCMonsterCooldownSet::SetCooldownTicks(
-	const FString& RoomId,
-	const FString& MonsterId,
-	int64 RemainingTicks)
+bool FSCMonsterCooldownSet::SetCooldownTicks(const FString& RoomId, const FString& MonsterId, int64 RemainingTicks)
 {
 	if (RoomId.IsEmpty() || MonsterId.IsEmpty() || RemainingTicks < 0)
 	{
@@ -116,9 +111,7 @@ double FSCMonsterCooldownSet::GetRemainingSeconds(const FString& RoomId, const F
 }
 
 bool FSCMonsterCooldownSet::ElapseRest(
-	int64 GameMinutes,
-	double RealSecondsPerGameMinute,
-	TArray<FString>* OutExpiredKeys)
+	int64 GameMinutes, double RealSecondsPerGameMinute, TArray<FString>* OutExpiredKeys)
 {
 	if (OutExpiredKeys != nullptr)
 	{
@@ -178,8 +171,7 @@ int32 FSCMonsterCooldownSet::FindEntryIndex(const FString& RoomId, const FString
 
 void FSCMonsterCooldownSet::SortEntries()
 {
-	Algo::Sort(Entries, [](const FSCAnchorRestMonsterCooldown& Left, const FSCAnchorRestMonsterCooldown& Right)
-	{
+	Algo::Sort(Entries, [](const FSCAnchorRestMonsterCooldown& Left, const FSCAnchorRestMonsterCooldown& Right) {
 		if (Left.RoomId != Right.RoomId)
 		{
 			return Left.RoomId < Right.RoomId;

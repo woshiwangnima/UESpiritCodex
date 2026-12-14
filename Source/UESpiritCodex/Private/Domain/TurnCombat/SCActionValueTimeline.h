@@ -34,12 +34,12 @@ struct FSCActionValueRoundMarker
 /** Owns AV arithmetic only; insertion bookkeeping is separate from action commands. */
 class FSCActionValueTimeline
 {
-public:
+  public:
 	static constexpr double Epsilon = 0.001;
 
 	void SetStatusDefinitions(const FSCBuffDefinitionCatalog* InDefinitions);
-	void Setup(const TArray<FSCCombatUnit*>& Units, ESCCombatAdvantage InAdvantage,
-		const FSCCombatParameters& Parameters);
+	void Setup(
+		const TArray<FSCCombatUnit*>& Units, ESCCombatAdvantage InAdvantage, const FSCCombatParameters& Parameters);
 	FSCActionValueNext Next(const TArray<FSCCombatUnit*>& Units);
 	void Consume(FSCCombatUnit* Unit);
 	double Delay(FSCCombatUnit* Unit, double Ratio) const;
@@ -47,14 +47,26 @@ public:
 	int32 RoundOf(double Value) const;
 	FSCActionValueRoundMarker NextRoundMarker() const;
 	TArray<FSCActionValueEntry> Preview(const TArray<FSCCombatUnit*>& Units, int32 Count = 6) const;
+	TArray<FSCActionValueEntry> DisplayOrder(
+		const TArray<const FSCCombatUnit*>& Units,
+		const FString& CurrentId) const;
 	TArray<FSCActionValueEntry> Upcoming(const TArray<FSCCombatUnit*>& Units, int32 PerUnit = 2) const;
 	double SpeedOf(const FSCCombatUnit& Unit) const;
 	double CostOf(const FSCCombatUnit& Unit) const;
-	double GetElapsed() const { return Elapsed; }
-	int32 GetRoundIndex() const { return RoundIndex; }
-	bool IsInserted(const FString& UnitId) const { return Inserted.Contains(UnitId); }
+	double GetElapsed() const
+	{
+		return Elapsed;
+	}
+	int32 GetRoundIndex() const
+	{
+		return RoundIndex;
+	}
+	bool IsInserted(const FString& UnitId) const
+	{
+		return Inserted.Contains(UnitId);
+	}
 
-private:
+  private:
 	static bool EntryBefore(const FSCActionValueEntry& A, const FSCActionValueEntry& B);
 	int32 Tiebreak(const FSCCombatUnit& Unit) const;
 

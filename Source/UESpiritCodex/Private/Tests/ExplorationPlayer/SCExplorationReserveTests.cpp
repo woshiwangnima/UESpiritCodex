@@ -2,7 +2,10 @@
 #include "Domain/ExplorationPlayer/SCExplorationReserve.h"
 #include "Misc/AutomationTest.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCReserveActivationTest, "SpiritCodex.Exploration.Reserve.Activation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCReserveActivationTest,
+	"SpiritCodex.Exploration.Reserve.Activation",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FSCReserveActivationTest::RunTest(const FString& Parameters)
 {
 	using namespace SCExplorationReserve;
@@ -19,7 +22,8 @@ bool FSCReserveActivationTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Repeat blocked"), S.TryActivate(C, Points) == EActivation::CoolingDown);
 	FHitSet Hits;
 	const TOptional<FVector2D> Origin(FVector2D::ZeroVector);
-	const TArray<FTarget> Targets{{TEXT("edge"), {165,0}, true}, {TEXT("near"), {1,0}, true}, {TEXT("friendly"), {0,0}, false}};
+	const TArray<FTarget> Targets{
+		{TEXT("edge"), {165, 0}, true}, {TEXT("near"), {1, 0}, true}, {TEXT("friendly"), {0, 0}, false}};
 	TestTrue(TEXT("Delayed hit"), S.AdvanceRadial(0.2, Origin, Targets, Hits) == ERadial::Charging);
 	TestTrue(TEXT("Resolve at full radius"), S.AdvanceRadial(0.25, Origin, Targets, Hits) == ERadial::Encounter);
 	TestEqual(TEXT("Includes boundary, excludes friendly"), Hits.Instances.Num(), 2);

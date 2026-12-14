@@ -14,11 +14,16 @@ inline TUniquePtr<FSCProgressionAccount> MakeProgressionTestAccount()
 	return Account;
 }
 
-inline FSCCharacterProgressionState& AddNeutralTestCharacter(FSCProgressionAccount& Account, const FString& CharacterId = TEXT("CH_0001"))
+inline FSCCharacterProgressionState& AddNeutralTestCharacter(
+	FSCProgressionAccount& Account, const FString& CharacterId = TEXT("CH_0001"))
 {
 	Account.AddCharacter(CharacterId);
 	FSCCharacterProgressionState& Character = *Account.FindCharacter(CharacterId);
-	for (const FString& Stat : { FString(TEXT("HP")), FString(TEXT("PATK")), FString(TEXT("MATK")), FString(TEXT("PDEF")), FString(TEXT("MDEF")), FString(TEXT("SPD")) })
+	for (const FString& Stat : {FString(
+			 TEXT("HP")),
+			 FString(
+				 TEXT("PATK")),
+				 FString(TEXT("MATK")), FString(TEXT("PDEF")), FString(TEXT("MDEF")), FString(TEXT("SPD"))})
 	{
 		Character.Aptitude.Add(Stat, 50);
 		Character.Nature.Add(Stat, TEXT("Neutral"));
@@ -29,9 +34,11 @@ inline FSCCharacterProgressionState& AddNeutralTestCharacter(FSCProgressionAccou
 
 class FSCScriptedProgressionRandom final : public ISCProgressionRandomSource
 {
-public:
+  public:
 	FSCScriptedProgressionRandom(std::initializer_list<int32> InIndices, std::initializer_list<double> InUnits)
-		: Indices(InIndices), Units(InUnits) {}
+		: Indices(InIndices), Units(InUnits)
+	{
+	}
 
 	virtual double NextUnit() override
 	{
@@ -44,7 +51,7 @@ public:
 		return Indices.IsValidIndex(IndexCursor++) ? Indices[IndexCursor - 1] : 0;
 	}
 
-private:
+  private:
 	TArray<int32> Indices;
 	TArray<double> Units;
 	int32 IndexCursor = 0;

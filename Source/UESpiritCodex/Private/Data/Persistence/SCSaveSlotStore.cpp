@@ -17,9 +17,10 @@ namespace
 		}
 		for (const TCHAR Character : Digest)
 		{
-			const bool bIsHex = (Character >= TEXT('0') && Character <= TEXT('9'))
-				|| (Character >= TEXT('a') && Character <= TEXT('f'))
-				|| (Character >= TEXT('A') && Character <= TEXT('F'));
+			const bool bIsHex =
+				(Character >= TEXT('0') && Character <= TEXT('9')) ||
+				 (Character >= TEXT('a') && Character <= TEXT('f')) ||
+				  (Character >= TEXT('A') && Character <= TEXT('F'));
 			if (!bIsHex)
 			{
 				return false;
@@ -27,7 +28,7 @@ namespace
 		}
 		return true;
 	}
-}
+} // namespace
 
 FSCSaveSlotStore::FSCSaveSlotStore(FString InRootDirectory, TSharedRef<ISCPersistenceFileBackend> InBackend)
 	: Backend(MoveTemp(InBackend))
@@ -42,9 +43,10 @@ FSCSaveSlotStore::FSCSaveSlotStore(FString InRootDirectory, TSharedRef<ISCPersis
 	}
 	RootDirectory = MoveTemp(FullPath);
 
-	const bool bFilesystemRoot = RootDirectory == TEXT("/")
-		|| (RootDirectory.Len() == 2 && RootDirectory.EndsWith(TEXT(":")))
-		|| (RootDirectory.Len() == 3 && RootDirectory[1] == TEXT(':') && RootDirectory.EndsWith(TEXT("/")));
+	const bool bFilesystemRoot =
+		RootDirectory ==
+		TEXT("/") || (RootDirectory.Len() == 2 && RootDirectory.EndsWith(TEXT(":"))) ||
+					 (RootDirectory.Len() == 3 && RootDirectory[1] == TEXT(':') && RootDirectory.EndsWith(TEXT("/")));
 	if (RootDirectory.IsEmpty() || bUncPath || bFilesystemRoot || RootDirectory.Contains(TEXT("..")))
 	{
 		RootError = TEXT("Persistence root must be a non-root local directory; UNC and traversal paths are rejected");
@@ -83,9 +85,7 @@ FString FSCSaveSlotStore::BlockPath(const FString& SlotId, const FGuid& CommitId
 }
 
 FSCPersistenceResult FSCSaveSlotStore::MakeCommitFailure(
-	const FString& SlotId,
-	const ESCPersistenceError Error,
-	const FString& Message) const
+	const FString& SlotId, const ESCPersistenceError Error, const FString& Message) const
 {
 	FSCPersistenceResult Result = FSCPersistenceResult::Failure(Error, Message);
 	Result.SlotId = SlotId;
@@ -93,15 +93,12 @@ FSCPersistenceResult FSCSaveSlotStore::MakeCommitFailure(
 }
 
 ESCPersistenceError FSCSaveSlotStore::ValidateManifest(
-	const FSCSaveManifest& Manifest,
-	const FString& SlotId,
-	const int32 Bank,
-	FString& OutError) const
+	const FSCSaveManifest& Manifest, const FString& SlotId, const int32 Bank, FString& OutError) const
 {
-	if (Manifest.SlotId != SlotId || !SCPersistence::IsValidStableId(Manifest.WorldId)
-		|| !Manifest.CommitId.IsValid() || Manifest.CommitSequence <= 0
-		|| Manifest.CommitSequence % 2 != Bank || Manifest.PreviousCommitId == Manifest.CommitId
-		|| Manifest.Label.Len() > MaxLabelLength || (Manifest.Blocks.Num() != 2 && Manifest.Blocks.Num() != 3))
+	if (Manifest.SlotId != SlotId || !SCPersistence::IsValidStableId(Manifest.WorldId) ||
+		!Manifest.CommitId.IsValid() || Manifest.CommitSequence <= 0 || Manifest.CommitSequence % 2 != Bank ||
+		Manifest.PreviousCommitId == Manifest.CommitId || Manifest.Label.Len() > MaxLabelLength ||
+		(Manifest.Blocks.Num() != 2 && Manifest.Blocks.Num() != 3))
 	{
 		OutError = TEXT("Manifest identity, sequence, label, or block count is invalid");
 		return ESCPersistenceError::CorruptData;
@@ -110,25 +107,28 @@ ESCPersistenceError FSCSaveSlotStore::ValidateManifest(
 	TSet<FString> SeenBlocks;
 	for (const FSCBlockDescriptor& Block : Manifest.Blocks)
 	{
-		const int32 ExpectedVersion = Block.BlockId == WorldBlockId ? SCPersistence::WorldBlockVersion : SCPersistence::ResourceBlockVersion;
-		if ((Block.BlockId != WorldBlockId && Block.BlockId != ResourcesBlockId && Block.BlockId != TEXT("adventure"))
-			|| SeenBlocks.Contains(Block.BlockId) || Block.Version != ExpectedVersion
-			|| Block.ByteCount <= 0 || Block.ByteCount > SCPersistence::MaxBlockBytes
-			|| !IsHexDigest(Block.Blake3))
+		const int32 ExpectedVersion =
+			Block.BlockId == WorldBlockId ? SCPersistence::WorldBlockVersion : SCPersistence::ResourceBlockVersion;
+		if ((Block.BlockId != WorldBlockId && Block.BlockId != ResourcesBlockId &&
+				 Block.BlockId != TEXT("adventure")) ||
+			 SeenBlocks.Contains(Block.BlockId) || Block.Version != ExpectedVersion || Block.ByteCount <= 0 ||
+			 Block.ByteCount > SCPersistence::MaxBlockBytes || !IsHexDigest(Block.Blake3))
 		{
 			OutError = TEXT("Manifest contains an unknown, duplicated, oversized, or badly versioned block");
-			return Block.Version != ExpectedVersion ? ESCPersistenceError::UnsupportedVersion : ESCPersistenceError::CorruptData;
+			return Block.Version != ExpectedVersion ? ESCPersistenceError::UnsupportedVersion
+													: ESCPersistenceError::CorruptData;
 		}
 		SeenBlocks.Add(Block.BlockId);
 	}
-	if (!SeenBlocks.Contains(WorldBlockId) || !SeenBlocks.Contains(ResourcesBlockId)) return ESCPersistenceError::CorruptData;
+	if (!SeenBlocks.Contains(WorldBlockId) || !SeenBlocks.Contains(ResourcesBlockId))
+	{
+		return ESCPersistenceError::CorruptData;
+	}
 	return ESCPersistenceError::None;
 }
 
 ESCPersistenceError FSCSaveSlotStore::FindManifests(
-	const FString& SlotId,
-	TArray<FManifestEntry>& OutEntries,
-	FString& OutError) const
+	const FString& SlotId, TArray<FManifestEntry>& OutEntries, FString& OutError) const
 {
 	OutEntries.Reset();
 	bool bFoundFile = false;
@@ -158,8 +158,8 @@ ESCPersistenceError FSCSaveSlotStore::FindManifests(
 		Entry.Bank = Bank;
 		const ESCPersistenceError DecodeError = SCPersistenceCodec::DecodeManifest(Bytes, Entry.Manifest, Error);
 		const ESCPersistenceError ValidationError = DecodeError == ESCPersistenceError::None
-			? ValidateManifest(Entry.Manifest, SlotId, Bank, Error)
-			: DecodeError;
+														? ValidateManifest(Entry.Manifest, SlotId, Bank, Error)
+														: DecodeError;
 		if (ValidationError == ESCPersistenceError::UnsupportedVersion)
 		{
 			// Ignoring this bank could let the next publish replace an archive we cannot interpret.
@@ -178,13 +178,12 @@ ESCPersistenceError FSCSaveSlotStore::FindManifests(
 		OutEntries.Add(MoveTemp(Entry));
 	}
 
-	OutEntries.Sort([](const FManifestEntry& Left, const FManifestEntry& Right)
-	{
+	OutEntries.Sort([](const FManifestEntry& Left, const FManifestEntry& Right) {
 		return Left.Manifest.CommitSequence > Right.Manifest.CommitSequence;
 	});
 	return OutEntries.IsEmpty() && bFoundFile
-		? (FirstError == ESCPersistenceError::None ? ESCPersistenceError::CorruptData : FirstError)
-		: ESCPersistenceError::None;
+			   ? (FirstError == ESCPersistenceError::None ? ESCPersistenceError::CorruptData : FirstError)
+			   : ESCPersistenceError::None;
 }
 
 FSCSaveSlotMetadata FSCSaveSlotStore::ToMetadata(const FSCSaveManifest& Manifest) const
@@ -250,36 +249,49 @@ FSCPersistenceResult FSCSaveSlotStore::ReadCommit(const FManifestEntry& Entry, c
 	{
 		TArray64<uint8> Bytes;
 		FString Error;
-		if (!Backend->ReadFile(BlockPath(Manifest.SlotId, Manifest.CommitId, Block.BlockId), SCPersistence::MaxBlockBytes, Bytes, Error))
+		if (!Backend->ReadFile(
+				BlockPath(Manifest.SlotId, Manifest.CommitId, Block.BlockId),
+				SCPersistence::MaxBlockBytes,
+				Bytes,
+				Error))
 		{
 			return MakeCommitFailure(Manifest.SlotId, ESCPersistenceError::IoRead, Error);
 		}
 		if (Bytes.Num() != Block.ByteCount)
 		{
-			return MakeCommitFailure(Manifest.SlotId, ESCPersistenceError::IntegrityMismatch,
+			return MakeCommitFailure(
+				Manifest.SlotId,
+				ESCPersistenceError::IntegrityMismatch,
 				FString::Printf(TEXT("Block %s size does not match its manifest"), *Block.BlockId));
 		}
 		const FString ActualHash = SCPersistenceCodec::HashBytes(Bytes);
 		if (ActualHash.IsEmpty() || !ActualHash.Equals(Block.Blake3, ESearchCase::IgnoreCase))
 		{
-			return MakeCommitFailure(Manifest.SlotId, ESCPersistenceError::IntegrityMismatch,
+			return MakeCommitFailure(
+				Manifest.SlotId,
+				ESCPersistenceError::IntegrityMismatch,
 				FString::Printf(TEXT("Block %s BLAKE3 does not match its manifest"), *Block.BlockId));
 		}
 
-		const ESCPersistenceError DecodeError = Block.BlockId == WorldBlockId
-			? SCPersistenceCodec::DecodeWorld(Bytes, Candidate.World, Error)
-			: Block.BlockId == TEXT("adventure") ? SCPersistenceCodec::DecodeAdventure(Bytes, Candidate.Adventure, Error)
-			: SCPersistenceCodec::DecodeResources(Bytes, Candidate.Resources, Error);
+		const ESCPersistenceError DecodeError =
+			Block.BlockId == WorldBlockId
+				? SCPersistenceCodec::DecodeWorld(Bytes, Candidate.World, Error)
+									   : Block.BlockId == TEXT("adventure")
+															  ? SCPersistenceCodec::DecodeAdventure(Bytes, Candidate.Adventure, Error)
+									   : SCPersistenceCodec::DecodeResources(Bytes, Candidate.Resources, Error);
 		if (DecodeError != ESCPersistenceError::None)
 		{
-			return MakeCommitFailure(Manifest.SlotId,
+			return MakeCommitFailure(
+				Manifest.SlotId,
 				DecodeError == ESCPersistenceError::UnsupportedVersion ? DecodeError : ESCPersistenceError::CorruptData,
 				FString::Printf(TEXT("Cannot decode block %s: %s"), *Block.BlockId, *Error));
 		}
 	}
 	if (Candidate.World.WorldId != Manifest.WorldId)
 	{
-		return MakeCommitFailure(Manifest.SlotId, ESCPersistenceError::IntegrityMismatch,
+		return MakeCommitFailure(
+			Manifest.SlotId,
+			ESCPersistenceError::IntegrityMismatch,
 			TEXT("Manifest WorldId does not match the world block"));
 	}
 
@@ -361,7 +373,8 @@ bool FSCSaveSlotStore::ListSlots(TArray<FSCSaveSlotMetadata>& OutMetadata, FStri
 			OutMetadata.Add(Result.Metadata.GetValue());
 		}
 	}
-	OutMetadata.Sort([](const FSCSaveSlotMetadata& Left, const FSCSaveSlotMetadata& Right) { return Left.SlotId < Right.SlotId; });
+	OutMetadata.Sort(
+		[](const FSCSaveSlotMetadata& Left, const FSCSaveSlotMetadata& Right) { return Left.SlotId < Right.SlotId; });
 	return true;
 }
 
@@ -382,7 +395,10 @@ FSCPersistenceResult FSCSaveSlotStore::PublishSnapshot(
 	}
 	if (!NewCommitId.IsValid() || Label.Len() > MaxLabelLength)
 	{
-		return MakeCommitFailure(SlotId, ESCPersistenceError::InvalidArgument, TEXT("A valid commit ID and a label of at most 1024 characters are required"));
+		return MakeCommitFailure(
+			SlotId,
+			ESCPersistenceError::InvalidArgument,
+			TEXT("A valid commit ID and a label of at most 1024 characters are required"));
 	}
 
 	FString Error;
@@ -405,7 +421,8 @@ FSCPersistenceResult FSCSaveSlotStore::PublishSnapshot(
 	}
 	if (WorldBytes.Num() > SCPersistence::MaxBlockBytes || ResourceBytes.Num() > SCPersistence::MaxBlockBytes)
 	{
-		return MakeCommitFailure(SlotId, ESCPersistenceError::BlockTooLarge, TEXT("A persistence block exceeds the 16 MiB limit"));
+		return MakeCommitFailure(
+			SlotId, ESCPersistenceError::BlockTooLarge, TEXT("A persistence block exceeds the 16 MiB limit"));
 	}
 
 	FScopeLock Lock(&Mutex);
@@ -418,7 +435,9 @@ FSCPersistenceResult FSCSaveSlotStore::PublishSnapshot(
 	const FGuid CurrentCommitId = Entries.IsEmpty() ? FGuid() : Entries[0].Manifest.CommitId;
 	if (CurrentCommitId != ExpectedBaseCommitId || NewCommitId == CurrentCommitId)
 	{
-		return MakeCommitFailure(SlotId, ESCPersistenceError::ConcurrentCommit,
+		return MakeCommitFailure(
+			SlotId,
+			ESCPersistenceError::ConcurrentCommit,
 			TEXT("The candidate base commit no longer matches the slot head"));
 	}
 
@@ -452,23 +471,30 @@ FSCPersistenceResult FSCSaveSlotStore::PublishSnapshot(
 	Manifest.UtcTimestamp = FDateTime::UtcNow();
 	Manifest.Blocks = {
 		{WorldBlockId, SCPersistence::WorldBlockVersion, WorldBytes.Num(), SCPersistenceCodec::HashBytes(WorldBytes)},
-		{ResourcesBlockId, SCPersistence::ResourceBlockVersion, ResourceBytes.Num(), SCPersistenceCodec::HashBytes(ResourceBytes)}
-	};
+		{ResourcesBlockId,
+		 SCPersistence::ResourceBlockVersion,
+		 ResourceBytes.Num(),
+		 SCPersistenceCodec::HashBytes(ResourceBytes)}};
 
 	if (Snapshot.Adventure.IsSet())
 	{
 		TArray64<uint8> Bytes;
 		EncodeError = SCPersistenceCodec::EncodeAdventure(Snapshot.Adventure.GetValue(), Bytes, Error);
-		if (EncodeError != ESCPersistenceError::None) return MakeCommitFailure(SlotId, EncodeError, Error);
+		if (EncodeError != ESCPersistenceError::None)
+		{
+			return MakeCommitFailure(SlotId, EncodeError, Error);
+		}
 		if (!Backend->WriteFileAtomically(BlockPath(SlotId, NewCommitId, TEXT("adventure")), Bytes, Error))
+		{
 			return MakeCommitFailure(SlotId, ESCPersistenceError::IoWrite, Error);
+		}
 		Manifest.Blocks.Add({TEXT("adventure"), 1, Bytes.Num(), SCPersistenceCodec::HashBytes(Bytes)});
 	}
 
 	TArray64<uint8> ManifestBytes;
 	EncodeError = SCPersistenceCodec::EncodeManifest(Manifest, ManifestBytes, Error);
-	if (EncodeError != ESCPersistenceError::None || ManifestBytes.Num() > SCPersistence::MaxManifestBytes
-		|| Manifest.Blocks[0].Blake3.IsEmpty() || Manifest.Blocks[1].Blake3.IsEmpty())
+	if (EncodeError != ESCPersistenceError::None || ManifestBytes.Num() > SCPersistence::MaxManifestBytes ||
+		Manifest.Blocks[0].Blake3.IsEmpty() || Manifest.Blocks[1].Blake3.IsEmpty())
 	{
 		return MakeCommitFailure(SlotId, ESCPersistenceError::IoPublish, TEXT("Cannot encode a bounded save manifest"));
 	}
@@ -501,8 +527,8 @@ void FSCSaveSlotStore::CleanupUnreferencedCommits(const FString& SlotId, const F
 	const FString PreviousName = PublishedManifest.PreviousCommitId.ToString(EGuidFormats::Digits);
 	for (const FString& Name : DirectoryNames)
 	{
-		if (Name != CurrentName && (PublishedManifest.PreviousCommitId.IsValid() && Name != PreviousName
-			|| !PublishedManifest.PreviousCommitId.IsValid()))
+		if (Name != CurrentName && (PublishedManifest.PreviousCommitId.IsValid() && Name != PreviousName ||
+									!PublishedManifest.PreviousCommitId.IsValid()))
 		{
 			Backend->DeleteDirectory(CommitsPath / Name, IgnoredError);
 		}

@@ -19,9 +19,8 @@ namespace
 
 	class FSCBinaryWriter
 	{
-	public:
-		template <typename T>
-		bool WritePod(const T& Value)
+	  public:
+		template <typename T> bool WritePod(const T& Value)
 		{
 			static_assert(std::is_trivially_copyable<T>::value, "Persistence scalars must be trivially copyable");
 			const int64 Offset = Bytes.Num();
@@ -60,14 +59,12 @@ namespace
 
 	class FSCBinaryReader
 	{
-	public:
-		explicit FSCBinaryReader(const TArray64<uint8>& InBytes)
-			: Bytes(InBytes)
+	  public:
+		explicit FSCBinaryReader(const TArray64<uint8>& InBytes) : Bytes(InBytes)
 		{
 		}
 
-		template <typename T>
-		bool ReadPod(T& OutValue)
+		template <typename T> bool ReadPod(T& OutValue)
 		{
 			static_assert(std::is_trivially_copyable<T>::value, "Persistence scalars must be trivially copyable");
 			if (!CanRead(sizeof(T)))
@@ -112,7 +109,7 @@ namespace
 			return Position == Bytes.Num();
 		}
 
-	private:
+	  private:
 		bool CanRead(const int64 Count) const
 		{
 			return Count >= 0 && Position >= 0 && Position <= Bytes.Num() && Count <= Bytes.Num() - Position;
@@ -123,15 +120,13 @@ namespace
 	};
 
 	ESCPersistenceError ReadEnvelope(
-		FSCBinaryReader& Reader,
-		const uint32 ExpectedKind,
-		const int32 ExpectedVersion,
-		FString& OutError)
+		FSCBinaryReader& Reader, const uint32 ExpectedKind, const int32 ExpectedVersion, FString& OutError)
 	{
 		uint32 Magic = 0;
 		uint32 Kind = 0;
 		int32 Version = 0;
-		if (!Reader.ReadPod(Magic) || !Reader.ReadPod(Kind) || !Reader.ReadPod(Version) || Magic != BlockMagic || Kind != ExpectedKind)
+		if (!Reader.ReadPod(Magic) || !Reader.ReadPod(Kind) || !Reader.ReadPod(Version) || Magic != BlockMagic ||
+			Kind != ExpectedKind)
 		{
 			OutError = TEXT("Invalid or truncated native persistence envelope");
 			return ESCPersistenceError::CorruptData;
@@ -171,8 +166,8 @@ namespace
 		{
 			return Invalid(OutError, TEXT("WorldId is empty, too long, or contains unsupported characters"));
 		}
-		if (World.TotalMinutes < 0 || !FMath::IsFinite(World.PartialMinutes)
-			|| World.PartialMinutes < 0.0 || World.PartialMinutes >= 1.0)
+		if (World.TotalMinutes < 0 || !FMath::IsFinite(World.PartialMinutes) || World.PartialMinutes < 0.0 ||
+			World.PartialMinutes >= 1.0)
 		{
 			return Invalid(OutError, TEXT("World minutes must be non-negative and PartialMinutes must be in [0, 1)"));
 		}
@@ -191,10 +186,9 @@ namespace
 		TSet<FString> UniqueMonsters;
 		for (const FSCMonsterCooldown& Cooldown : World.MonsterCooldowns)
 		{
-			if (!SCPersistence::IsValidStableId(Cooldown.RoomId)
-				|| !SCPersistence::IsValidStableId(Cooldown.InstanceId)
-				|| !FMath::IsFinite(Cooldown.RemainingSeconds)
-				|| Cooldown.RemainingSeconds <= 0.0)
+			if (!SCPersistence::IsValidStableId(Cooldown.RoomId) ||
+				!SCPersistence::IsValidStableId(Cooldown.InstanceId) || !FMath::IsFinite(Cooldown.RemainingSeconds) ||
+				Cooldown.RemainingSeconds <= 0.0)
 			{
 				return Invalid(OutError, TEXT("Monster cooldown has an invalid stable ID or remaining seconds"));
 			}
@@ -209,11 +203,11 @@ namespace
 
 	ESCPersistenceError ValidateReceipt(const FSCResourceReceipt& Receipt, FString& OutError)
 	{
-		if (!Receipt.TransactionId.IsValid() || !Receipt.CommitId.IsValid()
-			|| Receipt.BaseCommitSequence < 0 || Receipt.CommitSequence <= Receipt.BaseCommitSequence
-			|| !SCPersistence::IsValidCommandId(Receipt.CommandId)
-			|| !SCPersistence::IsValidStableId(Receipt.OperatorId) || Receipt.Reason.Len() > 1024
-			|| Receipt.Changes.IsEmpty() || Receipt.Changes.Num() > MaxChangesPerReceipt)
+		if (!Receipt.TransactionId.IsValid() || !Receipt.CommitId.IsValid() || Receipt.BaseCommitSequence < 0 ||
+			Receipt.CommitSequence <= Receipt.BaseCommitSequence ||
+			!SCPersistence::IsValidCommandId(Receipt.CommandId) ||
+			!SCPersistence::IsValidStableId(Receipt.OperatorId) || Receipt.Reason.Len() > 1024 ||
+			Receipt.Changes.IsEmpty() || Receipt.Changes.Num() > MaxChangesPerReceipt)
 		{
 			return Invalid(OutError, TEXT("Resource receipt has invalid identity, sequence, command, or changes"));
 		}
@@ -222,12 +216,13 @@ namespace
 		for (const FSCResourceChange& Change : Receipt.Changes)
 		{
 			int64 ExpectedAfter = 0;
-			if (!SCPersistence::IsValidStableId(Change.ResourceId) || ResourceIds.Contains(Change.ResourceId)
-				|| Change.Delta == 0 || Change.Before < 0 || Change.After < 0
-				|| !SCPersistence::TryAddInt64(Change.Before, Change.Delta, ExpectedAfter)
-				|| ExpectedAfter != Change.After)
+			if (!SCPersistence::IsValidStableId(Change.ResourceId) || ResourceIds.Contains(Change.ResourceId) ||
+				Change.Delta == 0 || Change.Before < 0 || Change.After < 0 ||
+				!SCPersistence::TryAddInt64(Change.Before, Change.Delta, ExpectedAfter) ||
+				ExpectedAfter != Change.After)
 			{
-				return Invalid(OutError, TEXT("Resource receipt change is duplicated, overflowing, negative, or inconsistent"));
+				return Invalid(
+					OutError, TEXT("Resource receipt change is duplicated, overflowing, negative, or inconsistent"));
 			}
 			ResourceIds.Add(Change.ResourceId);
 		}
@@ -273,7 +268,8 @@ namespace
 		return ESCPersistenceError::None;
 	}
 
-	ESCPersistenceError EncodeWorldBody(const FSCPersistentWorldState& World, TArray64<uint8>& OutBytes, FString& OutError)
+	ESCPersistenceError EncodeWorldBody(
+		const FSCPersistentWorldState& World, TArray64<uint8>& OutBytes, FString& OutError)
 	{
 		const ESCPersistenceError Validation = ValidateWorld(World, OutError);
 		if (Validation != ESCPersistenceError::None)
@@ -296,8 +292,7 @@ namespace
 		}
 
 		TArray<FSCMonsterCooldown> Cooldowns = World.MonsterCooldowns;
-		Cooldowns.Sort([](const FSCMonsterCooldown& Left, const FSCMonsterCooldown& Right)
-		{
+		Cooldowns.Sort([](const FSCMonsterCooldown& Left, const FSCMonsterCooldown& Right) {
 			return Left.RoomId == Right.RoomId ? Left.InstanceId < Right.InstanceId : Left.RoomId < Right.RoomId;
 		});
 		Writer.WritePod(static_cast<int32>(Cooldowns.Num()));
@@ -311,7 +306,8 @@ namespace
 		return ESCPersistenceError::None;
 	}
 
-	ESCPersistenceError EncodeResourcesBody(const FSCResourceLedger& Resources, TArray64<uint8>& OutBytes, FString& OutError)
+	ESCPersistenceError EncodeResourcesBody(
+		const FSCResourceLedger& Resources, TArray64<uint8>& OutBytes, FString& OutError)
 	{
 		const ESCPersistenceError Validation = ValidateResources(Resources, OutError);
 		if (Validation != ESCPersistenceError::None)
@@ -354,7 +350,7 @@ namespace
 		OutBytes = MoveTemp(Writer.Bytes);
 		return ESCPersistenceError::None;
 	}
-}
+} // namespace
 
 ESCPersistenceError SCPersistenceCodec::ValidateSnapshot(const FSCPersistentSnapshot& Snapshot, FString& OutError)
 {
@@ -362,15 +358,18 @@ ESCPersistenceError SCPersistenceCodec::ValidateSnapshot(const FSCPersistentSnap
 	return WorldError != ESCPersistenceError::None ? WorldError : ValidateResources(Snapshot.Resources, OutError);
 }
 
-ESCPersistenceError SCPersistenceCodec::EncodeWorld(const FSCPersistentWorldState& World, TArray64<uint8>& OutBytes, FString& OutError)
+ESCPersistenceError SCPersistenceCodec::EncodeWorld(
+	const FSCPersistentWorldState& World, TArray64<uint8>& OutBytes, FString& OutError)
 {
 	return EncodeWorldBody(World, OutBytes, OutError);
 }
 
-ESCPersistenceError SCPersistenceCodec::DecodeWorld(const TArray64<uint8>& Bytes, FSCPersistentWorldState& OutWorld, FString& OutError)
+ESCPersistenceError SCPersistenceCodec::DecodeWorld(
+	const TArray64<uint8>& Bytes, FSCPersistentWorldState& OutWorld, FString& OutError)
 {
 	FSCBinaryReader Reader(Bytes);
-	const ESCPersistenceError EnvelopeError = ReadEnvelope(Reader, WorldKind, SCPersistence::WorldBlockVersion, OutError);
+	const ESCPersistenceError EnvelopeError =
+		ReadEnvelope(Reader, WorldKind, SCPersistence::WorldBlockVersion, OutError);
 	if (EnvelopeError != ESCPersistenceError::None)
 	{
 		return EnvelopeError;
@@ -379,8 +378,8 @@ ESCPersistenceError SCPersistenceCodec::DecodeWorld(const TArray64<uint8>& Bytes
 	FSCPersistentWorldState Candidate;
 	int32 AnchorCount = 0;
 	int32 CooldownCount = 0;
-	if (!Reader.ReadString(Candidate.WorldId) || !Reader.ReadPod(Candidate.TotalMinutes)
-		|| !Reader.ReadPod(Candidate.PartialMinutes) || !Reader.ReadCount(AnchorCount))
+	if (!Reader.ReadString(Candidate.WorldId) || !Reader.ReadPod(Candidate.TotalMinutes) ||
+		!Reader.ReadPod(Candidate.PartialMinutes) || !Reader.ReadCount(AnchorCount))
 	{
 		return Invalid(OutError, TEXT("Truncated world header"));
 	}
@@ -405,8 +404,8 @@ ESCPersistenceError SCPersistenceCodec::DecodeWorld(const TArray64<uint8>& Bytes
 	for (int32 Index = 0; Index < CooldownCount; ++Index)
 	{
 		FSCMonsterCooldown& Cooldown = Candidate.MonsterCooldowns.AddDefaulted_GetRef();
-		if (!Reader.ReadString(Cooldown.RoomId) || !Reader.ReadString(Cooldown.InstanceId)
-			|| !Reader.ReadPod(Cooldown.RemainingSeconds))
+		if (!Reader.ReadString(Cooldown.RoomId) || !Reader.ReadString(Cooldown.InstanceId) ||
+			!Reader.ReadPod(Cooldown.RemainingSeconds))
 		{
 			return Invalid(OutError, TEXT("Truncated monster cooldown"));
 		}
@@ -424,15 +423,18 @@ ESCPersistenceError SCPersistenceCodec::DecodeWorld(const TArray64<uint8>& Bytes
 	return Validation;
 }
 
-ESCPersistenceError SCPersistenceCodec::EncodeResources(const FSCResourceLedger& Resources, TArray64<uint8>& OutBytes, FString& OutError)
+ESCPersistenceError SCPersistenceCodec::EncodeResources(
+	const FSCResourceLedger& Resources, TArray64<uint8>& OutBytes, FString& OutError)
 {
 	return EncodeResourcesBody(Resources, OutBytes, OutError);
 }
 
-ESCPersistenceError SCPersistenceCodec::DecodeResources(const TArray64<uint8>& Bytes, FSCResourceLedger& OutResources, FString& OutError)
+ESCPersistenceError SCPersistenceCodec::DecodeResources(
+	const TArray64<uint8>& Bytes, FSCResourceLedger& OutResources, FString& OutError)
 {
 	FSCBinaryReader Reader(Bytes);
-	const ESCPersistenceError EnvelopeError = ReadEnvelope(Reader, ResourcesKind, SCPersistence::ResourceBlockVersion, OutError);
+	const ESCPersistenceError EnvelopeError =
+		ReadEnvelope(Reader, ResourcesKind, SCPersistence::ResourceBlockVersion, OutError);
 	if (EnvelopeError != ESCPersistenceError::None)
 	{
 		return EnvelopeError;
@@ -468,11 +470,11 @@ ESCPersistenceError SCPersistenceCodec::DecodeResources(const TArray64<uint8>& B
 	{
 		FSCResourceReceipt& Receipt = Candidate.Receipts.AddDefaulted_GetRef();
 		int32 ChangeCount = 0;
-		if (!Reader.ReadGuid(Receipt.TransactionId) || !Reader.ReadGuid(Receipt.CommitId)
-			|| !Reader.ReadGuid(Receipt.BaseCommitId) || !Reader.ReadPod(Receipt.BaseCommitSequence)
-			|| !Reader.ReadPod(Receipt.CommitSequence) || !Reader.ReadString(Receipt.CommandId)
-			|| !Reader.ReadString(Receipt.OperatorId) || !Reader.ReadString(Receipt.Reason)
-			|| !Reader.ReadCount(ChangeCount, MaxChangesPerReceipt))
+		if (!Reader.ReadGuid(Receipt.TransactionId) || !Reader.ReadGuid(Receipt.CommitId) ||
+			!Reader.ReadGuid(Receipt.BaseCommitId) || !Reader.ReadPod(Receipt.BaseCommitSequence) ||
+			!Reader.ReadPod(Receipt.CommitSequence) || !Reader.ReadString(Receipt.CommandId) ||
+			!Reader.ReadString(Receipt.OperatorId) || !Reader.ReadString(Receipt.Reason) ||
+			!Reader.ReadCount(ChangeCount, MaxChangesPerReceipt))
 		{
 			return Invalid(OutError, TEXT("Truncated resource receipt"));
 		}
@@ -480,8 +482,8 @@ ESCPersistenceError SCPersistenceCodec::DecodeResources(const TArray64<uint8>& B
 		for (int32 ChangeIndex = 0; ChangeIndex < ChangeCount; ++ChangeIndex)
 		{
 			FSCResourceChange& Change = Receipt.Changes.AddDefaulted_GetRef();
-			if (!Reader.ReadString(Change.ResourceId) || !Reader.ReadPod(Change.Before)
-				|| !Reader.ReadPod(Change.Delta) || !Reader.ReadPod(Change.After))
+			if (!Reader.ReadString(Change.ResourceId) || !Reader.ReadPod(Change.Before) ||
+				!Reader.ReadPod(Change.Delta) || !Reader.ReadPod(Change.After))
 			{
 				return Invalid(OutError, TEXT("Truncated resource receipt change"));
 			}
@@ -500,37 +502,92 @@ ESCPersistenceError SCPersistenceCodec::DecodeResources(const TArray64<uint8>& B
 	return Validation;
 }
 
-ESCPersistenceError SCPersistenceCodec::EncodeAdventure(const FSCAdventureSnapshot& S, TArray64<uint8>& Bytes, FString& Error)
+ESCPersistenceError SCPersistenceCodec::EncodeAdventure(
+	const FSCAdventureSnapshot& S, TArray64<uint8>& Bytes, FString& Error)
 {
- FSCBinaryWriter W;
- W.WritePod(BlockMagic); W.WritePod(uint32(4)); W.WritePod(int32(1));
- W.WritePod(S.Taps); W.WritePod(S.Credits); W.WritePod(S.HealthCells); W.WritePod(S.SpareCells);
- W.WritePod(S.Location.X); W.WritePod(S.Location.Y); W.WritePod(S.Location.Z); W.WritePod(uint8(S.bLookoutCleared));
- if (!W.WriteString(S.Checkpoint)) return Invalid(Error,TEXT("Invalid checkpoint"));
- for (const auto* List : {&S.Abilities,&S.Collected,&S.Roster,&S.RewardReceipts}) {
-  if (List->Num()>256) return Invalid(Error,TEXT("Too many Adventure IDs"));
-  W.WritePod(List->Num());
-  for (const FString& Id : *List) if (!SCPersistence::IsValidStableId(Id) || !W.WriteString(Id)) return Invalid(Error,TEXT("Invalid Adventure ID"));
- }
- Bytes=MoveTemp(W.Bytes); return ESCPersistenceError::None;
+	FSCBinaryWriter W;
+	W.WritePod(BlockMagic);
+	W.WritePod(uint32(4));
+	W.WritePod(int32(1));
+	W.WritePod(S.Taps);
+	W.WritePod(S.Credits);
+	W.WritePod(S.HealthCells);
+	W.WritePod(S.SpareCells);
+	W.WritePod(S.Location.X);
+	W.WritePod(S.Location.Y);
+	W.WritePod(S.Location.Z);
+	W.WritePod(uint8(S.bLookoutCleared));
+	if (!W.WriteString(S.Checkpoint))
+	{
+		return Invalid(Error, TEXT("Invalid checkpoint"));
+	}
+	for (const auto* List : {&S.Abilities, &S.Collected, &S.Roster, &S.RewardReceipts})
+	{
+		if (List->Num() > 256)
+		{
+			return Invalid(Error, TEXT("Too many Adventure IDs"));
+		}
+		W.WritePod(List->Num());
+		for (const FString& Id : *List)
+		{
+			if (!SCPersistence::IsValidStableId(Id) || !W.WriteString(Id))
+			{
+				return Invalid(Error, TEXT("Invalid Adventure ID"));
+			}
+		}
+	}
+	Bytes = MoveTemp(W.Bytes);
+	return ESCPersistenceError::None;
 }
 
-ESCPersistenceError SCPersistenceCodec::DecodeAdventure(const TArray64<uint8>& Bytes,TOptional<FSCAdventureSnapshot>& Out,FString& Error)
+ESCPersistenceError SCPersistenceCodec::DecodeAdventure(
+	const TArray64<uint8>& Bytes, TOptional<FSCAdventureSnapshot>& Out, FString& Error)
 {
- FSCBinaryReader R(Bytes); FSCAdventureSnapshot S; uint8 Won;
- auto Result=ReadEnvelope(R,4,1,Error); if(Result!=ESCPersistenceError::None) return Result;
- Error=TEXT("Invalid Adventure fields");
- if(!R.ReadPod(S.Taps)||!R.ReadPod(S.Credits)||!R.ReadPod(S.HealthCells)||!R.ReadPod(S.SpareCells)||!R.ReadPod(S.Location.X)||!R.ReadPod(S.Location.Y)||!R.ReadPod(S.Location.Z)||!R.ReadPod(Won)||Won>1||!R.ReadString(S.Checkpoint)) return ESCPersistenceError::CorruptData;
- S.bLookoutCleared=Won!=0;
- for(auto* List : {&S.Abilities,&S.Collected,&S.Roster,&S.RewardReceipts}) {
-  int32 Count; if(!R.ReadCount(Count,256)) return ESCPersistenceError::CorruptData;
-  for(int32 I=0;I<Count;++I){ FString Id; if(!R.ReadString(Id)||!SCPersistence::IsValidStableId(Id)||List->Contains(Id)) return ESCPersistenceError::CorruptData; List->Add(MoveTemp(Id)); }
- }
- if(S.Taps<0||S.Taps>9||S.Credits<0||S.HealthCells<0||S.SpareCells<0||S.Location.ContainsNaN()||!R.IsAtEnd()) return ESCPersistenceError::CorruptData;
- Out=MoveTemp(S); Error.Reset(); return ESCPersistenceError::None;
+	FSCBinaryReader R(Bytes);
+	FSCAdventureSnapshot S;
+	uint8 Won;
+	auto Result = ReadEnvelope(R, 4, 1, Error);
+	if (Result != ESCPersistenceError::None)
+	{
+		return Result;
+	}
+	Error = TEXT("Invalid Adventure fields");
+	if (!R.ReadPod(S.Taps) || !R.ReadPod(S.Credits) || !R.ReadPod(S.HealthCells) || !R.ReadPod(S.SpareCells) ||
+		!R.ReadPod(S.Location.X) || !R.ReadPod(S.Location.Y) || !R.ReadPod(S.Location.Z) || !R.ReadPod(Won) ||
+		Won > 1 || !R.ReadString(S.Checkpoint))
+	{
+		return ESCPersistenceError::CorruptData;
+	}
+	S.bLookoutCleared = Won != 0;
+	for (auto* List : {&S.Abilities, &S.Collected, &S.Roster, &S.RewardReceipts})
+	{
+		int32 Count;
+		if (!R.ReadCount(Count, 256))
+		{
+			return ESCPersistenceError::CorruptData;
+		}
+		for (int32 I = 0; I < Count; ++I)
+		{
+			FString Id;
+			if (!R.ReadString(Id) || !SCPersistence::IsValidStableId(Id) || List->Contains(Id))
+			{
+				return ESCPersistenceError::CorruptData;
+			}
+			List->Add(MoveTemp(Id));
+		}
+	}
+	if (S.Taps < 0 || S.Taps > 9 || S.Credits < 0 || S.HealthCells < 0 || S.SpareCells < 0 ||
+		S.Location.ContainsNaN() || !R.IsAtEnd())
+	{
+		return ESCPersistenceError::CorruptData;
+	}
+	Out = MoveTemp(S);
+	Error.Reset();
+	return ESCPersistenceError::None;
 }
 
-ESCPersistenceError SCPersistenceCodec::EncodeManifest(const FSCSaveManifest& Manifest, TArray64<uint8>& OutBytes, FString& OutError)
+ESCPersistenceError SCPersistenceCodec::EncodeManifest(
+	const FSCSaveManifest& Manifest, TArray64<uint8>& OutBytes, FString& OutError)
 {
 	FSCBinaryWriter Writer;
 	EncodeHeader(Writer, ManifestKind, SCPersistence::SaveSchemaVersion);
@@ -542,7 +599,8 @@ ESCPersistenceError SCPersistenceCodec::EncodeManifest(const FSCSaveManifest& Ma
 	Writer.WriteString(Manifest.Label);
 	Writer.WritePod(Manifest.UtcTimestamp.GetTicks());
 	TArray<FSCBlockDescriptor> Blocks = Manifest.Blocks;
-	Blocks.Sort([](const FSCBlockDescriptor& Left, const FSCBlockDescriptor& Right) { return Left.BlockId < Right.BlockId; });
+	Blocks.Sort(
+		[](const FSCBlockDescriptor& Left, const FSCBlockDescriptor& Right) { return Left.BlockId < Right.BlockId; });
 	Writer.WritePod(static_cast<int32>(Blocks.Num()));
 	for (const FSCBlockDescriptor& Block : Blocks)
 	{
@@ -555,10 +613,12 @@ ESCPersistenceError SCPersistenceCodec::EncodeManifest(const FSCSaveManifest& Ma
 	return ESCPersistenceError::None;
 }
 
-ESCPersistenceError SCPersistenceCodec::DecodeManifest(const TArray64<uint8>& Bytes, FSCSaveManifest& OutManifest, FString& OutError)
+ESCPersistenceError SCPersistenceCodec::DecodeManifest(
+	const TArray64<uint8>& Bytes, FSCSaveManifest& OutManifest, FString& OutError)
 {
 	FSCBinaryReader Reader(Bytes);
-	const ESCPersistenceError EnvelopeError = ReadEnvelope(Reader, ManifestKind, SCPersistence::SaveSchemaVersion, OutError);
+	const ESCPersistenceError EnvelopeError =
+		ReadEnvelope(Reader, ManifestKind, SCPersistence::SaveSchemaVersion, OutError);
 	if (EnvelopeError != ESCPersistenceError::None)
 	{
 		return EnvelopeError;
@@ -567,10 +627,10 @@ ESCPersistenceError SCPersistenceCodec::DecodeManifest(const TArray64<uint8>& By
 	FSCSaveManifest Candidate;
 	int64 TimestampTicks = 0;
 	int32 BlockCount = 0;
-	if (!Reader.ReadString(Candidate.SlotId) || !Reader.ReadString(Candidate.WorldId)
-		|| !Reader.ReadGuid(Candidate.CommitId) || !Reader.ReadGuid(Candidate.PreviousCommitId)
-		|| !Reader.ReadPod(Candidate.CommitSequence) || !Reader.ReadString(Candidate.Label)
-		|| !Reader.ReadPod(TimestampTicks) || !Reader.ReadCount(BlockCount, 16))
+	if (!Reader.ReadString(Candidate.SlotId) || !Reader.ReadString(Candidate.WorldId) ||
+		!Reader.ReadGuid(Candidate.CommitId) || !Reader.ReadGuid(Candidate.PreviousCommitId) ||
+		!Reader.ReadPod(Candidate.CommitSequence) || !Reader.ReadString(Candidate.Label) ||
+		!Reader.ReadPod(TimestampTicks) || !Reader.ReadCount(BlockCount, 16))
 	{
 		return Invalid(OutError, TEXT("Truncated save manifest"));
 	}
@@ -579,8 +639,8 @@ ESCPersistenceError SCPersistenceCodec::DecodeManifest(const TArray64<uint8>& By
 	for (int32 Index = 0; Index < BlockCount; ++Index)
 	{
 		FSCBlockDescriptor& Block = Candidate.Blocks.AddDefaulted_GetRef();
-		if (!Reader.ReadString(Block.BlockId) || !Reader.ReadPod(Block.Version)
-			|| !Reader.ReadPod(Block.ByteCount) || !Reader.ReadString(Block.Blake3))
+		if (!Reader.ReadString(Block.BlockId) || !Reader.ReadPod(Block.Version) || !Reader.ReadPod(Block.ByteCount) ||
+			!Reader.ReadString(Block.Blake3))
 		{
 			return Invalid(OutError, TEXT("Truncated manifest block descriptor"));
 		}

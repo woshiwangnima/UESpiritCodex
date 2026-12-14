@@ -31,21 +31,28 @@ struct FSCDamageApplication
 /** Deterministic damage/healing core. Critical rolls are injected, never read globally. */
 class FSCDamageRules
 {
-public:
+  public:
 	static double Mitigation(double Defense, int32 DefenderLevel, const FSCCombatParameters& Parameters);
-	static FSCDamageHitResult ResolveHit(const FSCCombatUnit* Attacker, const FSCCombatUnit* Defender,
-		double Coefficient, ESCDamageType DamageType, double ElementMultiplier,
-		const FSCCombatParameters& Parameters, TOptional<double> CriticalRoll = {},
+	static FSCDamageHitResult ResolveHit(
+		const FSCCombatUnit* Attacker,
+		const FSCCombatUnit* Defender,
+		double Coefficient,
+		ESCDamageType DamageType,
+		double ElementMultiplier,
+		const FSCCombatParameters& Parameters,
+		TOptional<double> CriticalRoll = {},
 		const TMap<FString, double>& AttackerModifiers = {},
 		const TMap<FString, double>& DefenderModifiers = {});
-	static int32 TrueDamage(const FSCCombatUnit* Source, double Coefficient,
+	static int32 TrueDamage(
+		const FSCCombatUnit* Source, double Coefficient, const TMap<FString, double>& SourceModifiers = {});
+	static int32 HealAmount(
+		const FSCCombatUnit* Source, double Coefficient, const TMap<FString, double>& SourceModifiers = {});
+	static int32 ShieldAmount(
+		const FSCCombatUnit* Source,
+		const FString& RatioStat,
+		double Ratio,
 		const TMap<FString, double>& SourceModifiers = {});
-	static int32 HealAmount(const FSCCombatUnit* Source, double Coefficient,
-		const TMap<FString, double>& SourceModifiers = {});
-	static int32 ShieldAmount(const FSCCombatUnit* Source, const FString& RatioStat, double Ratio,
-		const TMap<FString, double>& SourceModifiers = {});
-	static FSCDamageApplication ApplyDamage(FSCCombatUnit* Target, int32 Amount,
-		const FString& DamageType = TEXT(""));
+	static FSCDamageApplication ApplyDamage(FSCCombatUnit* Target, int32 Amount, const FString& DamageType = TEXT(""));
 	static FSCDamageApplication ApplyTrueDamage(FSCCombatUnit* Target, int32 Amount);
 	static int32 ApplyHeal(FSCCombatUnit* Target, int32 Amount);
 };

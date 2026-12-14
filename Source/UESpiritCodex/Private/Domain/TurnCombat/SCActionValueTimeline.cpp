@@ -9,8 +9,8 @@ void FSCActionValueTimeline::SetStatusDefinitions(const FSCBuffDefinitionCatalog
 	StatusDefinitions = InDefinitions;
 }
 
-void FSCActionValueTimeline::Setup(const TArray<FSCCombatUnit*>& Units, ESCCombatAdvantage InAdvantage,
-	const FSCCombatParameters& Parameters)
+void FSCActionValueTimeline::Setup(
+	const TArray<FSCCombatUnit*>& Units, ESCCombatAdvantage InAdvantage, const FSCCombatParameters& Parameters)
 {
 	Base = FMath::Max(1.0, Parameters.ActionValueBase);
 	Shift = FMath::Clamp(Parameters.InitiativeShift, 0.0, 1.0);
@@ -156,7 +156,7 @@ TArray<FSCActionValueEntry> FSCActionValueTimeline::Preview(const TArray<FSCComb
 	{
 		if (Unit && Unit->IsAlive())
 		{
-			Working.Add({ Unit->UnitId, Unit->AVRemaining, SpeedOf(*Unit), Unit->Side, Unit->Slot });
+			Working.Add({Unit->UnitId, Unit->AVRemaining, SpeedOf(*Unit), Unit->Side, Unit->Slot});
 		}
 	}
 
@@ -176,6 +176,47 @@ TArray<FSCActionValueEntry> FSCActionValueTimeline::Preview(const TArray<FSCComb
 	return Result;
 }
 
+TArray<FSCActionValueEntry> FSCActionValueTimeline::DisplayOrder(
+	const TArray<const FSCCombatUnit*>& Units,
+	const FString& CurrentId) const
+{
+	TArray<FSCActionValueEntry> Rows;
+	TArray<FSCActionValueEntry> Working;
+	TSet<FString> Unseen;
+	for (const FSCCombatUnit* Unit : Units)
+	{
+		if (!Unit || !Unit->IsAlive())
+		{
+			continue;
+		}
+		FSCActionValueEntry Entry{Unit->UnitId, Unit->AVRemaining, SpeedOf(*Unit), Unit->Side, Unit->Slot};
+		Working.Add(Entry);
+		Unseen.Add(Entry.UnitId);
+		if (Entry.UnitId == CurrentId)
+		{
+			Entry.AV = 0.0;
+			Rows.Add(Entry);
+		}
+	}
+	double Offset = 0.0;
+	while (!Unseen.IsEmpty())
+	{
+		Working.Sort(&FSCActionValueTimeline::EntryBefore);
+		const double Step = FMath::Max(0.0, Working[0].AV);
+		for (FSCActionValueEntry& Entry : Working)
+		{
+			Entry.AV = FMath::Max(0.0, Entry.AV - Step);
+		}
+		Offset += Step;
+		FSCActionValueEntry& Head = Working[0];
+		Rows.Add(Head);
+		Rows.Last().AV = Offset;
+		Unseen.Remove(Head.UnitId);
+		Head.AV = FMath::Max(1.0, Base / Head.Speed);
+	}
+	return Rows;
+}
+
 TArray<FSCActionValueEntry> FSCActionValueTimeline::Upcoming(const TArray<FSCCombatUnit*>& Units, int32 PerUnit) const
 {
 	TArray<FSCActionValueEntry> Rows;
@@ -189,7 +230,7 @@ TArray<FSCActionValueEntry> FSCActionValueTimeline::Upcoming(const TArray<FSCCom
 		const double Cost = CostOf(*Unit);
 		for (int32 Index = 0; Index < Times; ++Index)
 		{
-			Rows.Add({ Unit->UnitId, Unit->AVRemaining + Cost * Index, SpeedOf(*Unit), Unit->Side, Unit->Slot });
+			Rows.Add({Unit->UnitId, Unit->AVRemaining + Cost * Index, SpeedOf(*Unit), Unit->Side, Unit->Slot});
 		}
 	}
 	Rows.Sort(&FSCActionValueTimeline::EntryBefore);

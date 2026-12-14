@@ -38,11 +38,11 @@ namespace
 		FSCBuffRules::Apply(Enemy, Catalog, TEXT("poison"), Poison);
 		FSCShieldRules::Apply(Ally, 60, 2, TEXT("fixture_shield"), TEXT("护盾"), TEXT("generic"));
 
-		TArray<FSCCombatUnit*> Units = { &Ally, &Enemy };
+		TArray<FSCCombatUnit*> Units = {&Ally, &Enemy};
 		FSCActionValueTimeline Timeline;
 		Timeline.SetStatusDefinitions(&Catalog);
 		Timeline.Setup(Units, ESCCombatAdvantage::None, Parameters);
-		const TArray<double> Rolls = { 0.10, 0.90, 0.20, 0.80, 0.30, 0.70, 0.40, 0.60 };
+		const TArray<double> Rolls = {0.10, 0.90, 0.20, 0.80, 0.30, 0.70, 0.40, 0.60};
 		for (int32 Action = 0; Action < Rolls.Num(); ++Action)
 		{
 			FSCActionValueNext Next = Timeline.Next(Units);
@@ -54,18 +54,26 @@ namespace
 			// battle_session.gd consumes the selected card before resolving the action.
 			Timeline.Consume(&Source);
 			FSCCombatUnit& Target = Source.UnitId == Ally.UnitId ? Enemy : Ally;
-			const FSCDamageHitResult Hit = FSCDamageRules::ResolveHit(&Source, &Target, 1.0,
-				ESCDamageType::Physical, 1.0, Parameters, Rolls[Action]);
+			const FSCDamageHitResult Hit = FSCDamageRules::ResolveHit(
+				&Source, &Target, 1.0, ESCDamageType::Physical, 1.0, Parameters, Rolls[Action]);
 			const FSCDamageApplication Applied = FSCDamageRules::ApplyDamage(&Target, Hit.Amount, TEXT("physical"));
-			Result.Events.Add(FString::Printf(TEXT("%d|hit|%s|%s|%d|%d|%d"), Action + 1,
-				*Source.UnitId, *Target.UnitId, Hit.Amount, Applied.Absorbed, Applied.HPLoss));
+			Result.Events.Add(
+				FString::Printf(
+					TEXT("%d|hit|%s|%s|%d|%d|%d"),
+						Action + 1,
+						*Source.UnitId,
+						*Target.UnitId,
+						Hit.Amount,
+						Applied.Absorbed,
+						Applied.HPLoss));
 			for (FSCCombatUnit* Unit : Units)
 			{
 				const TArray<FSCBuffElapsedEvent> Elapsed = FSCBuffRules::ProcessTurnElapsed(*Unit, Catalog, &Source);
 				for (const FSCBuffElapsedEvent& Event : Elapsed)
 				{
-					Result.Events.Add(FString::Printf(TEXT("%d|buff|%s|%d|%d"), Action + 1,
-						*Event.BuffId, Event.Stacks, Event.Turns));
+					Result.Events.Add(
+						FString::Printf(
+							TEXT("%d|buff|%s|%d|%d"), Action + 1, *Event.BuffId, Event.Stacks, Event.Turns));
 				}
 				const TArray<FSCShieldLayer> Expired = FSCShieldRules::Tick(*Unit, &Source);
 				for (const FSCShieldLayer& Layer : Expired)
@@ -80,9 +88,10 @@ namespace
 		Result.EnemyPoisonStacks = Enemy.GetStatusStacks(TEXT("poison"));
 		return Result;
 	}
-}
+} // namespace
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCActionValueSetupTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCActionValueSetupTest,
 	"SC.Domain.TurnCombat.ActionValue.OpeningAndRoundBoundaries",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
@@ -92,13 +101,16 @@ bool FSCActionValueSetupTest::RunTest(const FString& Parameters)
 	FSCCombatUnit Slow = FSCTurnCombatFixtures::MakeUnit(TEXT("enemy_0"), ESCCombatSide::Enemy);
 	Fast.SPD = 120.0;
 	Slow.SPD = 60.0;
-	TArray<FSCCombatUnit*> Units = { &Fast, &Slow };
+	TArray<FSCCombatUnit*> Units = {&Fast, &Slow};
 	const FSCCombatParameters Params;
 	FSCActionValueTimeline Timeline;
 	Timeline.Setup(Units, ESCCombatAdvantage::None, Params);
-	TestTrue(TEXT("Fast opening AV is cost minus fifty"), FMath::IsNearlyEqual(Fast.AVRemaining, 10000.0 / 120.0 - 50.0));
-	TestTrue(TEXT("Slow opening AV is cost minus fifty"), FMath::IsNearlyEqual(Slow.AVRemaining, 10000.0 / 60.0 - 50.0));
-	TestTrue(TEXT("The first round marker starts at 100 AV"), FMath::IsNearlyEqual(Timeline.NextRoundMarker().AV, 100.0));
+	TestTrue(
+		TEXT("Fast opening AV is cost minus fifty"), FMath::IsNearlyEqual(Fast.AVRemaining, 10000.0 / 120.0 - 50.0));
+	TestTrue(
+		TEXT("Slow opening AV is cost minus fifty"), FMath::IsNearlyEqual(Slow.AVRemaining, 10000.0 / 60.0 - 50.0));
+	TestTrue(
+		TEXT("The first round marker starts at 100 AV"), FMath::IsNearlyEqual(Timeline.NextRoundMarker().AV, 100.0));
 	const FSCActionValueNext First = Timeline.Next(Units);
 	TestEqual(TEXT("The faster unit acts first"), First.Unit, static_cast<FSCCombatUnit*>(&Fast));
 	TestEqual(TEXT("Opening does not leap to round two"), First.Round, 1);
@@ -108,14 +120,17 @@ bool FSCActionValueSetupTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("250 is round three"), Timeline.RoundOf(250.0) == 3);
 
 	Timeline.Setup(Units, ESCCombatAdvantage::Player, Params);
-	TestTrue(TEXT("Player advantage shifts ally cost earlier"), FMath::IsNearlyEqual(Fast.AVRemaining,
-		(10000.0 / 120.0) * 0.7 - 50.0));
-	TestTrue(TEXT("Player advantage shifts enemy cost later"), FMath::IsNearlyEqual(Slow.AVRemaining,
-		(10000.0 / 60.0) * 1.3 - 50.0));
+	TestTrue(
+		TEXT("Player advantage shifts ally cost earlier"),
+			FMath::IsNearlyEqual(Fast.AVRemaining, (10000.0 / 120.0) * 0.7 - 50.0));
+	TestTrue(
+		TEXT("Player advantage shifts enemy cost later"),
+			FMath::IsNearlyEqual(Slow.AVRemaining, (10000.0 / 60.0) * 1.3 - 50.0));
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCActionValueTiebreakTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCActionValueTiebreakTest,
 	"SC.Domain.TurnCombat.ActionValue.TiebreakAndStatusSpeed",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
@@ -123,18 +138,20 @@ bool FSCActionValueTiebreakTest::RunTest(const FString& Parameters)
 {
 	FSCCombatUnit Enemy = FSCTurnCombatFixtures::MakeUnit(TEXT("enemy_0"), ESCCombatSide::Enemy, 0);
 	FSCCombatUnit Ally = FSCTurnCombatFixtures::MakeUnit(TEXT("ally_0"), ESCCombatSide::Ally, 0);
-	TArray<FSCCombatUnit*> Units = { &Enemy, &Ally };
+	TArray<FSCCombatUnit*> Units = {&Enemy, &Ally};
 	FSCActionValueTimeline Timeline;
 	Timeline.Setup(Units, ESCCombatAdvantage::None, FSCCombatParameters());
-	TestEqual(TEXT("Ally wins an exact AV and SPD tie regardless of input order"), Timeline.Next(Units).Unit,
-		static_cast<FSCCombatUnit*>(&Ally));
+	TestEqual(
+		TEXT("Ally wins an exact AV and SPD tie regardless of input order"),
+			Timeline.Next(Units).Unit,
+			static_cast<FSCCombatUnit*>(&Ally));
 
 	FSCBuffDefinition Haste;
 	Haste.BuffId = TEXT("test_haste");
 	Haste.DurationTurns = 2;
 	Haste.Modifiers.Add(TEXT("SPD_RATIO"), 0.25);
 	FSCBuffDefinitionCatalog Catalog;
-	Catalog.SetDefinitions({ Haste });
+	Catalog.SetDefinitions({Haste});
 	FSCBuffRules::Apply(Ally, Catalog, Haste.BuffId);
 	Timeline.SetStatusDefinitions(&Catalog);
 	TestTrue(TEXT("Effective SPD includes buff modifiers"), FMath::IsNearlyEqual(Timeline.SpeedOf(Ally), 125.0));
@@ -144,7 +161,8 @@ bool FSCActionValueTiebreakTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCActionValueInsertionTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCActionValueInsertionTest,
 	"SC.Domain.TurnCombat.ActionValue.InsertDelayAndSideEffectFreePreview",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
@@ -152,7 +170,7 @@ bool FSCActionValueInsertionTest::RunTest(const FString& Parameters)
 {
 	FSCCombatUnit Ally = FSCTurnCombatFixtures::MakeUnit(TEXT("ally_0"), ESCCombatSide::Ally);
 	FSCCombatUnit Enemy = FSCTurnCombatFixtures::MakeUnit(TEXT("enemy_0"), ESCCombatSide::Enemy);
-	TArray<FSCCombatUnit*> Units = { &Ally, &Enemy };
+	TArray<FSCCombatUnit*> Units = {&Ally, &Enemy};
 	FSCActionValueTimeline Timeline;
 	Timeline.Setup(Units, ESCCombatAdvantage::None, FSCCombatParameters());
 	const double AllyBefore = Ally.AVRemaining;
@@ -180,7 +198,8 @@ bool FSCActionValueInsertionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCTurnCombatDeterministicReplayTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCTurnCombatDeterministicReplayTest,
 	"SC.Domain.TurnCombat.FixedInputReplayMatchesEventsAndFinalState",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 

@@ -38,14 +38,22 @@ struct FSCSettlementResult
 /** Pure long-term progression settlement; no weapon, talent, awakening, or combat Buff input. */
 class FSCProgressionSettlement
 {
-public:
-	explicit FSCProgressionSettlement(const FSCProgressionAccount& InAccount) : Account(InAccount) {}
+  public:
+	explicit FSCProgressionSettlement(const FSCProgressionAccount& InAccount) : Account(InAccount)
+	{
+	}
 	FSCSettlementResult Settle(const FString& CharacterId) const;
 
-private:
+  private:
 	void AddModifier(const FString& StatKey, double Value, FSCStatModifierBuckets& Buckets) const;
-	void AddEquipment(const FSCCharacterProgressionState& Character, FSCStatModifierBuckets& Buckets, FSCSettlementResult& Result) const;
-	void AddSuits(const FSCCharacterProgressionState& Character, FSCStatModifierBuckets& Buckets, FSCSettlementResult& Result) const;
+	void AddEquipment(
+		const FSCCharacterProgressionState& Character,
+		FSCStatModifierBuckets& Buckets,
+		FSCSettlementResult& Result) const;
+	void AddSuits(
+		const FSCCharacterProgressionState& Character,
+		FSCStatModifierBuckets& Buckets,
+		FSCSettlementResult& Result) const;
 
 	const FSCProgressionAccount& Account;
 };

@@ -2,19 +2,33 @@
 #include "Misc/AutomationTest.h"
 #include "Domain/PartyLoadout/SCPartyLoadout.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCPartyLoadoutTest, "SpiritCodex.PartyLoadout.ProfileAndBinding", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCPartyLoadoutTest,
+	"SpiritCodex.PartyLoadout.ProfileAndBinding",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FSCPartyLoadoutTest::RunTest(const FString& Parameters)
 {
 	FSCPartyLoadout P;
 	FString Error;
 	auto Defs = CreateImportedProgressionDefinitions();
 	FRandomStream Random(314);
-	if (!TestTrue(TEXT("New profile"), P.NewProfile(Defs, Error))) return false;
+	if (!TestTrue(TEXT("New profile"), P.NewProfile(Defs, Error)))
+	{
+		return false;
+	}
 	TestTrue(TEXT("No demo gear or roster"), P.ReadRoster().IsEmpty() && P.ReadInventory().Equipment.IsEmpty());
 	TestFalse(TEXT("Cannot deploy empty"), P.Deploy(0));
 	for (const FString Id : {FString(TEXT("a")), FString(TEXT("b"))})
-		if (!TestTrue(TEXT("Recruit distinct instance"), P.Recruit(TEXT("CH_0001"), Id, Random).IsSuccess())) return false;
-	for (int32 I = 0; I < 7; ++I) P.Recruit(TEXT("CH_0001"), TEXT("a"), Random);
+	{
+		if (!TestTrue(TEXT("Recruit distinct instance"), P.Recruit(TEXT("CH_0001"), Id, Random).IsSuccess()))
+		{
+			return false;
+		}
+	}
+	for (int32 I = 0; I < 7; ++I)
+	{
+		P.Recruit(TEXT("CH_0001"), TEXT("a"), Random);
+	}
 	TestEqual(TEXT("Six specific rewards"), P.ReadRoster()[0].SpecificLifeblood, 6);
 	TestEqual(TEXT("Overflow becomes resonance"), P.ReadInventory().ResonanceLifeblood, 1);
 	TestTrue(TEXT("Assign owned"), P.Assign(0, 0, TEXT("a")));
@@ -28,11 +42,21 @@ bool FSCPartyLoadoutTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Material grant"), P.GrantMaterial(TEXT("test_material"), 3).IsSuccess());
 	TestEqual(TEXT("Inventory reads account quantity"), P.ReadInventory().Materials.FindRef(TEXT("test_material")), 3);
 	FSCProgressionAccount Fixture;
-	if (!Fixture.Initialize(Defs, Error) || !Fixture.StoreEquipmentFixture(TEXT("EQ_CH1_MASS")).IsSuccess()) return false;
+	if (!Fixture.Initialize(Defs, Error) || !Fixture.StoreEquipmentFixture(TEXT("EQ_CH1_MASS")).IsSuccess())
+	{
+		return false;
+	}
 	auto Item = *Fixture.FindEquipment(TEXT("EQ_CH1_MASS"));
-	Item.UniqueId = TEXT("drop-1"); Item.Quality = 1;
-	while (Item.SubStats.Num() > 2) Item.SubStats.Remove(Item.SubStats.CreateConstIterator().Key());
-	if (!TestTrue(TEXT("Store test drop"), P.Store(Item).IsSuccess())) return false;
+	Item.UniqueId = TEXT("drop-1");
+	Item.Quality = 1;
+	while (Item.SubStats.Num() > 2)
+	{
+		Item.SubStats.Remove(Item.SubStats.CreateConstIterator().Key());
+	}
+	if (!TestTrue(TEXT("Store test drop"), P.Store(Item).IsSuccess()))
+	{
+		return false;
+	}
 	TestFalse(TEXT("Cannot store same instance twice"), P.Store(Item).IsSuccess());
 	auto First = P.PreviewBinding(TEXT("a"), Item.Slot, Item.UniqueId);
 	TestTrue(TEXT("Preview does not bind"), P.ReadInventory().Equipment[0].EquippedBy.IsEmpty());

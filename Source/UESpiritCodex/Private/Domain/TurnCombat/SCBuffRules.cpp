@@ -20,7 +20,7 @@ namespace
 		}
 		return FString::Printf(TEXT("%.1f"), Value);
 	}
-}
+} // namespace
 
 ESCBuffPolarity FSCBuffRules::ResolvePolarity(const FSCBuffDefinition& Definition)
 {
@@ -49,9 +49,18 @@ ESCBuffAddStackRule FSCBuffRules::ResolveAddRule(const FSCBuffDefinition& Defini
 	}
 	// Both recognized legacy modes refresh. Direct BuffRules callers may still pass the
 	// other rule names through add_rule(), even though StatusDefs rejects those rows.
-	if (Definition.LegacyStackMode == TEXT("keep")) return ESCBuffAddStackRule::Keep;
-	if (Definition.LegacyStackMode == TEXT("max")) return ESCBuffAddStackRule::Max;
-	if (Definition.LegacyStackMode == TEXT("min")) return ESCBuffAddStackRule::Min;
+	if (Definition.LegacyStackMode == TEXT("keep"))
+	{
+		return ESCBuffAddStackRule::Keep;
+	}
+	if (Definition.LegacyStackMode == TEXT("max"))
+	{
+		return ESCBuffAddStackRule::Max;
+	}
+	if (Definition.LegacyStackMode == TEXT("min"))
+	{
+		return ESCBuffAddStackRule::Min;
+	}
 	return ESCBuffAddStackRule::Refresh;
 }
 
@@ -72,8 +81,11 @@ int32 FSCBuffRules::MergeTurns(ESCBuffAddStackRule Rule, int32 CurrentTurns, int
 	}
 }
 
-FSCBuffApplyResult FSCBuffRules::Apply(FSCCombatUnit& Unit, const FSCBuffDefinitionCatalog& Definitions,
-	const FString& BuffId, const FSCBuffApplyOptions& Options)
+FSCBuffApplyResult FSCBuffRules::Apply(
+	FSCCombatUnit& Unit,
+	const FSCBuffDefinitionCatalog& Definitions,
+	const FString& BuffId,
+	const FSCBuffApplyOptions& Options)
 {
 	FSCBuffApplyResult Result;
 	const FSCBuffDefinition* Definition = Definitions.Find(BuffId);
@@ -151,8 +163,11 @@ FSCBuffApplyResult FSCBuffRules::Apply(FSCCombatUnit& Unit, const FSCBuffDefinit
 	return Result;
 }
 
-bool FSCBuffRules::ShouldTick(const FSCBuffDefinition& Definition, const FSCBuffInstance& Instance,
-	const FSCCombatUnit* Owner, const FSCCombatUnit* Actor)
+bool FSCBuffRules::ShouldTick(
+	const FSCBuffDefinition& Definition,
+	const FSCBuffInstance& Instance,
+	const FSCCombatUnit* Owner,
+	const FSCCombatUnit* Actor)
 {
 	if (Instance.bLockedTurns || Definition.bInfinite)
 	{
@@ -204,8 +219,8 @@ FSCBuffExpiryResult FSCBuffRules::OnDurationEnd(const FSCBuffDefinition& Definit
 	return Result;
 }
 
-TArray<FSCBuffElapsedEvent> FSCBuffRules::ProcessTurnElapsed(FSCCombatUnit& Unit,
-	const FSCBuffDefinitionCatalog& Definitions, const FSCCombatUnit* Actor)
+TArray<FSCBuffElapsedEvent> FSCBuffRules::ProcessTurnElapsed(
+	FSCCombatUnit& Unit, const FSCBuffDefinitionCatalog& Definitions, const FSCCombatUnit* Actor)
 {
 	TArray<FSCBuffElapsedEvent> Events;
 	TArray<FSCBuffInstance> Kept;
@@ -262,7 +277,8 @@ FString FSCBuffRules::Describe(const FSCBuffInstance& Instance, const FSCBuffDef
 	}
 	FString Text = Definition.Description;
 	Text = Text.Replace(TEXT("{stacks}"), *FString::FromInt(Instance.Stacks));
-	Text = Text.Replace(TEXT("{turns}"), Instance.IsInfinite() ? TEXT("∞") : *FString::FromInt(Instance.RemainingTurns));
+	Text =
+		Text.Replace(TEXT("{turns}"), Instance.IsInfinite() ? TEXT("∞") : *FString::FromInt(Instance.RemainingTurns));
 	Text = Text.Replace(TEXT("{value}"), *FormatDescriptionNumber(Definition.DescriptionValue));
 	return Text;
 }
@@ -278,10 +294,8 @@ int32 FSCBuffRules::Consume(FSCCombatUnit& Unit, const FString& BuffId, int32 St
 	Instance->Stacks -= Used;
 	if (Instance->Stacks <= 0)
 	{
-		const int32 Index = Unit.Statuses.IndexOfByPredicate([&BuffId](const FSCBuffInstance& Item)
-		{
-			return Item.BuffId == BuffId;
-		});
+		const int32 Index =
+			Unit.Statuses.IndexOfByPredicate([&BuffId](const FSCBuffInstance& Item) { return Item.BuffId == BuffId; });
 		if (Index != INDEX_NONE)
 		{
 			Unit.Statuses.RemoveAt(Index);
@@ -290,8 +304,8 @@ int32 FSCBuffRules::Consume(FSCCombatUnit& Unit, const FString& BuffId, int32 St
 	return Used;
 }
 
-TMap<FString, double> FSCBuffRules::CollectModifiers(const FSCCombatUnit& Unit,
-	const FSCBuffDefinitionCatalog& Definitions)
+TMap<FString, double> FSCBuffRules::CollectModifiers(
+	const FSCCombatUnit& Unit, const FSCBuffDefinitionCatalog& Definitions)
 {
 	TMap<FString, double> Result;
 	for (const FSCBuffInstance& Instance : Unit.Statuses)

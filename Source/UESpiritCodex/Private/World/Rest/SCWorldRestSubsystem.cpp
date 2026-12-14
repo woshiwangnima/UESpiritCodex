@@ -7,15 +7,13 @@ void USCWorldRestSubsystem::Deinitialize()
 }
 
 bool USCWorldRestSubsystem::ConfigureAnchorRest(
-	TSharedRef<ISCAnchorRestSaveAdapter> SaveAdapter,
-	double RealSecondsPerGameMinute)
+	TSharedRef<ISCAnchorRestSaveAdapter> SaveAdapter, double RealSecondsPerGameMinute)
 {
 	return RestService.Configure(SaveAdapter, RealSecondsPerGameMinute);
 }
 
 bool USCWorldRestSubsystem::InitializeSession(
-	const FSCWorldClock& InitialClock,
-	const FSCMonsterCooldownSet& InitialCooldowns)
+	const FSCWorldClock& InitialClock, const FSCMonsterCooldownSet& InitialCooldowns)
 {
 	if (RestService.IsRestInProgress())
 	{
@@ -28,8 +26,7 @@ bool USCWorldRestSubsystem::InitializeSession(
 }
 
 FSCAnchorRestResult USCWorldRestSubsystem::RequestAnchorRest(
-	const FSCAnchorRestRequest& Request,
-	const FSCAnchorRestInteractionContext& Context)
+	const FSCAnchorRestRequest& Request, const FSCAnchorRestInteractionContext& Context)
 {
 	return RestService.TryRest(WorldClock, MonsterCooldowns, Request, Context);
 }

@@ -83,7 +83,7 @@ bool FSCBattleExperienceTest::RunTest(const FString& Parameters)
 	Tank->Ascension = 5;
 	const int64 Required = Account->CharacterExperienceRequired(TEXT("CH_0002")).Value;
 	Tank->Experience = Required - 1;
-	const FSCBattleExperienceResult Battle = Account->SettleBattleExperience({ TEXT("CH_0002") }, 101);
+	const FSCBattleExperienceResult Battle = Account->SettleBattleExperience({TEXT("CH_0002") }, 101);
 	TestTrue(TEXT("Battle settlement succeeds"), Battle.Result.IsSuccess());
 	Tank = Account->FindCharacter(TEXT("CH_0002"));
 	TestEqual(TEXT("Only one experience is absorbed at the cap"), Tank->Experience, Required);
@@ -103,7 +103,7 @@ bool FSCBattleExperienceTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Final ascension consumes all exact credits"), Account->GetCredits(), 0LL);
 	TestEqual(TEXT("Final ascension consumes all exact materials"), Account->GetMaterialCount(TEXT("MAT_ASC_4")), 0);
 
-	const FSCBattleExperienceResult MaxBattle = Account->SettleBattleExperience({ TEXT("CH_0002") }, 2);
+	const FSCBattleExperienceResult MaxBattle = Account->SettleBattleExperience({TEXT("CH_0002") }, 2);
 	TestTrue(TEXT("Maximum-level battle settlement succeeds"), MaxBattle.Result.IsSuccess());
 	Tank = Account->FindCharacter(TEXT("CH_0002"));
 	TestEqual(TEXT("Two overflow experience rounds to one"), MaxBattle.Stored, 1LL);
@@ -126,18 +126,27 @@ bool FSCEquipmentOwnershipTest::RunTest(const FString& Parameters)
 	FSCCharacterProgressionState& First = AddNeutralTestCharacter(*Account);
 	Account->AddCharacter(TEXT("CH_0002"));
 	FSCCharacterProgressionState& Second = *Account->FindCharacter(TEXT("CH_0002"));
-	TestTrue(TEXT("Real EQ_CH1_MASS fixture is stored"), Account->StoreEquipmentFixture(TEXT("EQ_CH1_MASS")).IsSuccess());
-	TestFalse(TEXT("Lv1 cannot wear the five-star fixture"), Account->Equip(TEXT("CH_0001"), TEXT("EQ_CH1_MASS")).IsSuccess());
+	TestTrue(
+		TEXT("Real EQ_CH1_MASS fixture is stored"), Account->StoreEquipmentFixture(TEXT("EQ_CH1_MASS")).IsSuccess());
+	TestFalse(
+		TEXT("Lv1 cannot wear the five-star fixture"), Account->Equip(TEXT("CH_0001"), TEXT("EQ_CH1_MASS")).IsSuccess());
 	TestFalse(TEXT("Rejected equip leaves the slot empty"), First.ActiveLoadout.Contains(TEXT("Mass")));
 	First.Level = 100;
 	TestTrue(TEXT("Lv100 can wear the fixture"), Account->Equip(TEXT("CH_0001"), TEXT("EQ_CH1_MASS")).IsSuccess());
-	TestEqual(TEXT("Active loadout records the instance"), First.ActiveLoadout.FindRef(TEXT("Mass")), TEXT("EQ_CH1_MASS"));
-	TestEqual(TEXT("Instance records its owner"), Account->FindEquipment(TEXT("EQ_CH1_MASS"))->EquippedBy, TEXT("CH_0001"));
-	TestFalse(TEXT("Wrong slot is rejected"), Account->Equip(TEXT("CH_0001"), TEXT("EQ_CH1_MASS"), TEXT("Time")).IsSuccess());
+	TestEqual(
+		TEXT("Active loadout records the instance"), First.ActiveLoadout.FindRef(TEXT("Mass")), TEXT("EQ_CH1_MASS"));
+	TestEqual(
+		TEXT("Instance records its owner"), Account->FindEquipment(TEXT("EQ_CH1_MASS"))->EquippedBy, TEXT("CH_0001"));
+	TestFalse(
+		TEXT("Wrong slot is rejected"), Account->Equip(TEXT("CH_0001"), TEXT("EQ_CH1_MASS"), TEXT("Time")).IsSuccess());
 	Second.Level = 100;
-	TestTrue(TEXT("Equipment transfers to another character"), Account->Equip(TEXT("CH_0002"), TEXT("EQ_CH1_MASS")).IsSuccess());
+	TestTrue(
+		TEXT("Equipment transfers to another character"),
+			Account->Equip(TEXT("CH_0002"), TEXT("EQ_CH1_MASS")).IsSuccess());
 	TestFalse(TEXT("Transfer releases the original slot"), First.ActiveLoadout.Contains(TEXT("Mass")));
-	TestEqual(TEXT("Transfer updates the unique owner"), Account->FindEquipment(TEXT("EQ_CH1_MASS"))->EquippedBy, TEXT("CH_0002"));
+	TestEqual(
+		TEXT("Transfer updates the unique owner"),
+			Account->FindEquipment(TEXT("EQ_CH1_MASS"))->EquippedBy, TEXT("CH_0002"));
 	TestTrue(TEXT("Unequip succeeds"), Account->Unequip(TEXT("CH_0002"), TEXT("Mass")).IsSuccess());
 	TestFalse(TEXT("Unequip clears the slot"), Second.ActiveLoadout.Contains(TEXT("Mass")));
 	TestTrue(TEXT("Unequip clears ownership"), Account->FindEquipment(TEXT("EQ_CH1_MASS"))->EquippedBy.IsEmpty());
@@ -159,30 +168,36 @@ bool FSCEquipmentEnhancementTest::RunTest(const FString& Parameters)
 	}
 	Account->StoreEquipmentFixture(TEXT("EQ_CH1_MASS"));
 	Account->FindEquipment(TEXT("EQ_CH1_MASS"))->TotalExperience = 0;
-	FSCScriptedProgressionRandom RevealRandom({ 0 }, {});
+	FSCScriptedProgressionRandom RevealRandom({0}, {});
 	const FSCEquipmentEnhancementResult Preview = Account->PreviewEnhancement(TEXT("EQ_CH1_MASS"), 500);
 	TestTrue(TEXT("Enhancement preview succeeds"), Preview.Result.IsSuccess());
 	TestEqual(TEXT("Preview actual experience"), Preview.ActualExperience, 500LL);
 	TestEqual(TEXT("Preview five-star gold cost"), Preview.GoldCost, 2500LL);
 	TestEqual(TEXT("Lv1 to Lv2 crosses one prime"), Preview.EnhancementCount, 1);
-	TestEqual(TEXT("Preview does not mutate total experience"), Account->FindEquipment(TEXT("EQ_CH1_MASS"))->TotalExperience, 0LL);
+	TestEqual(
+		TEXT("Preview does not mutate total experience"),
+			Account->FindEquipment(TEXT("EQ_CH1_MASS"))->TotalExperience, 0LL);
 	const FSCEquipmentEnhancementResult Rejected = Account->EnhanceEquipment(TEXT("EQ_CH1_MASS"), 500, RevealRandom);
 	TestFalse(TEXT("Insufficient credits reject enhancement"), Rejected.Result.IsSuccess());
-	TestEqual(TEXT("Rejected enhancement leaves experience unchanged"), Account->FindEquipment(TEXT("EQ_CH1_MASS"))->TotalExperience, 0LL);
+	TestEqual(
+		TEXT("Rejected enhancement leaves experience unchanged"),
+			Account->FindEquipment(TEXT("EQ_CH1_MASS"))->TotalExperience, 0LL);
 	Account->GrantCredits(2500);
-	FSCScriptedProgressionRandom RevealRandomAgain({ 0 }, {});
-	const FSCEquipmentEnhancementResult Enhanced = Account->EnhanceEquipment(TEXT("EQ_CH1_MASS"), 500, RevealRandomAgain);
+	FSCScriptedProgressionRandom RevealRandomAgain({0}, {});
+	const FSCEquipmentEnhancementResult Enhanced =
+		Account->EnhanceEquipment(TEXT("EQ_CH1_MASS"), 500, RevealRandomAgain);
 	TestTrue(TEXT("Funded enhancement succeeds"), Enhanced.Result.IsSuccess());
 	TestEqual(TEXT("Enhancement reaches Lv2"), Enhanced.NewLevel, 2);
 	TestEqual(TEXT("Exact five-star cost is deducted"), Account->GetCredits(), 0LL);
-	const FSCSubStatDefinition& Revealed = Account->FindEquipment(TEXT("EQ_CH1_MASS"))->SubStats.FindChecked(TEXT("SpeedFlat"));
+	const FSCSubStatDefinition& Revealed =
+		Account->FindEquipment(TEXT("EQ_CH1_MASS"))->SubStats.FindChecked(TEXT("SpeedFlat"));
 	TestFalse(TEXT("Hidden speed sub-stat is revealed"), Revealed.bInitiallyHidden);
 	TestEqual(TEXT("Revealed sub-stat receives one High tier"), Revealed.Tiers.Num(), 1);
 	TestEqual(TEXT("Reveal tier is High"), Revealed.Tiers[0], TEXT("High"));
 
 	Account->StoreEquipmentFixture(TEXT("EQ_LOW_001"));
 	Account->GrantCredits(1000);
-	FSCScriptedProgressionRandom VisibleRandom({ 0, 1, 0 }, { 0.0, 0.5, 0.999999 });
+	FSCScriptedProgressionRandom VisibleRandom({0, 1, 0}, {0.0, 0.5, 0.999999});
 	const FSCEquipmentEnhancementResult Low = Account->EnhanceEquipment(TEXT("EQ_LOW_001"), 1500, VisibleRandom);
 	TestTrue(TEXT("One-star capped enhancement succeeds"), Low.Result.IsSuccess());
 	TestEqual(TEXT("One-star cap accepts only 1000"), Low.ActualExperience, 1000LL);

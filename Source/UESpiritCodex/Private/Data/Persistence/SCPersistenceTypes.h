@@ -130,4 +130,4 @@ namespace SCPersistence
 	bool IsValidStableId(const FString& Id);
 	bool IsValidCommandId(const FString& CommandId);
 	bool TryAddInt64(int64 Left, int64 Right, int64& OutValue);
-}
+} // namespace SCPersistence

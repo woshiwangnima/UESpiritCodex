@@ -19,9 +19,9 @@ namespace
 {
 	bool IsAsciiAlphaNumeric(const TCHAR Character)
 	{
-		return (Character >= TEXT('a') && Character <= TEXT('z'))
-			|| (Character >= TEXT('A') && Character <= TEXT('Z'))
-			|| (Character >= TEXT('0') && Character <= TEXT('9'));
+		return (
+			Character >= TEXT('a') && Character <= TEXT('z')) || (Character >= TEXT('A') && Character <= TEXT('Z')) ||
+																  (Character >= TEXT('0') && Character <= TEXT('9'));
 	}
 
 	bool IsValidId(const FString& Id, const bool bAllowCommandSeparators)
@@ -46,7 +46,7 @@ namespace
 		}
 		return true;
 	}
-}
+} // namespace
 
 bool SCPersistence::IsValidSlotId(const FString& SlotId)
 {
@@ -65,8 +65,8 @@ bool SCPersistence::IsValidCommandId(const FString& CommandId)
 
 bool SCPersistence::TryAddInt64(const int64 Left, const int64 Right, int64& OutValue)
 {
-	if ((Right > 0 && Left > TNumericLimits<int64>::Max() - Right)
-		|| (Right < 0 && Left < TNumericLimits<int64>::Lowest() - Right))
+	if ((Right > 0 && Left > TNumericLimits<int64>::Max() - Right) ||
+		(Right < 0 && Left < TNumericLimits<int64>::Lowest() - Right))
 	{
 		return false;
 	}

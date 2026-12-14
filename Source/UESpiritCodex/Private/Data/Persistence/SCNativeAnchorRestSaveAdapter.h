@@ -8,11 +8,11 @@
 // Implements the world's existing rest port without giving it direct file or ledger access.
 class FSCNativeAnchorRestSaveAdapter final : public ISCAnchorRestSaveAdapter
 {
-public:
+  public:
 	explicit FSCNativeAnchorRestSaveAdapter(TSharedRef<FSCWorldPersistence> InPersistence);
 
 	virtual FSCAnchorRestSaveResult CommitAnchorRestCandidate(const FSCAnchorRestCandidate& Candidate) override;
 
-private:
+  private:
 	TSharedRef<FSCWorldPersistence> Persistence;
 };

@@ -75,12 +75,12 @@ struct FSCCoopSettlement
  */
 class FSCCoopService
 {
-public:
+  public:
 	static constexpr int32 MaxWorldMembers = 4;
 	static constexpr double DefaultRequestTimeoutSeconds = 30.0;
 
-	FSCCoopService(FString InWorldId, FString InHostPlayerId,
-		double InRequestTimeoutSeconds = DefaultRequestTimeoutSeconds);
+	FSCCoopService(
+		FString InWorldId, FString InHostPlayerId, double InRequestTimeoutSeconds = DefaultRequestTimeoutSeconds);
 
 	// Client intents, executed only by the host authority.
 	FSCCoopResult JoinWorld(const FString& PlayerId);
@@ -95,25 +95,40 @@ public:
 	FSCCoopResult CancelEncounterRequest(const FString& PlayerId, const FString& RequestId);
 	FSCCoopResult RejectEncounter(const FString& PlayerId, const FString& RequestId);
 	FSCCoopResult ConfirmEncounter(const FString& PlayerId, const FString& RequestId);
-	FSCCoopResult SubmitActorCommand(const FString& PlayerId, const FString& EncounterId,
-		const FString& ActorId, const FString& CommandId);
+	FSCCoopResult SubmitActorCommand(
+		const FString& PlayerId, const FString& EncounterId, const FString& ActorId, const FString& CommandId);
 
 	// Trusted host/world adapter entry points. Never forward these from clients.
-	FSCCoopResult AuthoritySetActorOwnership(const FString& AuthorityPlayerId,
-		const FString& TargetPlayerId, const TArray<FString>& ActorIds);
-	FSCCoopResult AuthoritySetMonsterAvailability(const FString& AuthorityPlayerId,
-		const FString& MonsterInstanceId, bool bIsAvailable);
+	FSCCoopResult AuthoritySetActorOwnership(
+		const FString& AuthorityPlayerId, const FString& TargetPlayerId, const TArray<FString>& ActorIds);
+	FSCCoopResult AuthoritySetMonsterAvailability(
+		const FString& AuthorityPlayerId, const FString& MonsterInstanceId, bool bIsAvailable);
 	FSCCoopResult AuthorityAdvanceTime(const FString& AuthorityPlayerId, double DeltaSeconds);
-	FSCCoopResult AuthoritySetCurrentActor(const FString& AuthorityPlayerId,
-		const FString& EncounterId, const FString& ActorId);
-	FSCCoopResult AuthoritySettleEncounter(const FString& AuthorityPlayerId,
-		const FString& EncounterId, ESCCoopBattleResult BattleResult, const FSCCoopReward& Reward);
+	FSCCoopResult AuthoritySetCurrentActor(
+		const FString& AuthorityPlayerId, const FString& EncounterId, const FString& ActorId);
+	FSCCoopResult AuthoritySettleEncounter(
+		const FString& AuthorityPlayerId,
+		const FString& EncounterId,
+		ESCCoopBattleResult BattleResult,
+		const FSCCoopReward& Reward);
 
 	// Read-only snapshots for adapters and tests.
-	const FString& GetWorldId() const { return WorldId; }
-	const FString& GetHostPlayerId() const { return HostPlayerId; }
-	const FString& GetActiveEncounterId() const { return ActiveEncounterId; }
-	const TArray<FString>& GetWorldMemberIds() const { return WorldMemberOrder; }
+	const FString& GetWorldId() const
+	{
+		return WorldId;
+	}
+	const FString& GetHostPlayerId() const
+	{
+		return HostPlayerId;
+	}
+	const FString& GetActiveEncounterId() const
+	{
+		return ActiveEncounterId;
+	}
+	const TArray<FString>& GetWorldMemberIds() const
+	{
+		return WorldMemberOrder;
+	}
 	FString GetPartyId() const;
 	FString GetPartyLeaderId() const;
 	uint64 GetPartyRosterRevision() const;
@@ -125,13 +140,25 @@ public:
 	bool TryGetRequest(const FString& RequestId, FSCCoopEncounterRequest& OutRequest) const;
 	bool TryGetEncounter(const FString& EncounterId, FSCCoopEncounter& OutEncounter) const;
 	bool TryGetSettlement(const FString& EncounterId, FSCCoopSettlement& OutSettlement) const;
-	int32 GetCreatedEncounterCount() const { return NextEncounterSerial - 1; }
+	int32 GetCreatedEncounterCount() const
+	{
+		return NextEncounterSerial - 1;
+	}
 	int32 GetAcceptedCommandCount(const FString& EncounterId) const;
-	int32 GetSettlementCount() const { return Settlements.Num(); }
-	int64 GetHostWorldExperience() const { return HostWorldExperience; }
-	int64 GetHostWorldGold() const { return HostWorldGold; }
+	int32 GetSettlementCount() const
+	{
+		return Settlements.Num();
+	}
+	int64 GetHostWorldExperience() const
+	{
+		return HostWorldExperience;
+	}
+	int64 GetHostWorldGold() const
+	{
+		return HostWorldGold;
+	}
 
-private:
+  private:
 	struct FSCCoopMemberState
 	{
 		TArray<FString> OwnedActorIds;

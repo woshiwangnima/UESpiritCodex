@@ -1,9 +1,11 @@
 #pragma once
+#include "UI/Widgets/SCActionQueue.h"
 
 #include "Enums/Gameplay/SCGameplayViewModelEnums.h"
 
 #include "CoreMinimal.h"
 #include "MVVMViewModelBase.h"
+#include "UI/Widgets/SCBattleVitals.h"
 #include "SCGameplayViewModel.generated.h"
 
 struct FSCGameplayCommand
@@ -51,6 +53,9 @@ struct FSCExplorationDisplay
 
 struct FSCGameplaySnapshot
 {
+	TOptional<FSCBattleVitals> AllyVitals;
+	TArray<FSCActionCardData> ActionOrder;
+	int32 ActionSequence = 0;
 	ESCGameplayPage Page = ESCGameplayPage::Title;
 	FText Heading, Status, Interaction;
 	bool bCanContinue = false;
@@ -74,15 +79,22 @@ UCLASS()
 class USCGameplayViewModel : public UMVVMViewModelBase
 {
 	GENERATED_BODY()
-public:
+  public:
 	void Present(FSCGameplaySnapshot InSnapshot);
-	const FSCGameplaySnapshot& GetSnapshot() const { return Snapshot; }
-	uint64 GetRevision() const { return Revision; }
+	const FSCGameplaySnapshot& GetSnapshot() const
+	{
+		return Snapshot;
+	}
+	uint64 GetRevision() const
+	{
+		return Revision;
+	}
 	TArray<FSCGameplayControl> GetControls() const;
 	bool Activate(uint64 DisplayRevision, FSCGameplayCommand Command);
 	FSCGameplayRequested OnRequested;
 	FSCGameplayDisplayChanged OnChanged;
-private:
+
+  private:
 	FSCGameplaySnapshot Snapshot;
 	FName AimedSkill;
 	uint64 Revision = 0;

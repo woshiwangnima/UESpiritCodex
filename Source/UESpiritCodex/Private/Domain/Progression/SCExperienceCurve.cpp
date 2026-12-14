@@ -7,11 +7,20 @@ FString FSCExperienceCurveQuery::Describe() const
 	const TCHAR* StatusName = TEXT("UnknownCurve");
 	switch (Status)
 	{
-	case ESCExperienceCurveStatus::Ok: StatusName = TEXT("Ok"); break;
-	case ESCExperienceCurveStatus::LevelOutOfRange: StatusName = TEXT("LevelOutOfRange"); break;
-	case ESCExperienceCurveStatus::MaxLevelReached: StatusName = TEXT("MaxLevelReached"); break;
-	case ESCExperienceCurveStatus::InvalidCurve: StatusName = TEXT("InvalidCurve"); break;
-	default: break;
+	case ESCExperienceCurveStatus::Ok:
+		StatusName = TEXT("Ok");
+		break;
+	case ESCExperienceCurveStatus::LevelOutOfRange:
+		StatusName = TEXT("LevelOutOfRange");
+		break;
+	case ESCExperienceCurveStatus::MaxLevelReached:
+		StatusName = TEXT("MaxLevelReached");
+		break;
+	case ESCExperienceCurveStatus::InvalidCurve:
+		StatusName = TEXT("InvalidCurve");
+		break;
+	default:
+		break;
 	}
 	return FString::Printf(TEXT("%s(%s, level=%d, value=%lld)"), StatusName, *CurveKey, Level, Value);
 }
@@ -19,13 +28,13 @@ FString FSCExperienceCurveQuery::Describe() const
 bool FSCExperienceCurve::Compile(const FSCExperienceCurveDefinition& Definition, FString& OutError)
 {
 	*this = FSCExperienceCurve();
-	if (Definition.CurveKey.IsEmpty()
-		|| (Definition.CurveType != TEXT("PerLevel") && Definition.CurveType != TEXT("Cumulative"))
-		|| Definition.MinLevel > Definition.MaxLevel
-		|| Definition.MaxLevel - Definition.MinLevel + 1 > 100000
-		|| Definition.Points.Num() == 0)
+	if (Definition.CurveKey.IsEmpty() ||
+		(Definition.CurveType != TEXT("PerLevel") && Definition.CurveType != TEXT("Cumulative")) ||
+		 Definition.MinLevel > Definition.MaxLevel || Definition.MaxLevel - Definition.MinLevel + 1 > 100000 ||
+		 Definition.Points.Num() == 0)
 	{
-		OutError = FString::Printf(TEXT("%s: invalid identity, type, level span, or empty points"), *Definition.CurveKey);
+		OutError =
+			FString::Printf(TEXT("%s: invalid identity, type, level span, or empty points"), *Definition.CurveKey);
 		return false;
 	}
 	Key = Definition.CurveKey;
@@ -51,10 +60,13 @@ bool FSCExperienceCurve::Compile(const FSCExperienceCurveDefinition& Definition,
 		for (int32 Offset = 1; Offset < CumulativeExperience.Num(); ++Offset)
 		{
 			int64 Delta = 0;
-			if (!EvaluatePoint(MinimumLevel + Offset - 1, Delta) || Delta < 0
-				|| CumulativeExperience[Offset - 1] > MAX_int64 - Delta)
+			if (!EvaluatePoint(MinimumLevel + Offset - 1, Delta) || Delta < 0 ||
+				CumulativeExperience[Offset - 1] > MAX_int64 - Delta)
 			{
-				OutError = FString::Printf(TEXT("%s: invalid or overflowing PerLevel accumulation at level %d"), *Key, MinimumLevel + Offset - 1);
+				OutError = FString::Printf(
+					TEXT("%s: invalid or overflowing PerLevel accumulation at level %d"),
+						*Key,
+						MinimumLevel + Offset - 1);
 				return false;
 			}
 			CumulativeExperience[Offset] = CumulativeExperience[Offset - 1] + Delta;
@@ -65,10 +77,11 @@ bool FSCExperienceCurve::Compile(const FSCExperienceCurveDefinition& Definition,
 		for (int32 Offset = 0; Offset < CumulativeExperience.Num(); ++Offset)
 		{
 			int64 Value = 0;
-			if (!EvaluatePoint(MinimumLevel + Offset, Value)
-				|| (Offset > 0 && Value < CumulativeExperience[Offset - 1]))
+			if (!EvaluatePoint(MinimumLevel + Offset, Value) ||
+				(Offset > 0 && Value < CumulativeExperience[Offset - 1]))
 			{
-				OutError = FString::Printf(TEXT("%s: non-monotonic or invalid Cumulative curve at level %d"), *Key, MinimumLevel + Offset);
+				OutError = FString::Printf(
+					TEXT("%s: non-monotonic or invalid Cumulative curve at level %d"), *Key, MinimumLevel + Offset);
 				return false;
 			}
 			CumulativeExperience[Offset] = Value;
@@ -187,7 +200,8 @@ FSCExperienceCurveQuery FSCExperienceCurve::LevelProgress(int64 TotalExperience)
 	}
 	const int64 Required = CumulativeExperience[Offset + 1] - CumulativeExperience[Offset];
 	const int64 Surplus = TotalExperience - CumulativeExperience[Offset];
-	Result.Ratio = Required <= 0 ? 1.0 : FMath::Clamp(static_cast<double>(Surplus) / static_cast<double>(Required), 0.0, 1.0);
+	Result.Ratio =
+		Required <= 0 ? 1.0 : FMath::Clamp(static_cast<double>(Surplus) / static_cast<double>(Required), 0.0, 1.0);
 	return Result;
 }
 
@@ -235,7 +249,8 @@ bool FSCExperienceCurve::EvaluatePoint(int32 Level, int64& OutValue) const
 	return true;
 }
 
-bool FSCExperienceCurveLibrary::Compile(const TMap<FString, FSCExperienceCurveDefinition>& Definitions, TArray<FString>& OutErrors)
+bool FSCExperienceCurveLibrary::Compile(
+	const TMap<FString, FSCExperienceCurveDefinition>& Definitions, TArray<FString>& OutErrors)
 {
 	OutErrors.Reset();
 	TMap<FString, FSCExperienceCurve> Candidate;

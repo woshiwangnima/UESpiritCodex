@@ -22,9 +22,13 @@ bool FSCSimpleSettlementTest::RunTest(const FString& Parameters)
 	const FSCSettlementResult Result = FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001"));
 	TestTrue(TEXT("Simple settlement succeeds"), Result.Result.IsSuccess());
 	const TPair<FString, int64> Expected[] = {
-		{ TEXT("HP"), 100 }, { TEXT("PATK"), 50 }, { TEXT("MATK"), 40 },
-		{ TEXT("PDEF"), 30 }, { TEXT("MDEF"), 25 }, { TEXT("SPD"), 100 },
-	};
+		{TEXT("HP"), 100},
+		 {TEXT("PATK"), 50},
+		  {TEXT("MATK"), 40},
+		   {TEXT("PDEF"), 30},
+			{TEXT("MDEF"), 25},
+			 {TEXT("SPD"), 100},
+			};
 	for (const TPair<FString, int64>& Pair : Expected)
 	{
 		TestEqual(Pair.Key + TEXT(" matches source SIMPLE"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
@@ -49,32 +53,53 @@ bool FSCComplexSettlementTest::RunTest(const FString& Parameters)
 	FSCCharacterProgressionState& Character = AddNeutralTestCharacter(*Account);
 	Character.Level = 40;
 	Character.Aptitude = {
-		{ TEXT("HP"), 80 }, { TEXT("PATK"), 60 }, { TEXT("MATK"), 40 },
-		{ TEXT("PDEF"), 50 }, { TEXT("MDEF"), 50 }, { TEXT("SPD"), 50 },
-	};
+		{TEXT("HP"), 80},
+		 {TEXT("PATK"), 60},
+		  {TEXT("MATK"), 40},
+		   {TEXT("PDEF"), 50},
+			{TEXT("MDEF"), 50},
+			 {TEXT("SPD"), 50},
+			};
 	Character.Nature = {
-		{ TEXT("HP"), TEXT("Up") }, { TEXT("PATK"), TEXT("Up") }, { TEXT("MATK"), TEXT("Down") },
-		{ TEXT("PDEF"), TEXT("Neutral") }, { TEXT("MDEF"), TEXT("Neutral") }, { TEXT("SPD"), TEXT("Neutral") },
-	};
+		{TEXT("HP"), TEXT("Up") },
+		 {TEXT("PATK"), TEXT("Up") },
+		  {TEXT("MATK"), TEXT("Down") },
+		   {TEXT("PDEF"), TEXT("Neutral") },
+			{TEXT("MDEF"), TEXT("Neutral") },
+			 {TEXT("SPD"), TEXT("Neutral") },
+			};
 	Character.Effort = {
-		{ TEXT("HP"), 200 }, { TEXT("PATK"), 200 }, { TEXT("MATK"), 0 },
-		{ TEXT("PDEF"), 50 }, { TEXT("MDEF"), 50 }, { TEXT("SPD"), 0 },
-	};
+		{TEXT("HP"), 200},
+		 {TEXT("PATK"), 200},
+		  {TEXT("MATK"), 0},
+		   {TEXT("PDEF"), 50},
+			{TEXT("MDEF"), 50},
+			 {TEXT("SPD"), 0},
+			};
 	const FSCSettlementResult Result = FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001"));
 	TestTrue(TEXT("Complex settlement succeeds"), Result.Result.IsSuccess());
 	const TPair<FString, int64> Expected[] = {
-		{ TEXT("HP"), 578 }, { TEXT("PATK"), 278 }, { TEXT("MATK"), 160 },
-		{ TEXT("PDEF"), 152 }, { TEXT("MDEF"), 127 }, { TEXT("SPD"), 120 },
-	};
+		{TEXT("HP"), 578},
+		 {TEXT("PATK"), 278},
+		  {TEXT("MATK"), 160},
+		   {TEXT("PDEF"), 152},
+			{TEXT("MDEF"), 127},
+			 {TEXT("SPD"), 120},
+			};
 	for (const TPair<FString, int64>& Pair : Expected)
 	{
-		TestEqual(Pair.Key + TEXT(" matches source complex anchor"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
+		TestEqual(
+			Pair.Key + TEXT(" matches source complex anchor"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
 	}
-	TestTrue(TEXT("HP aptitude multiplier"), FMath::IsNearlyEqual(Result.AptitudeMultipliers.FindChecked(TEXT("HP")), 1.06));
+	TestTrue(
+		TEXT("HP aptitude multiplier"), FMath::IsNearlyEqual(Result.AptitudeMultipliers.FindChecked(TEXT("HP")), 1.06));
 	TestTrue(TEXT("HP effort multiplier"), FMath::IsNearlyEqual(Result.EffortMultipliers.FindChecked(TEXT("HP")), 1.1));
-	TestTrue(TEXT("HP nature multiplier"), FMath::IsNearlyEqual(Result.NatureMultipliers.FindChecked(TEXT("HP")), 1.09));
+	TestTrue(
+		TEXT("HP nature multiplier"), FMath::IsNearlyEqual(Result.NatureMultipliers.FindChecked(TEXT("HP")), 1.09));
 	Character.Effort.Add(TEXT("SPD"), 200);
-	TestFalse(TEXT("Effort above the total cap is rejected"), FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001")).Result.IsSuccess());
+	TestFalse(
+		TEXT("Effort above the total cap is rejected"),
+			FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001")).Result.IsSuccess());
 	return true;
 }
 
@@ -97,19 +122,35 @@ bool FSCSingleEquipmentSettlementTest::RunTest(const FString& Parameters)
 	const FSCSettlementResult Result = FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001"));
 	TestTrue(TEXT("Equipment settlement succeeds"), Result.Result.IsSuccess());
 	const TPair<FString, int64> Expected[] = {
-		{ TEXT("HP"), 1432 }, { TEXT("PATK"), 522 }, { TEXT("MATK"), 400 },
-		{ TEXT("PDEF"), 330 }, { TEXT("MDEF"), 275 }, { TEXT("SPD"), 150 },
-	};
+		{TEXT("HP"), 1432},
+		 {TEXT("PATK"), 522},
+		  {TEXT("MATK"), 400},
+		   {TEXT("PDEF"), 330},
+			{TEXT("MDEF"), 275},
+			 {TEXT("SPD"), 150},
+			};
 	for (const TPair<FString, int64>& Pair : Expected)
 	{
-		TestEqual(Pair.Key + TEXT(" matches source equipment anchor"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
+		TestEqual(
+			Pair.Key + TEXT(" matches source equipment anchor"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
 	}
-	TestEqual(TEXT("Fixture reaches Lv17 from total experience"), Result.EquipmentLevels.FindChecked(TEXT("EQ_CH1_MASS")), 17);
-	TestTrue(TEXT("HP percent primary is 43.2"), FMath::IsNearlyEqual(Result.EquipmentContribution.BasicPercent.FindChecked(TEXT("HP")), 43.2));
-	TestTrue(TEXT("Attack percent sub-stat is 4.32"), FMath::IsNearlyEqual(Result.EquipmentContribution.BasicPercent.FindChecked(TEXT("PATK")), 4.32));
-	TestTrue(TEXT("Critical rate sub-stat is 3.24"), FMath::IsNearlyEqual(Result.EquipmentContribution.AdvancedFlat.FindChecked(TEXT("CritRate")), 3.24));
-	TestTrue(TEXT("Critical damage sub-stat is 5.832"), FMath::IsNearlyEqual(Result.EquipmentContribution.AdvancedFlat.FindChecked(TEXT("CritDamage")), 5.832));
-	TestTrue(TEXT("Final critical rate is 8.24"), FMath::IsNearlyEqual(Result.AdvancedStats.FindChecked(TEXT("CritRate")), 8.24));
+	TestEqual(
+		TEXT("Fixture reaches Lv17 from total experience"), Result.EquipmentLevels.FindChecked(TEXT("EQ_CH1_MASS")), 17);
+	TestTrue(
+		TEXT("HP percent primary is 43.2"),
+			FMath::IsNearlyEqual(Result.EquipmentContribution.BasicPercent.FindChecked(TEXT("HP")), 43.2));
+	TestTrue(
+		TEXT("Attack percent sub-stat is 4.32"),
+			FMath::IsNearlyEqual(Result.EquipmentContribution.BasicPercent.FindChecked(TEXT("PATK")), 4.32));
+	TestTrue(
+		TEXT("Critical rate sub-stat is 3.24"),
+			FMath::IsNearlyEqual(Result.EquipmentContribution.AdvancedFlat.FindChecked(TEXT("CritRate")), 3.24));
+	TestTrue(
+		TEXT("Critical damage sub-stat is 5.832"),
+			FMath::IsNearlyEqual(Result.EquipmentContribution.AdvancedFlat.FindChecked(TEXT("CritDamage")), 5.832));
+	TestTrue(
+		TEXT("Final critical rate is 8.24"),
+			FMath::IsNearlyEqual(Result.AdvancedStats.FindChecked(TEXT("CritRate")), 8.24));
 	TestFalse(TEXT("One set piece activates no threshold"), Result.SuitThresholds.Contains(TEXT("SUIT_INNER_01")));
 	return true;
 }
@@ -128,7 +169,17 @@ bool FSCFullEquipmentSettlementTest::RunTest(const FString& Parameters)
 	}
 	FSCCharacterProgressionState& Character = AddNeutralTestCharacter(*Account);
 	Character.Level = 100;
-	for (const FString& Slot : { FString(TEXT("MASS")), FString(TEXT("TIME")), FString(TEXT("SPACE")), FString(TEXT("QI")), FString(TEXT("SPIRIT")), FString(TEXT("THOUGHT")), FString(TEXT("ACTION")), FString(TEXT("MOMENTUM")) })
+	for (const FString& Slot : {FString(
+			 TEXT("MASS")),
+			 FString(
+				 TEXT("TIME")),
+				 FString(
+					 TEXT("SPACE")),
+					 FString(
+						 TEXT("QI")),
+						 FString(
+							 TEXT("SPIRIT")),
+							 FString(TEXT("THOUGHT")), FString(TEXT("ACTION")), FString(TEXT("MOMENTUM"))})
 	{
 		const FString UniqueId = TEXT("EQ_CH1_") + Slot;
 		TestTrue(TEXT("Real fixture stores: ") + UniqueId, Account->StoreEquipmentFixture(UniqueId).IsSuccess());
@@ -137,27 +188,52 @@ bool FSCFullEquipmentSettlementTest::RunTest(const FString& Parameters)
 	const FSCSettlementResult Result = FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001"));
 	TestTrue(TEXT("Full loadout settlement succeeds"), Result.Result.IsSuccess());
 	const TPair<FString, int64> Expected[] = {
-		{ TEXT("HP"), 2549 }, { TEXT("PATK"), 1419 }, { TEXT("MATK"), 752 },
-		{ TEXT("PDEF"), 1000 }, { TEXT("MDEF"), 728 }, { TEXT("SPD"), 316 },
-	};
+		{TEXT("HP"), 2549},
+		 {TEXT("PATK"), 1419},
+		  {TEXT("MATK"), 752},
+		   {TEXT("PDEF"), 1000},
+			{TEXT("MDEF"), 728},
+			 {TEXT("SPD"), 316},
+			};
 	for (const TPair<FString, int64>& Pair : Expected)
 	{
-		TestEqual(Pair.Key + TEXT(" matches source full-loadout anchor"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
+		TestEqual(
+			Pair.Key +
+			TEXT(" matches source full-loadout anchor"), Result.FinalStats.FindChecked(Pair.Key), Pair.Value);
 	}
 	TestEqual(TEXT("Inner suit has three pieces"), Result.SuitPieceCounts.FindChecked(TEXT("SUIT_INNER_01")), 3);
 	TestEqual(TEXT("Outer suit has five pieces"), Result.SuitPieceCounts.FindChecked(TEXT("SUIT_CRIT_01")), 5);
-	TestTrue(TEXT("Inner two-piece threshold activates"), Result.SuitThresholds.FindChecked(TEXT("SUIT_INNER_01")).Contains(2));
-	TestTrue(TEXT("Inner three-piece threshold activates"), Result.SuitThresholds.FindChecked(TEXT("SUIT_INNER_01")).Contains(3));
-	TestTrue(TEXT("Outer two-piece growth threshold activates"), Result.SuitThresholds.FindChecked(TEXT("SUIT_CRIT_01")).Contains(2));
-	TestTrue(TEXT("Outer four-piece threshold is recorded"), Result.SuitThresholds.FindChecked(TEXT("SUIT_CRIT_01")).Contains(4));
-	TestTrue(TEXT("Suit HP flat contributes 100"), FMath::IsNearlyEqual(Result.ExternalModifiers.BasicFlat.FindChecked(TEXT("HP")), 938.95));
-	TestTrue(TEXT("Suit HP percent contributes 10 beyond equipment"), FMath::IsNearlyEqual(Result.ExternalModifiers.BasicPercent.FindChecked(TEXT("HP")), 60.976));
-	TestTrue(TEXT("Final critical rate matches source"), FMath::IsNearlyEqual(Result.AdvancedStats.FindChecked(TEXT("CritRate")), 60.952));
-	TestTrue(TEXT("Final critical damage matches source"), FMath::IsNearlyEqual(Result.AdvancedStats.FindChecked(TEXT("CritDamage")), 80.456));
+	TestTrue(
+		TEXT("Inner two-piece threshold activates"),
+			Result.SuitThresholds.FindChecked(TEXT("SUIT_INNER_01")).Contains(2));
+	TestTrue(
+		TEXT("Inner three-piece threshold activates"),
+			Result.SuitThresholds.FindChecked(TEXT("SUIT_INNER_01")).Contains(3));
+	TestTrue(
+		TEXT("Outer two-piece growth threshold activates"),
+			Result.SuitThresholds.FindChecked(TEXT("SUIT_CRIT_01")).Contains(2));
+	TestTrue(
+		TEXT("Outer four-piece threshold is recorded"),
+			Result.SuitThresholds.FindChecked(TEXT("SUIT_CRIT_01")).Contains(4));
+	TestTrue(
+		TEXT("Suit HP flat contributes 100"),
+			FMath::IsNearlyEqual(Result.ExternalModifiers.BasicFlat.FindChecked(TEXT("HP")), 938.95));
+	TestTrue(
+		TEXT("Suit HP percent contributes 10 beyond equipment"),
+			FMath::IsNearlyEqual(Result.ExternalModifiers.BasicPercent.FindChecked(TEXT("HP")), 60.976));
+	TestTrue(
+		TEXT("Final critical rate matches source"),
+			FMath::IsNearlyEqual(Result.AdvancedStats.FindChecked(TEXT("CritRate")), 60.952));
+	TestTrue(
+		TEXT("Final critical damage matches source"),
+			FMath::IsNearlyEqual(Result.AdvancedStats.FindChecked(TEXT("CritDamage")), 80.456));
 	const FSCSettlementResult Repeated = FSCProgressionSettlement(*Account).Settle(TEXT("CH_0001"));
 	for (const FString& Stat : SCProgression::BasicStats())
 	{
-		TestEqual(TEXT("Repeated settlement is deterministic: ") + Stat, Repeated.FinalStats.FindChecked(Stat), Result.FinalStats.FindChecked(Stat));
+		TestEqual(
+			TEXT("Repeated settlement is deterministic: ") + Stat,
+				Repeated.FinalStats.FindChecked(Stat),
+				Result.FinalStats.FindChecked(Stat));
 	}
 	return true;
 }

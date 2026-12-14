@@ -1,7 +1,12 @@
 #include "Domain/TurnCombat/SCShieldRules.h"
 
-FSCShieldApplyResult FSCShieldRules::Apply(FSCCombatUnit& Unit, int32 Amount, int32 Turns,
-	const FString& SourceKey, const FString& DisplayName, const FString& ColorKey)
+FSCShieldApplyResult FSCShieldRules::Apply(
+	FSCCombatUnit& Unit,
+	int32 Amount,
+	int32 Turns,
+	const FString& SourceKey,
+	const FString& DisplayName,
+	const FString& ColorKey)
 {
 	FSCShieldApplyResult Result;
 	if (!Unit.IsAlive())
@@ -47,8 +52,15 @@ FSCShieldApplyResult FSCShieldRules::Apply(FSCCombatUnit& Unit, int32 Amount, in
 	return Result;
 }
 
-FSCShieldApplyResult FSCShieldRules::ApplyTyped(FSCCombatUnit& Unit, int32 Amount, int32 Cap, int32 Turns,
-	const FString& SourceKey, const FString& DisplayName, const FString& ColorKey, const FString& DamageType)
+FSCShieldApplyResult FSCShieldRules::ApplyTyped(
+	FSCCombatUnit& Unit,
+	int32 Amount,
+	int32 Cap,
+	int32 Turns,
+	const FString& SourceKey,
+	const FString& DisplayName,
+	const FString& ColorKey,
+	const FString& DamageType)
 {
 	FSCShieldApplyResult Result;
 	if (!Unit.IsAlive() || Amount <= 0 || Cap <= 0)
@@ -109,7 +121,7 @@ FSCShieldAbsorbResult FSCShieldRules::Absorb(FSCCombatUnit& Unit, double Damage,
 			Layer.Value -= Taken;
 			Remaining -= Taken;
 			Absorbed += Taken;
-			Result.Consumed.Add({ Layer.SourceKey, Layer.ColorKey, FMath::RoundToInt32(Taken) });
+			Result.Consumed.Add({Layer.SourceKey, Layer.ColorKey, FMath::RoundToInt32(Taken)});
 			if (Layer.Value <= MinValue)
 			{
 				Unit.Shields.RemoveAt(Index);

@@ -5,7 +5,7 @@
 
 class ISCPersistenceFileBackend
 {
-public:
+  public:
 	virtual ~ISCPersistenceFileBackend() = default;
 
 	virtual bool ReadFile(const FString& Path, int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError) = 0;
@@ -18,7 +18,7 @@ public:
 
 class FSCNativeFileBackend final : public ISCPersistenceFileBackend
 {
-public:
+  public:
 	virtual bool ReadFile(const FString& Path, int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError) override;
 	virtual bool WriteFileAtomically(const FString& Path, const TArray64<uint8>& Bytes, FString& OutError) override;
 	virtual bool MakeDirectory(const FString& Path, FString& OutError) override;
@@ -38,10 +38,11 @@ enum class ESCPersistenceIoOperation : uint8
 // Instance-local fault rules. A rule is consumed only when both operation and path match.
 class FSCFaultInjectingFileBackend final : public ISCPersistenceFileBackend
 {
-public:
+  public:
 	explicit FSCFaultInjectingFileBackend(TSharedRef<ISCPersistenceFileBackend> InInner);
 
-	void FailNext(ESCPersistenceIoOperation Operation, const FString& PathFragment, bool bCorruptRead = false, int32 Count = 1);
+	void FailNext(
+		ESCPersistenceIoOperation Operation, const FString& PathFragment, bool bCorruptRead = false, int32 Count = 1);
 
 	virtual bool ReadFile(const FString& Path, int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError) override;
 	virtual bool WriteFileAtomically(const FString& Path, const TArray64<uint8>& Bytes, FString& OutError) override;
@@ -50,7 +51,7 @@ public:
 	virtual bool ListDirectories(const FString& Path, TArray<FString>& OutNames, FString& OutError) override;
 	virtual bool FileExists(const FString& Path) const override;
 
-private:
+  private:
 	struct FFaultRule
 	{
 		ESCPersistenceIoOperation Operation = ESCPersistenceIoOperation::Read;

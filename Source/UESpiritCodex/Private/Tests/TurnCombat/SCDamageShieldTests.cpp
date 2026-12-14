@@ -6,7 +6,8 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCDamageSourceFormulaTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCDamageSourceFormulaTest,
 	"SC.Domain.TurnCombat.Damage.SourceFormulaAndLegacyScalarShield",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
@@ -20,8 +21,8 @@ bool FSCDamageSourceFormulaTest::RunTest(const FString& Parameters)
 	Defender.PDEF = 60.0;
 	Defender.MaxHP = Defender.HP = 500.0;
 
-	const FSCDamageHitResult Hit = FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0,
-		ESCDamageType::Physical, 1.0, Params, 0.0);
+	const FSCDamageHitResult Hit =
+		FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0, ESCDamageType::Physical, 1.0, Params, 0.0);
 	TestTrue(TEXT("Hit resolves"), Hit.bSucceeded);
 	TestTrue(TEXT("Level ten defense mitigation is 240/(240+60)"), FMath::IsNearlyEqual(Hit.Mitigation, 0.8));
 	TestEqual(TEXT("Source fixture deals exactly eighty"), Hit.Amount, 80);
@@ -42,7 +43,8 @@ bool FSCDamageSourceFormulaTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCDamageCriticalAndModifiersTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCDamageCriticalAndModifiersTest,
 	"SC.Domain.TurnCombat.Damage.InjectedCritBreakAndStatusModifiers",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
@@ -56,28 +58,29 @@ bool FSCDamageCriticalAndModifiersTest::RunTest(const FString& Parameters)
 	FSCCombatUnit Defender = FSCTurnCombatFixtures::MakeUnit(TEXT("enemy_0"), ESCCombatSide::Enemy);
 	Defender.PDEF = 60.0;
 	Defender.bBroken = true;
-	FSCDamageHitResult Hit = FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0,
-		ESCDamageType::Physical, 1.0, Params, 0.25);
+	FSCDamageHitResult Hit =
+		FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0, ESCDamageType::Physical, 1.0, Params, 0.25);
 	TestTrue(TEXT("Injected roll below rate crits"), Hit.bCritical);
 	TestEqual(TEXT("Crit and broken vulnerability deal floor(80*1.5*1.1)"), Hit.Amount, 132);
-	Hit = FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0,
-		ESCDamageType::Physical, 1.0, Params);
+	Hit = FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0, ESCDamageType::Physical, 1.0, Params);
 	TestFalse(TEXT("No injected RNG means no critical hit"), Hit.bCritical);
 
 	const FSCBuffDefinitionCatalog Catalog = FSCTurnCombatFixtures::MakeSourceStatusCatalog();
 	FSCBuffRules::Apply(Defender, Catalog, TEXT("rock_guard"));
 	const TMap<FString, double> DefenderMods = FSCBuffRules::CollectModifiers(Defender, Catalog);
-	Hit = FSCDamageRules::ResolveHit(&Attacker, &Defender, 1.0,
-		ESCDamageType::Physical, 1.0, Params, 0.25, {}, DefenderMods);
+	Hit = FSCDamageRules::ResolveHit(
+		&Attacker, &Defender, 1.0, ESCDamageType::Physical, 1.0, Params, 0.25, {}, DefenderMods);
 	TestEqual(TEXT("Real rock_guard caps damage reduction at ninety percent"), Hit.Amount, 13);
 	TestEqual(TEXT("True damage uses MATK and coefficient"), FSCDamageRules::TrueDamage(&Attacker, 0.5), 20);
 	TestEqual(TEXT("Healing uses MATK and coefficient"), FSCDamageRules::HealAmount(&Attacker, 0.5), 20);
 	Attacker.ShieldPower = 0.2;
-	TestEqual(TEXT("Shield amount includes shield power"), FSCDamageRules::ShieldAmount(&Attacker, TEXT("PATK"), 0.5), 60);
+	TestEqual(
+		TEXT("Shield amount includes shield power"), FSCDamageRules::ShieldAmount(&Attacker, TEXT("PATK"), 0.5), 60);
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCShieldLayerRulesTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCShieldLayerRulesTest,
 	"SC.Domain.TurnCombat.Shield.NewestCompatibleLayerRefreshCapAndExpiry",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
@@ -85,20 +88,27 @@ bool FSCShieldLayerRulesTest::RunTest(const FString& Parameters)
 {
 	FSCCombatUnit Unit = FSCTurnCombatFixtures::MakeUnit(TEXT("ally_0"), ESCCombatSide::Ally);
 	FSCCombatUnit Enemy = FSCTurnCombatFixtures::MakeUnit(TEXT("enemy_0"), ESCCombatSide::Enemy);
-	TestTrue(TEXT("Generic shield applies"), FSCShieldRules::Apply(Unit, 20, 2, TEXT("generic"), TEXT("护盾"), TEXT("generic")).bSucceeded);
-	TestTrue(TEXT("Typed shield applies"), FSCShieldRules::ApplyTyped(Unit, 30, 50, 3,
-		TEXT("physical"), TEXT("物理护盾"), TEXT("physical"), TEXT("physical")).bSucceeded);
+	TestTrue(
+		TEXT("Generic shield applies"),
+			FSCShieldRules::Apply(Unit, 20, 2, TEXT("generic"), TEXT("护盾"), TEXT("generic")).bSucceeded);
+	TestTrue(
+		TEXT("Typed shield applies"),
+			FSCShieldRules::ApplyTyped(
+				Unit, 30, 50, 3, TEXT("physical"), TEXT("物理护盾"), TEXT("physical"), TEXT("physical")).bSucceeded);
 	const FSCShieldAbsorbResult Absorbed = FSCShieldRules::Absorb(Unit, 40, TEXT("physical"));
 	TestEqual(TEXT("Latest compatible layers absorb forty"), Absorbed.Absorbed, 40);
 	TestEqual(TEXT("Two layers were consumed"), Absorbed.Consumed.Num(), 2);
-	TestEqual(TEXT("Newest physical layer is consumed first"), Absorbed.Consumed[0].SourceKey, FString(TEXT("physical")));
+	TestEqual(
+		TEXT("Newest physical layer is consumed first"), Absorbed.Consumed[0].SourceKey, FString(TEXT("physical")));
 	TestEqual(TEXT("Physical layer absorbs thirty"), Absorbed.Consumed[0].Amount, 30);
 	TestEqual(TEXT("Older generic layer absorbs overflow"), Absorbed.Consumed[1].Amount, 10);
 	TestTrue(TEXT("Ten generic shield remains"), FMath::IsNearlyEqual(Unit.Shield, 10.0));
 
-	const FSCShieldApplyResult Refreshed = FSCShieldRules::Apply(Unit, 5, 1, TEXT("generic"), TEXT("新护盾"), TEXT("new"));
+	const FSCShieldApplyResult Refreshed =
+		FSCShieldRules::Apply(Unit, 5, 1, TEXT("generic"), TEXT("新护盾"), TEXT("new"));
 	TestTrue(TEXT("Same source key refreshes"), Refreshed.bRefreshed);
-	TestTrue(TEXT("Ordinary refresh keeps the larger value instead of adding"), FMath::IsNearlyEqual(Unit.Shield, 10.0));
+	TestTrue(
+		TEXT("Ordinary refresh keeps the larger value instead of adding"), FMath::IsNearlyEqual(Unit.Shield, 10.0));
 	TestEqual(TEXT("Ordinary refresh keeps the longer remaining duration"), Unit.Shields[0].Turns, 2);
 	TestEqual(TEXT("Latest display metadata wins"), Unit.Shields[0].ColorKey, FString(TEXT("new")));
 
@@ -128,7 +138,8 @@ bool FSCShieldLayerRulesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSCTrueDamageAndLethalTest,
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FSCTrueDamageAndLethalTest,
 	"SC.Domain.TurnCombat.Damage.TrueDamageBypassesShieldAndLethalClears",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 

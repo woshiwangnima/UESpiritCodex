@@ -1,6 +1,6 @@
 #include "SCCoopService.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogSCCoop, Log, All);
+#include "Core/Logging/LogCategoryDefine.h"
 
 FSCCoopService::FSCCoopService(FString InWorldId, FString InHostPlayerId, double InRequestTimeoutSeconds)
 	: WorldId(MoveTemp(InWorldId))
@@ -649,7 +649,7 @@ FSCCoopResult FSCCoopService::ConfirmEncounter(const FString& PlayerId, const FS
 	Encounters.Add(ActiveEncounterId, MoveTemp(Runtime));
 	Monsters[Request->MonsterInstanceId].bIsAvailable = false;
 
-	UE_LOG(LogSCCoop, Verbose, TEXT("Confirmed coop encounter %s for party %s at roster revision %llu"),
+	SC_LOG(LogSCCoop, Verbose, TEXT("Confirmed coop encounter %s for party %s at roster revision %llu"),
 		*Request->EncounterId, *Request->PartyId, Request->RosterRevision);
 
 	FSCCoopResult Result = MakeSuccess();
@@ -673,7 +673,7 @@ void FSCCoopService::InvalidatePendingRequest(ESCCoopRequestState TerminalState)
 		if (Request->State == ESCCoopRequestState::Pending)
 		{
 			Request->State = TerminalState;
-			UE_LOG(LogSCCoop, Verbose, TEXT("Invalidated coop encounter request %s"), *InvalidatedId);
+			SC_LOG(LogSCCoop, Verbose, TEXT("Invalidated coop encounter request %s"), *InvalidatedId);
 		}
 	}
 }
@@ -868,7 +868,7 @@ FSCCoopResult FSCCoopService::AuthoritySettleEncounter(const FString& AuthorityP
 	Settlement.Reward = Reward;
 	Settlements.Add(EncounterId, Settlement);
 
-	UE_LOG(LogSCCoop, Log, TEXT("Settled coop encounter %s into host world %s: exp=%lld gold=%lld"),
+	SC_LOG(LogSCCoop, Log, TEXT("Settled coop encounter %s into host world %s: exp=%lld gold=%lld"),
 		*EncounterId, *WorldId, Reward.Experience, Reward.Gold);
 
 	FSCCoopResult Result = MakeSuccess();

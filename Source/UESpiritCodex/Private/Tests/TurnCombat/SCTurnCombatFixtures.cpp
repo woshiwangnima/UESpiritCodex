@@ -21,9 +21,13 @@ FSCCombatUnit FSCTurnCombatFixtures::MakeUnit(const FString& UnitId, ESCCombatSi
 FSCBuffDefinitionCatalog FSCTurnCombatFixtures::MakeSourceStatusCatalog()
 {
 	TArray<FSCBuffDefinition> Rows;
-	auto AddBase = [&Rows](const FString& Id, const FString& Name, ESCBuffCategory Category,
-		int32 Turns, int32 MaxStacks, const FString& LegacyMode)
-	{
+	auto AddBase = [&Rows](
+					   const FString& Id,
+					   const FString& Name,
+					   ESCBuffCategory Category,
+					   int32 Turns,
+					   int32 MaxStacks,
+					   const FString& LegacyMode) {
 		FSCBuffDefinition Row;
 		Row.BuffId = Id;
 		Row.DisplayName = Name;
@@ -37,21 +41,21 @@ FSCBuffDefinitionCatalog FSCTurnCombatFixtures::MakeSourceStatusCatalog()
 	};
 
 	AddBase(TEXT("atk_up"), TEXT("攻击上升"), ESCBuffCategory::Buff, 3, 1, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("PATK_RATIO"), 0.2 }, { TEXT("MATK_RATIO"), 0.2 }};
+	Rows.Last().Modifiers = {{TEXT("PATK_RATIO"), 0.2}, {TEXT("MATK_RATIO"), 0.2}};
 	Rows.Last().ApplyChance = 0.35;
 	Rows.Last().Polarity = ESCBuffPolarity::Positive;
 	Rows.Last().Description = TEXT("攻击 {value}%（{turns} 回合）");
 	Rows.Last().DescriptionValue = 20.0;
 
 	AddBase(TEXT("def_down"), TEXT("防御下降"), ESCBuffCategory::Debuff, 3, 1, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("PDEF_RATIO"), -0.25 }, { TEXT("MDEF_RATIO"), -0.25 }};
+	Rows.Last().Modifiers = {{TEXT("PDEF_RATIO"), -0.25}, {TEXT("MDEF_RATIO"), -0.25}};
 	Rows.Last().ApplyChance = 0.5;
 	Rows.Last().Polarity = ESCBuffPolarity::Negative;
 	Rows.Last().Description = TEXT("防御 {value}%（{turns} 回合）");
 	Rows.Last().DescriptionValue = -25.0;
 
 	AddBase(TEXT("def_up"), TEXT("防御上升"), ESCBuffCategory::Buff, 3, 1, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("PDEF_RATIO"), 0.25 }, { TEXT("MDEF_RATIO"), 0.25 }};
+	Rows.Last().Modifiers = {{TEXT("PDEF_RATIO"), 0.25}, {TEXT("MDEF_RATIO"), 0.25}};
 	Rows.Last().ApplyChance = 1.0;
 	Rows.Last().Polarity = ESCBuffPolarity::Positive;
 	Rows.Last().Description = TEXT("防御 {value}%（{turns} 回合）");
@@ -69,13 +73,13 @@ FSCBuffDefinitionCatalog FSCTurnCombatFixtures::MakeSourceStatusCatalog()
 	Rows.Last().ApplyChance = 0.25;
 	Rows.Last().Polarity = ESCBuffPolarity::Negative;
 	Rows.Last().Control.bSkipAll = true;
-	Rows.Last().Control.BlockedKinds = { TEXT("basic"), TEXT("active"), TEXT("ultimate") };
+	Rows.Last().Control.BlockedKinds = {TEXT("basic"), TEXT("active"), TEXT("ultimate") };
 	Rows.Last().Description = TEXT("无法行动（剩 {turns} 回合）");
 
 	AddBase(TEXT("root"), TEXT("禁锢"), ESCBuffCategory::Control, 2, 1, TEXT("refresh"));
 	Rows.Last().ApplyChance = 0.35;
 	Rows.Last().Polarity = ESCBuffPolarity::Negative;
-	Rows.Last().Control.BlockedKinds = { TEXT("basic") };
+	Rows.Last().Control.BlockedKinds = {TEXT("basic") };
 	Rows.Last().Description = TEXT("禁用普攻（剩 {turns} 回合）");
 
 	AddBase(TEXT("taunt"), TEXT("嘲讽"), ESCBuffCategory::Control, 2, 1, TEXT("refresh"));
@@ -96,7 +100,7 @@ FSCBuffDefinitionCatalog FSCTurnCombatFixtures::MakeSourceStatusCatalog()
 	Rows.Last().Description = TEXT("强制攻击施加者（剩 {turns} 回合）");
 
 	AddBase(TEXT("rock_guard"), TEXT("岩鳞格挡"), ESCBuffCategory::Buff, 3, 1, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("DAMAGE_TAKEN_RATIO"), 0.9 }};
+	Rows.Last().Modifiers = {{TEXT("DAMAGE_TAKEN_RATIO"), 0.9}};
 	Rows.Last().ApplyChance = 0.35;
 	Rows.Last().Polarity = ESCBuffPolarity::Positive;
 	Rows.Last().bInfinite = true;
@@ -104,7 +108,7 @@ FSCBuffDefinitionCatalog FSCTurnCombatFixtures::MakeSourceStatusCatalog()
 	Rows.Last().DescriptionValue = 20.0;
 
 	AddBase(TEXT("rock_resonance"), TEXT("岩鳞共鸣"), ESCBuffCategory::Buff, 3, 11, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("PATK_RATIO"), 0.03 }};
+	Rows.Last().Modifiers = {{TEXT("PATK_RATIO"), 0.03}};
 	Rows.Last().ApplyChance = 0.35;
 	Rows.Last().Polarity = ESCBuffPolarity::Positive;
 	Rows.Last().bInfinite = true;
@@ -118,13 +122,13 @@ FSCBuffDefinitionCatalog FSCTurnCombatFixtures::MakeSourceStatusCatalog()
 	Rows.Last().Description = TEXT("岩层印 {stacks} 层（剩 {turns} 回合），每层使自身受到的反击伤害 +3%");
 
 	AddBase(TEXT("tuber_surge"), TEXT("珠脉迸发"), ESCBuffCategory::Buff, 2, 18, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("CRIT_RATE_ADD"), 0.003 }, { TEXT("CRIT_DAMAGE_ADD"), 0.006 }};
+	Rows.Last().Modifiers = {{TEXT("CRIT_RATE_ADD"), 0.003}, {TEXT("CRIT_DAMAGE_ADD"), 0.006}};
 	Rows.Last().ApplyChance = 0.0;
 	Rows.Last().Polarity = ESCBuffPolarity::Positive;
 	Rows.Last().Description = TEXT("每层暴击率 +0.3%、暴击伤害 +0.6%（持续 2 个自身回合，最多 18 层）");
 
 	AddBase(TEXT("ultimate_exalt"), TEXT("千层判意"), ESCBuffCategory::Buff, 0, 3, TEXT("stack"));
-	Rows.Last().Modifiers = {{ TEXT("ULTIMATE_DAMAGE_RATIO"), 0.05 }};
+	Rows.Last().Modifiers = {{TEXT("ULTIMATE_DAMAGE_RATIO"), 0.05}};
 	Rows.Last().ApplyChance = 0.0;
 	Rows.Last().Polarity = ESCBuffPolarity::Positive;
 	Rows.Last().bInfinite = true;

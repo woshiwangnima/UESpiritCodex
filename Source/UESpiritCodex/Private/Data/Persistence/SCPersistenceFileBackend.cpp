@@ -5,7 +5,8 @@
 #include "HAL/PlatformFileManager.h"
 #include "Misc/Paths.h"
 
-bool FSCNativeFileBackend::ReadFile(const FString& Path, const int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError)
+bool FSCNativeFileBackend::ReadFile(
+	const FString& Path, const int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError)
 {
 	OutBytes.Reset();
 	IPlatformFile& PlatformFile = FPlatformFileManager::Get().GetPlatformFile();
@@ -75,8 +76,7 @@ bool FSCNativeFileBackend::MakeDirectory(const FString& Path, FString& OutError)
 
 bool FSCNativeFileBackend::DeleteDirectory(const FString& Path, FString& OutError)
 {
-	if (!IFileManager::Get().DirectoryExists(*Path)
-		|| IFileManager::Get().DeleteDirectory(*Path, false, true))
+	if (!IFileManager::Get().DirectoryExists(*Path) || IFileManager::Get().DeleteDirectory(*Path, false, true))
 	{
 		return true;
 	}
@@ -108,10 +108,7 @@ FSCFaultInjectingFileBackend::FSCFaultInjectingFileBackend(TSharedRef<ISCPersist
 }
 
 void FSCFaultInjectingFileBackend::FailNext(
-	const ESCPersistenceIoOperation Operation,
-	const FString& PathFragment,
-	const bool bCorruptRead,
-	const int32 Count)
+	const ESCPersistenceIoOperation Operation, const FString& PathFragment, const bool bCorruptRead, const int32 Count)
 {
 	if (Count <= 0)
 	{
@@ -121,9 +118,7 @@ void FSCFaultInjectingFileBackend::FailNext(
 }
 
 bool FSCFaultInjectingFileBackend::ConsumeFault(
-	const ESCPersistenceIoOperation Operation,
-	const FString& Path,
-	bool& bCorruptRead)
+	const ESCPersistenceIoOperation Operation, const FString& Path, bool& bCorruptRead)
 {
 	for (int32 Index = 0; Index < Rules.Num(); ++Index)
 	{
@@ -144,7 +139,8 @@ bool FSCFaultInjectingFileBackend::ConsumeFault(
 	return false;
 }
 
-bool FSCFaultInjectingFileBackend::ReadFile(const FString& Path, const int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError)
+bool FSCFaultInjectingFileBackend::ReadFile(
+	const FString& Path, const int64 MaxBytes, TArray64<uint8>& OutBytes, FString& OutError)
 {
 	bool bCorrupt = false;
 	if (ConsumeFault(ESCPersistenceIoOperation::Read, Path, bCorrupt))
@@ -171,7 +167,8 @@ bool FSCFaultInjectingFileBackend::ReadFile(const FString& Path, const int64 Max
 	return Inner->ReadFile(Path, MaxBytes, OutBytes, OutError);
 }
 
-bool FSCFaultInjectingFileBackend::WriteFileAtomically(const FString& Path, const TArray64<uint8>& Bytes, FString& OutError)
+bool FSCFaultInjectingFileBackend::WriteFileAtomically(
+	const FString& Path, const TArray64<uint8>& Bytes, FString& OutError)
 {
 	bool bUnused = false;
 	if (ConsumeFault(ESCPersistenceIoOperation::Write, Path, bUnused))

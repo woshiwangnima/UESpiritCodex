@@ -47,19 +47,25 @@ struct FSCBuffElapsedEvent
 /** Source-faithful, deterministic counterpart of buff_rules.gd. */
 class FSCBuffRules
 {
-public:
+  public:
 	static ESCBuffPolarity ResolvePolarity(const FSCBuffDefinition& Definition);
 	static ESCBuffAddStackRule ResolveAddRule(const FSCBuffDefinition& Definition);
 	static int32 MergeTurns(ESCBuffAddStackRule Rule, int32 CurrentTurns, int32 IncomingTurns);
-	static FSCBuffApplyResult Apply(FSCCombatUnit& Unit, const FSCBuffDefinitionCatalog& Definitions,
-		const FString& BuffId, const FSCBuffApplyOptions& Options = {});
-	static bool ShouldTick(const FSCBuffDefinition& Definition, const FSCBuffInstance& Instance,
-		const FSCCombatUnit* Owner, const FSCCombatUnit* Actor);
+	static FSCBuffApplyResult Apply(
+		FSCCombatUnit& Unit,
+		const FSCBuffDefinitionCatalog& Definitions,
+		const FString& BuffId,
+		const FSCBuffApplyOptions& Options = {});
+	static bool ShouldTick(
+		const FSCBuffDefinition& Definition,
+		const FSCBuffInstance& Instance,
+		const FSCCombatUnit* Owner,
+		const FSCCombatUnit* Actor);
 	static FSCBuffExpiryResult OnDurationEnd(const FSCBuffDefinition& Definition, const FSCBuffInstance& Instance);
-	static TArray<FSCBuffElapsedEvent> ProcessTurnElapsed(FSCCombatUnit& Unit,
-		const FSCBuffDefinitionCatalog& Definitions, const FSCCombatUnit* Actor);
+	static TArray<FSCBuffElapsedEvent> ProcessTurnElapsed(
+		FSCCombatUnit& Unit, const FSCBuffDefinitionCatalog& Definitions, const FSCCombatUnit* Actor);
 	static FString Describe(const FSCBuffInstance& Instance, const FSCBuffDefinition& Definition);
 	static int32 Consume(FSCCombatUnit& Unit, const FString& BuffId, int32 Stacks = 1);
-	static TMap<FString, double> CollectModifiers(const FSCCombatUnit& Unit,
-		const FSCBuffDefinitionCatalog& Definitions);
+	static TMap<FString, double> CollectModifiers(
+		const FSCCombatUnit& Unit, const FSCBuffDefinitionCatalog& Definitions);
 };

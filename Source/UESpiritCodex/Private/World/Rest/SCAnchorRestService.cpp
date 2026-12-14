@@ -16,8 +16,7 @@ namespace
 	}
 
 	ESCAnchorRestError ValidateRequest(
-		const FSCAnchorRestRequest& Request,
-		const FSCAnchorRestInteractionContext& Context)
+		const FSCAnchorRestRequest& Request, const FSCAnchorRestInteractionContext& Context)
 	{
 		if (Request.AnchorId.IsEmpty() || Request.AnchorRoomId.IsEmpty())
 		{
@@ -59,11 +58,10 @@ namespace
 		}
 		return ESCAnchorRestError::None;
 	}
-}
+} // namespace
 
 bool FSCAnchorRestService::Configure(
-	TSharedRef<ISCAnchorRestSaveAdapter> InSaveAdapter,
-	double InRealSecondsPerGameMinute)
+	TSharedRef<ISCAnchorRestSaveAdapter> InSaveAdapter, double InRealSecondsPerGameMinute)
 {
 	if (bCommitInProgress || !FMath::IsFinite(InRealSecondsPerGameMinute) || InRealSecondsPerGameMinute <= 0.0)
 	{
@@ -92,8 +90,7 @@ FSCAnchorRestResult FSCAnchorRestService::TryRest(
 	if (bCommitInProgress)
 	{
 		return FSCAnchorRestResult::Failure(
-			ESCAnchorRestError::ReentrantRequest,
-			TEXT("An anchor-rest commit is already active on this call stack."));
+			ESCAnchorRestError::ReentrantRequest, TEXT("An anchor-rest commit is already active on this call stack."));
 	}
 
 	const ESCAnchorRestError ValidationError = ValidateRequest(Request, Context);
@@ -140,9 +137,7 @@ FSCAnchorRestResult FSCAnchorRestService::TryRest(
 		if (!SaveResult.bCommitted)
 		{
 			return FSCAnchorRestResult::Failure(
-				ESCAnchorRestError::SaveCommitFailed,
-				SaveResult.FailureDetail,
-				Candidate);
+				ESCAnchorRestError::SaveCommitFailed, SaveResult.FailureDetail, Candidate);
 		}
 
 		WorldClock = Candidate.WorldClock;

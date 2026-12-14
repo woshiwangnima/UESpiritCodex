@@ -13,10 +13,16 @@ double FSCDamageRules::Mitigation(double Defense, int32 DefenderLevel, const FSC
 	return FMath::Clamp(K / (K + Value), 0.0, 1.0);
 }
 
-FSCDamageHitResult FSCDamageRules::ResolveHit(const FSCCombatUnit* Attacker, const FSCCombatUnit* Defender,
-	double Coefficient, ESCDamageType DamageType, double ElementMultiplier,
-	const FSCCombatParameters& Parameters, TOptional<double> CriticalRoll,
-	const TMap<FString, double>& AttackerModifiers, const TMap<FString, double>& DefenderModifiers)
+FSCDamageHitResult FSCDamageRules::ResolveHit(
+	const FSCCombatUnit* Attacker,
+	const FSCCombatUnit* Defender,
+	double Coefficient,
+	ESCDamageType DamageType,
+	double ElementMultiplier,
+	const FSCCombatParameters& Parameters,
+	TOptional<double> CriticalRoll,
+	const TMap<FString, double>& AttackerModifiers,
+	const TMap<FString, double>& DefenderModifiers)
 {
 	FSCDamageHitResult Result;
 	const int32 MinimumDamage = FMath::Max(1, Parameters.MinimumDamage);
@@ -32,17 +38,20 @@ FSCDamageHitResult FSCDamageRules::ResolveHit(const FSCCombatUnit* Attacker, con
 	const double Reduction = Mitigation(Defense, Defender->Level, Parameters);
 	const double Mitigated = FMath::Max(static_cast<double>(MinimumDamage), Raw * Reduction);
 	const double Element = FMath::Max(0.0, ElementMultiplier);
-	const double CritRate = FMath::Clamp(Attacker->CritRate + AttackerModifiers.FindRef(TEXT("CRIT_RATE_ADD")), 0.0, 1.0);
+	const double CritRate =
+		FMath::Clamp(Attacker->CritRate + AttackerModifiers.FindRef(TEXT("CRIT_RATE_ADD")), 0.0, 1.0);
 	const bool bCritical = CriticalRoll.IsSet() && CriticalRoll.GetValue() < CritRate;
 	const double CritBonus = Attacker->CritDamage > 0.0 ? Attacker->CritDamage : Parameters.CriticalDamage;
-	const double CritMultiplier = bCritical
-		? 1.0 + CritBonus + AttackerModifiers.FindRef(TEXT("CRIT_DAMAGE_ADD")) : 1.0;
+	const double CritMultiplier =
+		bCritical ? 1.0 + CritBonus + AttackerModifiers.FindRef(TEXT("CRIT_DAMAGE_ADD")) : 1.0;
 	const double Vulnerable = 1.0 + (Defender->bBroken ? Parameters.BrokenVulnerable : 0.0);
 	const double Dealt = 1.0 + Attacker->DamageDealt + AttackerModifiers.FindRef(TEXT("DAMAGE_DEALT_RATIO"));
-	const double Taken = 1.0 - FMath::Clamp(
-		Defender->DamageTaken + DefenderModifiers.FindRef(TEXT("DAMAGE_TAKEN_RATIO")), 0.0, 0.9);
-	const int32 Amount = FMath::Max(MinimumDamage, FMath::FloorToInt32(
-		Mitigated * Element * CritMultiplier * Vulnerable * FMath::Max(0.0, Dealt) * FMath::Max(0.0, Taken)));
+	const double Taken =
+		1.0 - FMath::Clamp(Defender->DamageTaken + DefenderModifiers.FindRef(TEXT("DAMAGE_TAKEN_RATIO")), 0.0, 0.9);
+	const int32 Amount = FMath::Max(
+		MinimumDamage,
+		FMath::FloorToInt32(
+			Mitigated * Element * CritMultiplier * Vulnerable * FMath::Max(0.0, Dealt) * FMath::Max(0.0, Taken)));
 
 	Result.bSucceeded = true;
 	Result.Amount = Amount;
@@ -55,8 +64,8 @@ FSCDamageHitResult FSCDamageRules::ResolveHit(const FSCCombatUnit* Attacker, con
 	return Result;
 }
 
-int32 FSCDamageRules::TrueDamage(const FSCCombatUnit* Source, double Coefficient,
-	const TMap<FString, double>& SourceModifiers)
+int32 FSCDamageRules::TrueDamage(
+	const FSCCombatUnit* Source, double Coefficient, const TMap<FString, double>& SourceModifiers)
 {
 	if (!Source || Coefficient <= 0.0)
 	{
@@ -66,8 +75,8 @@ int32 FSCDamageRules::TrueDamage(const FSCCombatUnit* Source, double Coefficient
 	return FMath::Max(1, FMath::FloorToInt32(FMath::Max(0.0, MATK) * Coefficient));
 }
 
-int32 FSCDamageRules::HealAmount(const FSCCombatUnit* Source, double Coefficient,
-	const TMap<FString, double>& SourceModifiers)
+int32 FSCDamageRules::HealAmount(
+	const FSCCombatUnit* Source, double Coefficient, const TMap<FString, double>& SourceModifiers)
 {
 	if (!Source)
 	{
@@ -78,8 +87,8 @@ int32 FSCDamageRules::HealAmount(const FSCCombatUnit* Source, double Coefficient
 	return FMath::Max(1, FMath::FloorToInt32(Amount));
 }
 
-int32 FSCDamageRules::ShieldAmount(const FSCCombatUnit* Source, const FString& RatioStat, double Ratio,
-	const TMap<FString, double>& SourceModifiers)
+int32 FSCDamageRules::ShieldAmount(
+	const FSCCombatUnit* Source, const FString& RatioStat, double Ratio, const TMap<FString, double>& SourceModifiers)
 {
 	if (!Source)
 	{
@@ -99,7 +108,10 @@ FSCDamageApplication FSCDamageRules::ApplyDamage(FSCCombatUnit* Target, int32 Am
 	int32 Remaining = Amount;
 	if (Target->Shields.Num() == 0 && Target->Shield > 0.0)
 	{
-		FSCShieldRules::Apply(*Target, FMath::CeilToInt32(Target->Shield), FMath::Max(1, Target->ShieldTurns),
+		FSCShieldRules::Apply(
+			*Target,
+			FMath::CeilToInt32(Target->Shield),
+			FMath::Max(1, Target->ShieldTurns),
 			TEXT("legacy"), TEXT("护盾"), TEXT("generic"));
 	}
 	if (Target->Shields.Num() > 0)

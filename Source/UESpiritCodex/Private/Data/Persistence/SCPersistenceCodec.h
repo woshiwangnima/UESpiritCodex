@@ -30,13 +30,16 @@ namespace SCPersistenceCodec
 	ESCPersistenceError EncodeWorld(const FSCPersistentWorldState& World, TArray64<uint8>& OutBytes, FString& OutError);
 	ESCPersistenceError DecodeWorld(const TArray64<uint8>& Bytes, FSCPersistentWorldState& OutWorld, FString& OutError);
 
-	ESCPersistenceError EncodeResources(const FSCResourceLedger& Resources, TArray64<uint8>& OutBytes, FString& OutError);
-	ESCPersistenceError DecodeResources(const TArray64<uint8>& Bytes, FSCResourceLedger& OutResources, FString& OutError);
+	ESCPersistenceError EncodeResources(
+		const FSCResourceLedger& Resources, TArray64<uint8>& OutBytes, FString& OutError);
+	ESCPersistenceError DecodeResources(
+		const TArray64<uint8>& Bytes, FSCResourceLedger& OutResources, FString& OutError);
 
 	ESCPersistenceError EncodeAdventure(const FSCAdventureSnapshot& State, TArray64<uint8>& Bytes, FString& Error);
-	ESCPersistenceError DecodeAdventure(const TArray64<uint8>& Bytes, TOptional<FSCAdventureSnapshot>& State, FString& Error);
+	ESCPersistenceError DecodeAdventure(
+		const TArray64<uint8>& Bytes, TOptional<FSCAdventureSnapshot>& State, FString& Error);
 	ESCPersistenceError EncodeManifest(const FSCSaveManifest& Manifest, TArray64<uint8>& OutBytes, FString& OutError);
 	ESCPersistenceError DecodeManifest(const TArray64<uint8>& Bytes, FSCSaveManifest& OutManifest, FString& OutError);
 
 	FString HashBytes(const TArray64<uint8>& Bytes);
-}
+} // namespace SCPersistenceCodec

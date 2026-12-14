@@ -30,7 +30,8 @@ bool FSCWorldClockAdvanceMinutesTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("The positive delta is applied"), Clock.GetTotalMinutes(), static_cast<int64>(540));
 
 	TestFalse(TEXT("A negative delta is rejected"), Clock.AdvanceMinutes(-60));
-	TestEqual(TEXT("A rejected negative delta does not mutate the clock"), Clock.GetTotalMinutes(), static_cast<int64>(540));
+	TestEqual(
+		TEXT("A rejected negative delta does not mutate the clock"), Clock.GetTotalMinutes(), static_cast<int64>(540));
 
 	TestFalse(TEXT("A delta that would overflow int64 is rejected"), Clock.AdvanceMinutes(MAX_int64));
 	TestEqual(TEXT("A rejected overflow does not mutate the clock"), Clock.GetTotalMinutes(), static_cast<int64>(540));
@@ -81,7 +82,8 @@ bool FSCWorldClockInvalidRestTargetTest::RunTest(const FString& Parameters)
 	FSCWorldClock Clock;
 
 	TestEqual(TEXT("Hour zero is not a supported rest target"), Clock.MinutesUntilRest(0), -1);
-	TestEqual(TEXT("An invalid rest query does not mutate the clock"), Clock.GetTotalMinutes(), static_cast<int64>(480));
+	TestEqual(
+		TEXT("An invalid rest query does not mutate the clock"), Clock.GetTotalMinutes(), static_cast<int64>(480));
 	return true;
 }
 

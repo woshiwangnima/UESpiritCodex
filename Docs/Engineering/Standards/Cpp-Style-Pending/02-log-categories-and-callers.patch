@@ -1,0 +1,126 @@
+--- a/Source/UESpiritCodex/Private/Core/Logging/LogCategoryDefine.cpp
++++ b/Source/UESpiritCodex/Private/Core/Logging/LogCategoryDefine.cpp
+@@ -2,3 +2,6 @@
+ 
+ DEFINE_LOG_CATEGORY(LogSCCoop);
+ DEFINE_LOG_CATEGORY(LogSCGM);
++DEFINE_LOG_CATEGORY(LogSCUI);
++DEFINE_LOG_CATEGORY(LogSCAdventure);
++DEFINE_LOG_CATEGORY(LogSCDefinitions);
+--- a/Source/UESpiritCodex/Private/Data/Definitions/SCCharacterTemplates.cpp
++++ b/Source/UESpiritCodex/Private/Data/Definitions/SCCharacterTemplates.cpp
+@@ -1,4 +1,5 @@
+ #include "Data/Definitions/SCProgressionDefinitions.h"
++#include "Core/Logging/LogCategoryDefine.h"
+ #include "Dom/JsonObject.h"
+ #include "Misc/FileHelper.h"
+ #include "Misc/Paths.h"
+@@ -14,7 +15,7 @@
+ 		if (!FFileHelper::LoadFileToString(Data, *Path) ||
+ 			!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Data), Document) || !Document.IsValid())
+ 		{
+-			UE_LOG(LogTemp, Fatal, TEXT("Missing or invalid imported character catalog: %s"), *Path);
++			SC_LOG(LogSCDefinitions, Fatal, TEXT("Missing or invalid imported character catalog: %s"), *Path);
+ 		}
+ 		TMap<FString, FSCCharacterDefinition> Result;
+ 		for (const auto& Value : Document->GetArrayField(TEXT("characters")))
+--- a/Source/UESpiritCodex/Private/Game/Adventure/SCAdventureCoordinator.cpp
++++ b/Source/UESpiritCodex/Private/Game/Adventure/SCAdventureCoordinator.cpp
+@@ -1,4 +1,5 @@
+ #include "Game/Adventure/SCAdventureCoordinator.h"
++#include "Core/Logging/LogCategoryDefine.h"
+ #include "Data/Definitions/SCReserveDefinitions.generated.inl"
+ #include "Domain/Warp/SCWarp.h"
+ 
+@@ -91,7 +92,7 @@
+ 	auto R = Store->PublishSnapshot(Slot, C, TEXT("Adventure"), Head, FGuid::NewGuid());
+ 	if (!R.bIsSuccess)
+ 	{
+-		UE_LOG(LogTemp, Warning, TEXT("Adventure commit rejected: %s"), *R.Message);
++		SC_LOG(LogSCAdventure, Warning, TEXT("Adventure commit rejected: %s"), *R.Message);
+ 		return false;
+ 	}
+ 	Head = R.CommitId;
+@@ -209,9 +210,8 @@
+ 		return false;
+ 	}
+ 	Reserve = Next;
+-	UE_LOG(
+-		LogTemp,
+-		Display,
++	SC_LOG(LogSCAdventure,
++		Log,
+ 		TEXT("Reserve cast %s #%lld: %d -> %d; charge %.2f cooldown %.2f"),
+ 			*Skill.ToString(),
+ 			Instance(RecruitId),
+--- a/Source/UESpiritCodex/Private/Game/Adventure/SCAdventureMode.cpp
++++ b/Source/UESpiritCodex/Private/Game/Adventure/SCAdventureMode.cpp
+@@ -1,4 +1,5 @@
+ #include "Game/Adventure/SCAdventureMode.h"
++#include "Core/Logging/LogCategoryDefine.h"
+ #include "UI/Gameplay/SCTitleScreen.h"
+ #include "Blueprint/WidgetBlueprintLibrary.h"
+ #include "UI/Gameplay/SCGameplayView.h"
+@@ -516,7 +517,7 @@
+ 		GameplayView = CreateWidget<USCGameplayView>(PC, Class);
+ 		GameplayView->SetPresentation(Model, nullptr);
+ 		GameplayView->AddToPlayerScreen();
+-		UE_LOG(LogTemp, Display, TEXT("Mounted gameplay view %s"), *GameplayView->GetClass()->GetPathName());
++		SC_LOG(LogSCUI, Log, TEXT("Mounted gameplay view %s"), *GameplayView->GetClass()->GetPathName());
+ #if UE_BUILD_DEVELOPMENT
+ 		if (IsFullHUDPreview() && Page == ESCGameplayPage::World &&
+ 			FParse::Param(FCommandLine::Get(), TEXT("SCFullHUDShot")))
+--- a/Source/UESpiritCodex/Private/Tests/SCTitleLocaleProbe.cpp
++++ b/Source/UESpiritCodex/Private/Tests/SCTitleLocaleProbe.cpp
+@@ -1,5 +1,6 @@
+ #if WITH_DEV_AUTOMATION_TESTS
+ #include "Containers/Ticker.h"
++#include "Core/Logging/LogCategoryDefine.h"
+ #include "Framework/Application/SlateApplication.h"
+ #include "Blueprint/WidgetTree.h"
+ #include "Components/Button.h"
+@@ -36,7 +37,7 @@
+ 												   Tree = TWeakObjectPtr<UWidgetTree>(),
+ 												   Label = TWeakObjectPtr<UTextBlock>()](float) mutable {
+ 						auto Fail = [](const TCHAR* Reason) {
+-							UE_LOG(LogTemp, Error, TEXT("LocaleProbe FAIL: %s"), Reason);
++							SC_LOG(LogSCUI, Error, TEXT("LocaleProbe FAIL: %s"), Reason);
+ 							FPlatformMisc::RequestExitWithStatus(false, 1);
+ 							return false;
+ 						};
+@@ -77,9 +78,8 @@
+ 								return Fail(TEXT("widget replaced"));
+ 							}
+ 							const bool Chinese = (Before == TEXT("zh")) != (Stage == 2);
+-							UE_LOG(
+-								LogTemp,
+-								Display,
++							SC_LOG(LogSCUI,
++								Log,
+ 								TEXT("LocaleProbe stage=%d tree=%p label=%p text='%s'"),
+ 									Stage,
+ 									Tree.Get(),
+@@ -95,9 +95,8 @@
+ 								const auto& Geometry = Button->GetCachedGeometry();
+ 								const FVector2D Point = Geometry.GetAbsolutePositionAtCoordinates(FVector2D(.5, .5));
+ 								auto Path = App.LocateWindowUnderMouse(Point, App.GetInteractiveTopLevelWindows());
+-								UE_LOG(
+-									LogTemp,
+-									Display,
++								SC_LOG(LogSCUI,
++									Log,
+ 									TEXT("LocaleProbe desktop=%s size=%s path=%s"),
+ 										*Point.ToString(),
+ 										*FVector2D(Geometry.GetLocalSize()).ToString(),
+--- a/Source/UESpiritCodex/Public/Core/Logging/LogCategoryDefine.h
++++ b/Source/UESpiritCodex/Public/Core/Logging/LogCategoryDefine.h
+@@ -6,6 +6,9 @@
+ 
+ UESPIRITCODEX_API DECLARE_LOG_CATEGORY_EXTERN(LogSCCoop, Log, All);
+ UESPIRITCODEX_API DECLARE_LOG_CATEGORY_EXTERN(LogSCGM, Log, All);
++UESPIRITCODEX_API DECLARE_LOG_CATEGORY_EXTERN(LogSCUI, Log, All);
++UESPIRITCODEX_API DECLARE_LOG_CATEGORY_EXTERN(LogSCAdventure, Log, All);
++UESPIRITCODEX_API DECLARE_LOG_CATEGORY_EXTERN(LogSCDefinitions, Log, All);
+ 
+ #define SC_LOG(Category, Level, Format, ...) \
+ 	UE_LOG(Category, Level, TEXT("\t[Time:%-24.24s] [Func:%-80.80s] [Line:%-5d] ") Format, \

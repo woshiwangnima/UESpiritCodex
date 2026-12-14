@@ -18,30 +18,36 @@ class USCWorldClockView : public UUserWidget
 {
 	GENERATED_BODY()
 
-public:
+  public:
 	/** Supplies an external VM, or passes null to restore a widget-owned default VM. */
 	UFUNCTION(BlueprintCallable, Category = "World Clock")
 	void SetWorldClockViewModel(USCWorldClockViewModel* InViewModel);
 
 	UFUNCTION(BlueprintPure, Category = "World Clock")
-	USCWorldClockViewModel* GetWorldClockViewModel() const { return WorldClockViewModel; }
 
-protected:
+	USCWorldClockViewModel* GetWorldClockViewModel() const
+	{
+		return WorldClockViewModel;
+	}
+
+  protected:
 	virtual void NativeOnInitialized() override;
 	virtual TSharedRef<SWidget> RebuildWidget() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
 
-private:
+  private:
 	void SubscribeToViewModel();
 	void UnsubscribeFromViewModel();
 	void UpdateTimeText();
 	void HandleTimeTextChanged(UObject* InSender, UE::FieldNotification::FFieldId InFieldId);
 
 	UPROPERTY(Transient)
+
 	TObjectPtr<USCWorldClockViewModel> WorldClockViewModel;
 
 	UPROPERTY(Transient, meta = (BindWidgetOptional))
+
 	TObjectPtr<UTextBlock> TimeText;
 
 	TWeakObjectPtr<USCWorldClockViewModel> SubscribedViewModel;

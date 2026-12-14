@@ -5,7 +5,7 @@
 
 class FSCAnchorRestTestSaveAdapter final : public ISCAnchorRestSaveAdapter
 {
-public:
+  public:
 	virtual FSCAnchorRestSaveResult CommitAnchorRestCandidate(const FSCAnchorRestCandidate& Candidate) override
 	{
 		++CommitCalls;

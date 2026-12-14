@@ -1,0 +1,13 @@
+# Overworld coins and run-lane chest
+
+Disk packages: `/Game/SpiritCodex/World/Maps/Rooms/L_quiet_lane` and `L_run_lane`, streamed by L_Prologue. Only these two room assets were copied from Z:/SCCoinsTrial, after checking the destination hashes. See before.sha256, after.sha256 and placements.log (exact labels, levels and coordinates). Before: no reward labels in either isolated room (authoring asserts absence); after: six quiet coins, twelve run coins, one chest. Search Outliner by source ID, enable Level column and focus selection. No shared editor saves, reload or DLL deployment.
+
+Source: Z:/WSW/spirit-codex/data/data_assets/exploration/rooms/{index,quiet_lane,run_lane}.json and exploration/chest_defs.json. Source coordinates map to UE X via room origins -7200 / -4800, Y=0, Z=-source_y; chest uses rectangle center. Quiet copper (690,656) 10, silver (846,656) 30, left gold (692,656) 50, right three (834/866/898,656) 50 each. Radius 12. Silver enables left; left enables all three. Run chest top-left (1850,536), size 48x48, trigger 52, N, one_time, no pickup prerequisite. Receipt and 100 credits, 10 gacha_currency, 1 MAT_ASC_1 published together. No second coin award path. Open chest representation is hidden, not animated.
+
+## Player trial (instructions, not a rendered acceptance run)
+
+Use the matched isolated Development Editor project Z:/SCCoinsTrial and a disposable profile. Play L_Prologue, start New Game, complete the nine tutorial taps and follow existing movement/checkpoint gates. In quiet lane walk past quiet_copper to quiet_silver (-6354,0,-656), return left to quiet_gold_left, then cross the three right golds. Backtrack; no duplicate credits. In run_lane approach run_reward_chest (-2926,0,-560), focus game viewport and press F within 52 units. Repeat F, then relaunch and Continue: collected coins and chest should be absent; rewards unchanged. Existing E reserve binding remains separate.
+
+## Verification boundaries
+
+Isolated editor build passed. SpiritCodex.Adventure.PersistenceJourney passed using a disposable GUID directory, with out-of-range, failed write, retry, duplicate, reload, exact balances and existing lookout victory checks. See testbuild.log and journey.log. No rendered player trial, network client trial or screenshot. The live scene query to the configured main loopback MCP endpoint failed before dispatch (connection refused; mcp.log). Thus main editor's current package, loaded levels and actors are unknown; placements.log records isolated authoring, not live MCP. Main project regeneration initially exited 10 (UBT conflict); retry timed out, completion not verified. Main project checker exited 0.

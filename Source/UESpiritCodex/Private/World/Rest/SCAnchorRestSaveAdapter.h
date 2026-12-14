@@ -26,7 +26,7 @@ struct FSCAnchorRestSaveResult
 // Synchronous critical-save boundary: success means the new native manifest is readable; failure means the old commit remains current.
 class ISCAnchorRestSaveAdapter
 {
-public:
+  public:
 	virtual ~ISCAnchorRestSaveAdapter() = default;
 	virtual FSCAnchorRestSaveResult CommitAnchorRestCandidate(const FSCAnchorRestCandidate& Candidate) = 0;
 };

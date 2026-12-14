@@ -17,7 +17,7 @@ namespace
 	constexpr TCHAR RoomId[] = TEXT("fixture.room");
 	constexpr TCHAR AnchorId[] = TEXT("fixture.anchor");
 	constexpr double Range = 250.0;
-}
+} // namespace
 
 ASCAnchorRoomMarker::ASCAnchorRoomMarker()
 {
@@ -73,7 +73,8 @@ void ASCAnchorRoomController::OpenSlot(bool bAllowCreate)
 		return;
 	}
 	// Load into a separate facade: a rejected snapshot must not replace the active save target.
-	const auto Store = MakeShared<FSCSaveSlotStore>(FPaths::ProjectSavedDir() / TEXT("Developer/AnchorRoom"), MakeShared<FSCNativeFileBackend>());
+	const auto Store = MakeShared<FSCSaveSlotStore>(
+		FPaths::ProjectSavedDir() / TEXT("Developer/AnchorRoom"), MakeShared<FSCNativeFileBackend>());
 	const auto Loaded = MakeShared<FSCWorldPersistence>(Store);
 	FSCPersistenceResult Result = Loaded->LoadSlot(AnchorRoomSaveSlot);
 	if (bAllowCreate && !Result.bIsSuccess && Result.Error == ESCPersistenceError::NotFound)
@@ -131,34 +132,78 @@ void ASCAnchorRoomController::OpenSlot(bool bAllowCreate)
 
 bool ASCAnchorRoomController::IsNear() const
 {
-	return IsValid(Anchor) && GetPawn() && FVector::DistSquared(GetPawn()->GetActorLocation(), Anchor->GetActorLocation()) <= Range * Range;
+	return IsValid(Anchor) && GetPawn() &&
+		   FVector::DistSquared(GetPawn()->GetActorLocation(), Anchor->GetActorLocation()) <= Range * Range;
 }
 
 void ASCAnchorRoomController::AnchorProximity()
 {
-	if (!Persistence) { ClientMessage(TEXT("No fixture slot")); return; }
-	ClientMessage(FString::Printf(TEXT("Anchor: %s, %s"), IsNear() ? TEXT("in range") : TEXT("out of range"),
-		Persistence->GetCommittedSnapshot().World.ActivatedAnchorIds.Contains(AnchorId) ? TEXT("active") : TEXT("inactive")));
+	if (!Persistence)
+	{
+		ClientMessage(TEXT("No fixture slot"));
+		return;
+	}
+	ClientMessage(
+		FString::Printf(
+			TEXT("Anchor: %s, %s"),
+				IsNear()
+				? TEXT("in range")
+					  : TEXT("out of range"),
+							Persistence->GetCommittedSnapshot().World.ActivatedAnchorIds.Contains(AnchorId)
+							? TEXT("active")
+					  : TEXT("inactive")));
 }
 
 void ASCAnchorRoomController::AnchorActivate()
 {
-	if (!Persistence || !IsNear()) { ClientMessage(TEXT("Activation needs a loaded slot and a nearby anchor")); return; }
+	if (!Persistence || !IsNear())
+	{
+		ClientMessage(TEXT("Activation needs a loaded slot and a nearby anchor"));
+		return;
+	}
 	auto Candidate = Persistence->CreateCandidate();
-	if (!Candidate.IsSet()) { ClientMessage(TEXT("No save candidate")); return; }
-	if (Candidate->World.ActivatedAnchorIds.Contains(AnchorId)) { ClientMessage(TEXT("Already active")); return; }
+	if (!Candidate.IsSet())
+	{
+		ClientMessage(TEXT("No save candidate"));
+		return;
+	}
+	if (Candidate->World.ActivatedAnchorIds.Contains(AnchorId))
+	{
+		ClientMessage(TEXT("Already active"));
+		return;
+	}
 	Candidate->World.ActivatedAnchorIds.Add(AnchorId);
 	const auto Result = Persistence->CommitCandidate(*Candidate, TEXT("Activate fixture anchor"));
-	if (Result.bIsSuccess) { AnchorProximity(); } else { ClientMessage(Result.Message); }
+	if (Result.bIsSuccess)
+	{
+		AnchorProximity();
+	}
+	else
+	{
+		ClientMessage(Result.Message);
+	}
 }
 
-void ASCAnchorRoomController::AnchorReload() { OpenSlot(false); }
-void ASCAnchorRoomController::AnchorDawn() { Rest(ESCAnchorRestTarget::Dawn); }
-void ASCAnchorRoomController::AnchorDusk() { Rest(ESCAnchorRestTarget::Dusk); }
+void ASCAnchorRoomController::AnchorReload()
+{
+	OpenSlot(false);
+}
+void ASCAnchorRoomController::AnchorDawn()
+{
+	Rest(ESCAnchorRestTarget::Dawn);
+}
+void ASCAnchorRoomController::AnchorDusk()
+{
+	Rest(ESCAnchorRestTarget::Dusk);
+}
 
 void ASCAnchorRoomController::Rest(ESCAnchorRestTarget Target)
 {
-	if (!Persistence || !Session || !IsValid(Anchor)) { ClientMessage(TEXT("Rest unavailable")); return; }
+	if (!Persistence || !Session || !IsValid(Anchor))
+	{
+		ClientMessage(TEXT("Rest unavailable"));
+		return;
+	}
 	FSCAnchorRestInteractionContext Context;
 	Context.CurrentRoomId = RoomId;
 	Context.CurrentInteractableId = AnchorId;
@@ -171,7 +216,8 @@ void ASCAnchorRoomController::Rest(ESCAnchorRestTarget Target)
 	const auto Result = Session->RequestAnchorRest(Request, Context);
 	if (!Result.bSucceeded)
 	{
-		ClientMessage(FString::Printf(TEXT("Rest rejected (%d): %s"), static_cast<int32>(Result.Error), *Result.FailureDetail));
+		ClientMessage(
+			FString::Printf(TEXT("Rest rejected (%d): %s"), static_cast<int32>(Result.Error), *Result.FailureDetail));
 		return;
 	}
 	RefreshClock();
@@ -188,8 +234,14 @@ void ASCAnchorRoomController::RefreshClock()
 
 void ASCAnchorRoomController::EndPlay(const EEndPlayReason::Type Reason)
 {
-	if (Clock) { Clock->RemoveFromParent(); }
-	if (IsValid(Anchor)) { Anchor->Destroy(); }
+	if (Clock)
+	{
+		Clock->RemoveFromParent();
+	}
+	if (IsValid(Anchor))
+	{
+		Anchor->Destroy();
+	}
 	Persistence.Reset();
 	Super::EndPlay(Reason);
 }

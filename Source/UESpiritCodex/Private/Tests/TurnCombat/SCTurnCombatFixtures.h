@@ -7,7 +7,7 @@
 /** Literal fixtures transcribed from the pinned Godot JSON, not UE-generated expectations. */
 class FSCTurnCombatFixtures
 {
-public:
+  public:
 	static FSCCombatUnit MakeUnit(const FString& UnitId, ESCCombatSide Side, int32 Slot = 0);
 	static FSCBuffDefinitionCatalog MakeSourceStatusCatalog();
 };

@@ -16,7 +16,10 @@ bool FSCImportedDefinitionsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Eight character/equipment curves are imported"), Catalog.ExperienceCurves.Num(), 8);
 	TestEqual(TEXT("Four character templates are imported"), Catalog.Characters.Num(), 4);
 	TestEqual(TEXT("Eleven real source equipment fixtures are imported"), Catalog.EquipmentFixtures.Num(), 11);
-	TestEqual(TEXT("The documented source commit is preserved"), Catalog.SourceCommit, TEXT("987c87d5a0298ba64bef40f56f95c486b1f2f1ea"));
+	TestEqual(
+		TEXT("The documented source commit is preserved"),
+			Catalog.SourceCommit,
+			TEXT("987c87d5a0298ba64bef40f56f95c486b1f2f1ea"));
 	TestEqual(TEXT("The content digest is preserved"), Catalog.ContentDigest.Len(), 64);
 	const TArray<FSCDefinitionIssue> Issues = Catalog.Validate();
 	if (!TestTrue(TEXT("Runtime catalog validation succeeds"), Issues.IsEmpty()) && !Issues.IsEmpty())
@@ -38,7 +41,10 @@ bool FSCRealExperienceCurveTest::RunTest(const FString& Parameters)
 {
 	FSCExperienceCurve Curve;
 	FString Error;
-	if (!TestTrue(TEXT("Real Exp.Output compiles"), Curve.Compile(CreateImportedProgressionDefinitions().ExperienceCurves.FindChecked(TEXT("Exp.Output")), Error)))
+	if (!TestTrue(
+			TEXT("Real Exp.Output compiles"),
+				Curve.Compile(
+					CreateImportedProgressionDefinitions().ExperienceCurves.FindChecked(TEXT("Exp.Output")), Error)))
 	{
 		AddError(Error);
 		return false;
@@ -60,8 +66,12 @@ bool FSCRealExperienceCurveTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Missing at maximum"), Curve.MissingExperience(MAX_int64).Value, 0LL);
 	TestTrue(TEXT("Half-level progress"), FMath::IsNearlyEqual(Curve.LevelProgress(15250).Ratio, 0.5));
 	TestEqual(TEXT("Maximum progress"), Curve.LevelProgress(MAX_int64).Ratio, 1.0);
-	TestTrue(TEXT("Maximum requirement has a distinct status"), Curve.ExperienceRequired(120).Status == ESCExperienceCurveStatus::MaxLevelReached);
-	TestTrue(TEXT("Out-of-range level has a distinct status"), Curve.TotalExperienceToLevel(121).Status == ESCExperienceCurveStatus::LevelOutOfRange);
+	TestTrue(
+		TEXT("Maximum requirement has a distinct status"),
+			Curve.ExperienceRequired(120).Status == ESCExperienceCurveStatus::MaxLevelReached);
+	TestTrue(
+		TEXT("Out-of-range level has a distinct status"),
+			Curve.TotalExperienceToLevel(121).Status == ESCExperienceCurveStatus::LevelOutOfRange);
 	return true;
 }
 
@@ -77,7 +87,7 @@ bool FSCNegativeAndCumulativeCurveTest::RunTest(const FString& Parameters)
 	Negative.CurveType = TEXT("PerLevel");
 	Negative.MinLevel = -3;
 	Negative.MaxLevel = 2;
-	Negative.Points = { { -3, 10.0 }, { -2, 20.0 }, { 0, 40.0 }, { 2, 100.0 } };
+	Negative.Points = {{-3, 10.0}, {-2, 20.0}, {0, 40.0}, {2, 100.0}};
 	FSCExperienceCurve NegativeCurve;
 	FString Error;
 	TestTrue(TEXT("Negative levels are valid data"), NegativeCurve.Compile(Negative, Error));
@@ -93,7 +103,7 @@ bool FSCNegativeAndCumulativeCurveTest::RunTest(const FString& Parameters)
 	Cumulative.CurveType = TEXT("Cumulative");
 	Cumulative.MinLevel = 1;
 	Cumulative.MaxLevel = 10;
-	Cumulative.Points = { { 1, 0.0 }, { 6, 300.0 }, { 11, 900.0 } };
+	Cumulative.Points = {{1, 0.0}, {6, 300.0}, {11, 900.0}};
 	FSCExperienceCurve CumulativeCurve;
 	TestTrue(TEXT("Cumulative curve compiles"), CumulativeCurve.Compile(Cumulative, Error));
 	TestEqual(TEXT("First segment interpolation"), CumulativeCurve.TotalExperienceToLevel(5).Value, 240LL);
@@ -103,7 +113,7 @@ bool FSCNegativeAndCumulativeCurveTest::RunTest(const FString& Parameters)
 
 	// Match curve G in Godot's exp_system_smoke.gd compile-validation cases.
 	Cumulative.MaxLevel = 3;
-	Cumulative.Points = { { 1, 100.0 }, { 2, 50.0 } };
+	Cumulative.Points = {{1, 100.0}, {2, 50.0}};
 	TestFalse(TEXT("Non-monotonic cumulative data is rejected"), CumulativeCurve.Compile(Cumulative, Error));
 	return true;
 }
@@ -117,16 +127,21 @@ bool FSCRealEquipmentCurveTest::RunTest(const FString& Parameters)
 {
 	const FSCProgressionDefinitionCatalog Catalog = CreateImportedProgressionDefinitions();
 	const TPair<FString, int64> Expected[] = {
-		{ TEXT("Equip.OneStar"), 1000 }, { TEXT("Equip.TwoStar"), 3300 },
-		{ TEXT("Equip.ThreeStar"), 15750 }, { TEXT("Equip.FourStar"), 29000 },
-		{ TEXT("Equip.FiveStar"), 66000 },
-	};
+		{TEXT("Equip.OneStar"), 1000},
+		 {TEXT("Equip.TwoStar"), 3300},
+		  {TEXT("Equip.ThreeStar"), 15750},
+		   {TEXT("Equip.FourStar"), 29000},
+			{TEXT("Equip.FiveStar"), 66000},
+		   };
 	for (const TPair<FString, int64>& Pair : Expected)
 	{
 		FSCExperienceCurve Curve;
 		FString Error;
-		TestTrue(TEXT("Equipment curve compiles"), Curve.Compile(Catalog.ExperienceCurves.FindChecked(Pair.Key), Error));
-		TestEqual(Pair.Key + TEXT(" maximum experience"), Curve.TotalExperienceToLevel(Curve.MaxLevel().Value).Value, Pair.Value);
+		TestTrue(
+			TEXT("Equipment curve compiles"), Curve.Compile(Catalog.ExperienceCurves.FindChecked(Pair.Key), Error));
+		TestEqual(
+			Pair.Key +
+			TEXT(" maximum experience"), Curve.TotalExperienceToLevel(Curve.MaxLevel().Value).Value, Pair.Value);
 	}
 	return true;
 }

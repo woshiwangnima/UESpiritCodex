@@ -11,13 +11,18 @@ TArray<FString> FSCBuffDefinitionCatalog::Validate() const
 {
 	TArray<FString> Errors;
 	TSet<FString> Seen;
-	const TSet<FString> ModifierKeys = {
-		TEXT("PATK_RATIO"), TEXT("MATK_RATIO"), TEXT("PDEF_RATIO"), TEXT("MDEF_RATIO"),
-		TEXT("SPD_RATIO"), TEXT("CRIT_RATE_ADD"), TEXT("CRIT_DAMAGE_ADD"),
-		TEXT("DAMAGE_TAKEN_RATIO"), TEXT("DAMAGE_DEALT_RATIO"), TEXT("ULTIMATE_DAMAGE_RATIO"),
-		TEXT("ELEMENT_CAP_FIVE"), TEXT("ELEMENT_CAP_THREE")
-	};
-	const TSet<FString> FiveElements = { TEXT("Metal"), TEXT("Wood"), TEXT("Water"), TEXT("Fire"), TEXT("Earth") };
+	const TSet<FString> ModifierKeys = {TEXT("PATK_RATIO"),
+		TEXT("MATK_RATIO"),
+			TEXT("PDEF_RATIO"),
+				TEXT("MDEF_RATIO"),
+					TEXT("SPD_RATIO"),
+						TEXT("CRIT_RATE_ADD"),
+							TEXT("CRIT_DAMAGE_ADD"),
+								TEXT("DAMAGE_TAKEN_RATIO"),
+									TEXT("DAMAGE_DEALT_RATIO"),
+										TEXT("ULTIMATE_DAMAGE_RATIO"),
+											TEXT("ELEMENT_CAP_FIVE"), TEXT("ELEMENT_CAP_THREE") };
+	const TSet<FString> FiveElements = {TEXT("Metal"), TEXT("Wood"), TEXT("Water"), TEXT("Fire"), TEXT("Earth") };
 
 	if (Definitions.Num() == 0)
 	{
@@ -48,7 +53,8 @@ TArray<FString> FSCBuffDefinitionCatalog::Validate() const
 		}
 		if (Definition.LegacyStackMode != TEXT("stack") && Definition.LegacyStackMode != TEXT("refresh"))
 		{
-			Errors.Add(FString::Printf(TEXT("%s: invalid stack_mode %s"), *Definition.BuffId, *Definition.LegacyStackMode));
+			Errors.Add(
+				FString::Printf(TEXT("%s: invalid stack_mode %s"), *Definition.BuffId, *Definition.LegacyStackMode));
 		}
 
 		TArray<FString> Keys;

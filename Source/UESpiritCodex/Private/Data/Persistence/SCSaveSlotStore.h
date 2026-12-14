@@ -10,7 +10,7 @@
 // Synchronous single-writer repository. Commit data is immutable once its manifest is published.
 class FSCSaveSlotStore
 {
-public:
+  public:
 	FSCSaveSlotStore(FString InRootDirectory, TSharedRef<ISCPersistenceFileBackend> InBackend);
 
 	static FString GetDefaultRootDirectory();
@@ -28,7 +28,7 @@ public:
 		const FGuid& ExpectedBaseCommitId,
 		const FGuid& NewCommitId);
 
-private:
+  private:
 	struct FManifestEntry
 	{
 		int32 Bank = 0;
@@ -40,11 +40,14 @@ private:
 	FString CommitDirectory(const FString& SlotId, const FGuid& CommitId) const;
 	FString BlockPath(const FString& SlotId, const FGuid& CommitId, const FString& BlockId) const;
 
-	ESCPersistenceError ValidateManifest(const FSCSaveManifest& Manifest, const FString& SlotId, int32 Bank, FString& OutError) const;
-	ESCPersistenceError FindManifests(const FString& SlotId, TArray<FManifestEntry>& OutEntries, FString& OutError) const;
+	ESCPersistenceError ValidateManifest(
+		const FSCSaveManifest& Manifest, const FString& SlotId, int32 Bank, FString& OutError) const;
+	ESCPersistenceError FindManifests(
+		const FString& SlotId, TArray<FManifestEntry>& OutEntries, FString& OutError) const;
 	FSCPersistenceResult ReadMetadataUnlocked(const FString& SlotId);
 	FSCPersistenceResult ReadCommit(const FManifestEntry& Entry, bool bUsedLastGood) const;
-	FSCPersistenceResult MakeCommitFailure(const FString& SlotId, ESCPersistenceError Error, const FString& Message) const;
+	FSCPersistenceResult MakeCommitFailure(
+		const FString& SlotId, ESCPersistenceError Error, const FString& Message) const;
 	FSCSaveSlotMetadata ToMetadata(const FSCSaveManifest& Manifest) const;
 	void CleanupUnreferencedCommits(const FString& SlotId, const FSCSaveManifest& PublishedManifest);
 

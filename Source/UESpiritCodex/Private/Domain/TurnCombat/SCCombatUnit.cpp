@@ -8,12 +8,30 @@ bool FSCCombatUnit::IsAlive() const
 double FSCCombatUnit::GetRawStat(const FString& Key) const
 {
 	double Base = 0.0;
-	if (Key == TEXT("HP")) Base = MaxHP;
-	else if (Key == TEXT("PATK")) Base = PATK;
-	else if (Key == TEXT("MATK")) Base = MATK;
-	else if (Key == TEXT("PDEF")) Base = PDEF;
-	else if (Key == TEXT("MDEF")) Base = MDEF;
-	else if (Key == TEXT("SPD")) Base = SPD;
+	if (Key == TEXT("HP"))
+	{
+		Base = MaxHP;
+	}
+	else if (Key == TEXT("PATK"))
+	{
+		Base = PATK;
+	}
+	else if (Key == TEXT("MATK"))
+	{
+		Base = MATK;
+	}
+	else if (Key == TEXT("PDEF"))
+	{
+		Base = PDEF;
+	}
+	else if (Key == TEXT("MDEF"))
+	{
+		Base = MDEF;
+	}
+	else if (Key == TEXT("SPD"))
+	{
+		Base = SPD;
+	}
 	return FMath::Max(0.0, Base + ExtraStats.FindRef(Key));
 }
 
